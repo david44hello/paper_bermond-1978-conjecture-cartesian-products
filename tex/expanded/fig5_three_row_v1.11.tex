@@ -1,0 +1,143 @@
+\ifdefined\tikzpicture
+  \let\BermondFigFiveBegin\relax
+  \let\BermondFigFiveEnd\relax
+\else
+  \def\BermondFigFiveBegin{\documentclass[tikz,border=3pt]{standalone}\usepackage{amsmath,amssymb}\usetikzlibrary{arrows.meta,positioning,calc}\begin{document}}
+  \def\BermondFigFiveEnd{\end{document}}
+\fi
+\BermondFigFiveBegin
+\begingroup
+\definecolor{fInk}{HTML}{14261D}
+\definecolor{fDark}{HTML}{0E8348}
+\definecolor{fMid}{HTML}{CBEAD6}
+\definecolor{fLight}{HTML}{F4F8F5}
+\definecolor{fBlue}{HTML}{1B6CA8}
+\definecolor{fRed}{HTML}{C23038}
+\definecolor{fRule}{HTML}{99AAA0}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\scriptsize,
+  >=Latex,
+  vtx/.style={circle, draw=fInk, fill=white, line width=0.65pt, inner sep=1pt, minimum size=14pt, font=\sffamily\fontsize{6.2}{7}\selectfont},
+  vdark/.style={circle, draw=fDark, fill=fMid, line width=0.8pt, inner sep=1pt, minimum size=14pt, font=\sffamily\fontsize{6.2}{7}\selectfont},
+  vex/.style={circle, draw=fRed, fill=fRed!14, line width=0.8pt, inner sep=1pt, minimum size=14pt, font=\sffamily\fontsize{6.2}{7}\selectfont},
+  layerband/.style={draw=fRule, fill=fLight, rounded corners=2.5pt, line width=0.45pt},
+  paneltitle/.style={font=\sffamily\bfseries\fontsize{8.2}{9.4}\selectfont, text=fInk, anchor=west}
+]
+
+\node[paneltitle] at (0.0, 8.65) {A.\; Three-row layer wiring on $C_3 \mathbin{\square} H$ ($d = 2$ illustration on $H_{\mathrm{pair}} \sqcup L \sqcup E$)};
+
+\node[font=\sffamily\bfseries\fontsize{6.8}{7.8}\selectfont, text=fBlue] at (3.20, 8.20) {$H_{\mathrm{pair}}$ (entering lights $S_0$)};
+\node[font=\sffamily\bfseries\fontsize{6.8}{7.8}\selectfont, text=fDark] at (7.40, 8.20) {$L = L^{(1)} \sqcup L^{(2)}$ (light targets)};
+\node[font=\sffamily\bfseries\fontsize{6.8}{7.8}\selectfont, text=fRed]  at (11.15, 8.20) {$E$ (excess)};
+
+\filldraw[layerband] (0.0, 6.90) rectangle (15.0, 7.88);
+\filldraw[layerband] (0.0, 5.58) rectangle (15.0, 6.56);
+\filldraw[layerband] (0.0, 4.10) rectangle (15.0, 5.24);
+
+\node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=fInk, anchor=west] at (0.20, 7.39) {Row 0 ($F_0$)};
+\node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=fInk, anchor=west] at (0.20, 6.07) {Row 1 ($B$)};
+\node[font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=fInk, anchor=west, align=left] at (0.20, 4.67) {Row 2\\($D$ vs.\ $X$)};
+
+\foreach \x in {2.55, 3.85, 5.85, 7.40, 8.95, 10.55, 11.75} {
+  \draw[fRule!65, dotted, line width=0.45pt] (\x, 4.02) -- (\x, 8.00);
+}
+
+\node[vtx]   (r0h1) at (2.55, 7.38) {$h_{i_1}$};
+\node[vtx]   (r0h2) at (3.85, 7.38) {$h_{i_2}$};
+\node[vdark] (r0l1) at (5.85, 7.38) {$L_{i_1}$};
+\node[vdark] (r0l2) at (8.95, 7.38) {$L_{i_2}$};
+\node[vex]   (r0e1) at (10.55, 7.38) {$e_1$};
+\node[vex]   (r0e2) at (11.75, 7.38) {$e_2$};
+
+\draw[fDark, line width=1.1pt, <->] (r0h1) to[bend left=16] (r0l1);
+\draw[fDark, line width=1.1pt, <->] (r0h2) to[bend right=15] (r0l2);
+\node[font=\sffamily\fontsize{6.2}{7.3}\selectfont, text=fInk, anchor=west, align=left] at (12.15, 7.38)
+  {Matching $D_0 \subset E(H)$:\\$h_i \leftrightarrow L_i$; $e_j$ fixed};
+
+\node[vtx]   (r1h1) at (2.55, 6.06) {$h_{i_1}$};
+\node[vtx]   (r1h2) at (3.85, 6.06) {$h_{i_2}$};
+\node[vdark] (r1l1) at (5.85, 6.06) {$L_{i_1}$};
+\node[vdark] (r1la) at (7.40, 6.06) {$L_a$};
+\node[vdark] (r1l2) at (8.95, 6.06) {$L_{i_2}$};
+\node[vex]   (r1e1) at (10.55, 6.06) {$e_1$};
+\node[vex]   (r1e2) at (11.75, 6.06) {$e_2$};
+
+\draw[fDark, line width=1.1pt, ->] (r1l1) to[bend left=18] (r1e1);
+\draw[fDark, line width=0.85pt, densely dashed, ->] (r1e1) to[bend left=15] (r1l1);
+\draw[fBlue, line width=1.1pt, ->] (r1la) -- (r1l2);
+\draw[fBlue, line width=1.1pt, ->] (r1l2) to[bend right=20] (r1e2);
+\draw[fBlue, line width=0.85pt, densely dashed, ->] (r1e2) to[bend right=17] (r1la);
+\node[font=\sffamily\fontsize{6.1}{7.2}\selectfont, text=fInk, anchor=west, align=left] at (12.15, 6.06)
+  {$d$ disjoint cycles $B$:\\$L^{(j)} \to e_j$; $D_1 \subset E(H)$};
+
+\node[vtx]   (r2h1) at (2.55, 4.67) {$h_{i_1}$};
+\node[vtx]   (r2h2) at (3.85, 4.67) {$h_{i_2}$};
+\node[vdark] (r2l1) at (5.85, 4.67) {$L_{i_1}$};
+\node[vdark] (r2l2) at (8.95, 4.67) {$L_{i_2}$};
+\node[vex]   (r2e1) at (10.55, 4.67) {$e_1$};
+\node[vex]   (r2e2) at (11.75, 4.67) {$e_2$};
+
+\draw[fBlue, line width=1.0pt, densely dashed] (r2h1) to[bend left=14] (r2e1);
+\draw[fBlue, line width=1.0pt, densely dashed] (r2h2) to[bend left=12] (r2e2);
+\draw[fRed, line width=1.4pt] (r2h1) to[bend right=13] (r2e2);
+\draw[fRed, line width=1.4pt] (r2h2) to[bend right=11] (r2e1);
+\node[font=\sffamily\fontsize{5.9}{7.1}\selectfont, text=fInk, anchor=west, align=left] at (12.15, 4.67)
+  {\textcolor{fRed}{\textbf{solid}} $D \setminus X \subset E(H)$\\\textcolor{fBlue}{\textbf{dashed}} $X \setminus D$ (cut in $H'$)};
+
+\draw[fDark, dashed, fill=white, rounded corners=2pt, line width=0.55pt] (0.0, 3.46) rectangle (15.0, 3.94);
+\node[font=\sffamily\fontsize{6.2}{7.2}\selectfont, text=fInk] at (7.50, 3.70)
+  {\textbf{Reversible pair lift (Lem.~\ref{lem:rev-lift}):} prepend $b \ge 0$ pairs $(F_0, F_0^{\mathrm{rev}})$ before Row~0 $\;\Rightarrow\; (F_0^{-1} F_0)^b = \mathrm{id}$ (all odd $m = 3 + 2b$).};
+
+\draw[fRule, line width=0.45pt] (0.0, 3.24) -- (15.0, 3.24);
+
+\node[paneltitle] at (0.0, 2.94) {B.\; Dark return permutation on $L \cup E$: Row~2 cyclic shift $D$ merges $d$ orbits into one $(s{+}d)$-cycle};
+
+\node[font=\sffamily\bfseries\fontsize{6.9}{7.9}\selectfont, text=fInk, anchor=west] at (0.20, 2.58) {Before Row 2 shift ($B$ alone: $d$ disjoint cycles)};
+
+\begin{scope}[shift={(1.60, 1.38)}]
+  \draw[fDark, line width=1.05pt, ->] (125:0.74) arc (125:230:0.74);
+  \draw[fDark, line width=1.05pt, ->] (250:0.74) arc (250:350:0.74);
+  \draw[fDark, line width=1.05pt, ->] (12:0.74)  arc (12:110:0.74);
+  \node[vdark] (b1L) at (240:0.74) {$L_{i_1}$};
+  \node[vex]   (b1e) at (0:0.74)   {$e_1$};
+  \node[vdark] (b1a) at (120:0.74) {$\cdots$};
+  \node[font=\sffamily\bfseries\fontsize{6.2}{7}\selectfont, text=fDark] at (0, 0) {orbit $1$};
+\end{scope}
+
+\begin{scope}[shift={(4.45, 1.38)}]
+  \draw[fBlue, line width=1.05pt, ->] (125:0.74) arc (125:230:0.74);
+  \draw[fBlue, line width=1.05pt, ->] (250:0.74) arc (250:350:0.74);
+  \draw[fBlue, line width=1.05pt, ->] (12:0.74)  arc (12:110:0.74);
+  \node[vdark] (b2L) at (240:0.74) {$L_{i_2}$};
+  \node[vex]   (b2e) at (0:0.74)   {$e_2$};
+  \node[vdark] (b2a) at (120:0.74) {$\cdots$};
+  \node[font=\sffamily\bfseries\fontsize{6.2}{7}\selectfont, text=fBlue] at (0, 0) {orbit $2$};
+\end{scope}
+
+\draw[fRed, line width=1.35pt, ->] (5.75, 1.38) -- (8.35, 1.38);
+\node[font=\sffamily\bfseries\fontsize{6.5}{7.5}\selectfont, text=fRed, align=center] at (7.05, 1.78) {Row 2 shift $D$\\$\times\, (L_{i_1}, \dots, L_{i_d})$};
+
+\node[font=\sffamily\bfseries\fontsize{6.9}{7.9}\selectfont, text=fDark, anchor=west] at (8.70, 2.58) {After Row 2 shift: ONE $(s{+}d)$-cycle $B \circ (L_{i_1}, \dots, L_{i_d})$};
+
+\node[vex]   (m_e1) at (9.15, 1.48) {$e_1$};
+\node[vdark] (m_a1) at (10.35, 2.08) {$\cdots$};
+\node[vdark] (m_L1) at (12.15, 2.08) {$L_{i_1}$};
+\node[vex]   (m_e2) at (13.65, 1.48) {$e_2$};
+\node[vdark] (m_a2) at (12.15, 0.88) {$\cdots$};
+\node[vdark] (m_L2) at (10.35, 0.88) {$L_{i_2}$};
+
+\draw[fDark, line width=1.05pt, ->] (m_e1) -- (m_a1);
+\draw[fDark, line width=1.05pt, ->] (m_a1) -- (m_L1);
+\draw[fRed,  line width=1.4pt, densely dashed, ->] (m_L1) -- (m_e2);
+\draw[fBlue, line width=1.05pt, ->] (m_e2) -- (m_a2);
+\draw[fBlue, line width=1.05pt, ->] (m_a2) -- (m_L2);
+\draw[fRed,  line width=1.4pt, densely dashed, ->] (m_L2) -- (m_e1);
+\node[font=\sffamily\bfseries\fontsize{6.0}{7.0}\selectfont, text=fRed] at (11.40, 1.48) {2 redirected dark links};
+
+\node[font=\sffamily\fontsize{6.3}{7.3}\selectfont, text=fInk, anchor=west] at (0.20, 0.20)
+  {Every light cycle closes cleanly: $h_i \xrightarrow{F_0} L_i \xrightarrow{B} \sigma(i) \xrightarrow{P_i} h_i$, using spanning paths $P_i \subset E(H') \setminus X = E(H) \setminus D$ (no virtual edges in $C_3 \mathbin{\square} H$).};
+
+\end{tikzpicture}
+\endgroup
+\BermondFigFiveEnd

@@ -1,0 +1,177 @@
+\ifdefined\tikzpicture
+  \let\BermondRankFigBegin\relax
+  \let\BermondRankFigEnd\relax
+\else
+  \def\BermondRankFigBegin{\documentclass[tikz,border=2pt]{standalone}\usepackage{amsmath,amssymb}\begin{document}}
+  \def\BermondRankFigEnd{\end{document}}
+\fi
+\BermondRankFigBegin
+\begingroup
+\definecolor{bfInk}{HTML}{14261D}
+\definecolor{bfKnown}{HTML}{BCE4CA}
+\definecolor{bfKnownEdge}{HTML}{76AD8A}
+\definecolor{bfKnownText}{HTML}{194830}
+\definecolor{bfGain}{HTML}{0E8348}
+\definecolor{bfGainEdge}{HTML}{08542D}
+\definecolor{bfOpen}{HTML}{F9F9F6}
+\definecolor{bfHatch}{HTML}{8B908D}
+\definecolor{bfRule}{HTML}{A4B0A8}
+\definecolor{bfImpos}{HTML}{EFF1F4}
+\definecolor{bfImposText}{HTML}{4C565E}
+\begin{tikzpicture}[
+  x=1pt,y=-1pt,text=bfInk,
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  bfbody/.style={font=\sffamily\fontsize{7.8}{9.3}\selectfont,anchor=west},
+  bfsmall/.style={font=\sffamily\fontsize{7.1}{8.3}\selectfont},
+  bfhead/.style={font=\sffamily\bfseries\fontsize{9.8}{11.5}\selectfont,anchor=west},
+  bfcolumn/.style={font=\sffamily\bfseries\fontsize{7.7}{9.1}\selectfont,anchor=west},
+  bfaxis/.style={draw=bfInk,line width=.55pt,->,>=stealth},
+  bfrule/.style={draw=bfRule,line width=.4pt}]
+
+\def\bfHatched#1#2#3#4{%
+  \begin{scope}
+    \clip (#1,#2) rectangle (#3,#4);
+    \fill[bfOpen] (#1,#2) rectangle (#3,#4);
+    \foreach \u in {-140,-134,...,220}
+      \draw[bfHatch,line width=.36pt] (\u,#4) -- ++(140,-140);
+  \end{scope}}
+
+\def\bfRankBar#1#2#3#4#5#6{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[bfKnown] (0,0) rectangle (#4,13);
+    \draw[bfKnownEdge,line width=.45pt] (0,0) rectangle (#4,13);
+    \ifnum#3=0
+      \bfHatched{#4}{0}{155}{13}
+    \else
+      \bfHatched{#4}{0}{70}{13}
+      \fill[bfGain] (70,0) rectangle (155,13);
+      \draw[bfGainEdge,line width=.6pt] (70,0) -- (155,0) (70,13) -- (155,13);
+      \draw[bfGainEdge,line width=.8pt] (70,-2) -- (70,15);
+    \fi
+    \draw[bfaxis] (0,14) -- (162,14);
+    \draw[bfInk,line width=.5pt] (0,14) -- (0,17) (#4,14) -- (#4,17);
+    \node[bfsmall,anchor=west] at (0,24) {$#5$};
+    \node[bfsmall] at (#4,24) {$#6$};
+    \ifnum#3=1
+      \draw[bfInk,line width=.55pt] (70,14) -- (70,17);
+      \node[bfsmall,font=\sffamily\bfseries\fontsize{7.1}{8.3}\selectfont,text=bfGainEdge] at (70,24) {$s_0$};
+    \fi
+    \node[bfsmall,anchor=east] at (162,24) {rank $s \to \infty$};
+  \end{scope}}
+
+\def\bfPlaneSN#1#2{%
+  \begin{scope}[shift={(#1,274)}]
+    \begin{scope}
+      \clip (0,0) rectangle (146,118);
+      \fill[bfImpos] (0,114) -- (146,72) -- (146,118) -- (0,118) -- cycle;
+      \fill[bfKnown] (0,0) -- (86,0) -- (18,90.1) -- (18,108.8) -- (0,114) -- cycle;
+      \ifnum#2=0
+        \begin{scope}
+          \clip (18,90.1) -- (86,0) -- (146,0) -- (146,72) -- (18,108.8) -- cycle;
+          \fill[bfOpen] (0,0) rectangle (146,118);
+          \foreach \k in {-140,-134,...,220}
+            \draw[bfHatch,line width=.36pt] (\k,118) -- ++(140,-140);
+        \end{scope}
+      \else
+        \begin{scope}
+          \clip (18,90.1) -- (64,29.2) -- (64,95.6) -- (18,108.8) -- cycle;
+          \fill[bfOpen] (0,0) rectangle (146,118);
+          \foreach \k in {-140,-134,...,220}
+            \draw[bfHatch,line width=.36pt] (\k,118) -- ++(140,-140);
+        \end{scope}
+        \fill[bfGain] (64,29.2) -- (86,0) -- (146,0) -- (146,72) -- (64,95.6) -- cycle;
+        \draw[white,densely dashed,line width=.65pt] (64,91.5) -- (146,57.5);
+      \fi
+      \draw[bfInk,line width=.6pt] (0,114) -- (146,72);
+      \draw[bfKnownEdge!70!bfInk,line width=.6pt] (18,90.1) -- (86,0);
+      \draw[bfInk,line width=.45pt,dotted] (18,118) -- (18,90.1);
+      \ifnum#2=1
+        \draw[bfGainEdge,line width=.85pt] (64,118) -- (64,29.2);
+        \draw[bfGainEdge,line width=.7pt] (64,29.2) -- (86,0);
+        \draw[bfGainEdge,line width=.7pt] (64,95.6) -- (146,72);
+      \fi
+    \end{scope}
+
+    \draw[bfaxis] (0,118) -- (0,-8);
+    \node[bfsmall,anchor=south west] at (-4,-11) {vertices $n$};
+    \draw[bfaxis] (0,118) -- (152,118);
+    \node[bfsmall,anchor=west] at (154,118) {$s$};
+
+    \draw[bfInk,line width=.45pt] (18,118) -- (18,121);
+    \node[bfsmall] at (18,129) {$3$};
+    \ifnum#2=1
+      \draw[bfGainEdge,line width=.6pt] (64,118) -- (64,121);
+      \node[bfsmall,font=\sffamily\bfseries\fontsize{7.1}{8.3}\selectfont,text=bfGainEdge] at (64,129) {$s_0$};
+    \fi
+    \node[bfsmall] at (130,129) {large $s \to \infty$};
+
+    \node[bfsmall,text=bfKnownText,font=\sffamily\bfseries\fontsize{6.9}{7.9}\selectfont] at (26,20) {Stong};
+    \node[bfsmall,text=bfKnownText,font=\sffamily\fontsize{6.5}{7.5}\selectfont] at (26,29) {$n \ge 6s-3$};
+    \node[bfsmall,text=bfImposText,font=\sffamily\fontsize{6.4}{7.4}\selectfont] at (104,105) {impossible ($n < 2s+1$)};
+
+    \ifnum#2=0
+      \node[bfsmall,fill=bfOpen,inner sep=1.6pt,font=\sffamily\bfseries\fontsize{6.6}{7.6}\selectfont] at (95,46) {Outside Stong ($s \ge 4$)};
+      \node[bfsmall,fill=bfOpen,inner sep=1.3pt,font=\sffamily\fontsize{6.2}{7.2}\selectfont] at (95,57) {($2s+1 \le n < 6s-3$)};
+    \else
+      \node[bfsmall,fill=bfOpen,inner sep=1.2pt,font=\sffamily\fontsize{6.0}{7.0}\selectfont] at (41,74) {may be};
+      \node[bfsmall,fill=bfOpen,inner sep=1.2pt,font=\sffamily\fontsize{6.0}{7.0}\selectfont] at (41,82) {open};
+      \node[bfsmall,fill=bfOpen,inner sep=1.2pt,font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (41,90) {$4{\le}s{<}s_0$};
+      \node[bfsmall,text=white,font=\sffamily\bfseries\fontsize{7.5}{8.5}\selectfont] at (107,27) {Proved here};
+      \node[bfsmall,text=white,font=\sffamily\fontsize{6.5}{7.5}\selectfont] at (107,38) {all $s \ge s_0$, all $n$};
+      \node[bfsmall,text=white,font=\sffamily\fontsize{6.2}{7.2}\selectfont] at (114,53) {Secs.\ 2--4};
+      \node[bfsmall,text=white,font=\sffamily\fontsize{6.1}{7.1}\selectfont] at (128,70) {Sec.\ 6};
+      \node[bfsmall,text=white,font=\sffamily\fontsize{5.6}{6.6}\selectfont,rotate=22] at (93,74) {$n=(2{+}\eta_0)s$};
+    \fi
+  \end{scope}}
+
+\node[bfhead,font=\sffamily\bfseries\fontsize{10.1}{12.2}\selectfont] at (0,7)
+  {Bermond's (1978) Conjecture Holds at Large Rank $s$ (Theorem 1.1)};
+\node[bfbody] at (0,21)
+  {For $G \mathbin{\square} H$ (orders $m,n$; $r \le s$): \textbf{rank} = cycles in a Hamilton decomposition of a factor. Stong: even $m$, $r \ge 3$.};
+\draw[bfrule] (0,31) -- (382,31);
+
+\node[bfhead] at (0,43) {A.\quad Which larger ranks $s$ are covered for every admissible order $n \ge 2s+1$?};
+\node[bfbody] at (0,56) {Odd $m \ge 3$, $r \in \{1,2\}$: Stong's general bound leaves a gap for $s > 3r$; \textbf{Theorem 1.1 solves all $s \ge s_0$}.};
+\node[bfcolumn] (pAleft) at (3,73) {Before: Stong (1991)};
+\node[bfcolumn,text=bfGainEdge] (pAright) at (192,73) {After: Theorem 1.1};
+\draw[bfaxis] ([xshift=5pt]pAleft.east) -- ([xshift=-7pt]pAright.west);
+
+\node[bfbody] at (3,90) {$r = 1$ \quad (Stong covers all $n$ for $s \le 3$; leaves small-$n$ gap for $s \ge 4$)};
+\bfRankBar{3}{98}{0}{22}{1}{3}
+\bfRankBar{192}{98}{1}{22}{1}{3}
+
+\node[bfbody] at (3,138) {$r = 2$ \quad ($s \ge r = 2$; Stong covers all $n$ for $s \le 6$; gap starts at $s = 7$)};
+\bfRankBar{3}{146}{0}{38}{2}{6}
+\bfRankBar{192}{146}{1}{38}{2}{6}
+
+\fill[bfKnown] (3,183) rectangle (14,191);
+\draw[bfKnownEdge,line width=.45pt] (3,183) rectangle (14,191);
+\node[bfsmall,anchor=west] at (18,187) {Prior (all $n$)};
+\fill[bfGain] (68,183) rectangle (79,191);
+\draw[bfGainEdge,line width=.5pt] (68,183) rectangle (79,191);
+\node[bfsmall,anchor=west,text=bfGainEdge] at (83,187) {\textbf{Proved here} (all $n \ge 2s+1$)};
+\begin{scope}[shift={(194,183)}]\bfHatched{0}{0}{11}{8}\end{scope}
+\draw[bfRule,line width=.35pt] (194,183) rectangle (205,191);
+\node[bfsmall,anchor=west] at (209,187) {Gap (open cases possible)};
+\fill[bfImpos] (310,183) rectangle (321,191);
+\draw[bfRule,line width=.35pt] (310,183) rectangle (321,191);
+\node[bfsmall,anchor=west] at (325,187) {Impossible};
+\draw[bfrule] (0,200) -- (382,200);
+
+\node[bfhead] at (0,212) {B.\quad Full $(s, n)$ plane for $r = 1$ and odd $m \ge 3$ (rank $s$ vs.\ vertex count $n$)};
+\node[bfbody] at (0,225) {Stong's $n \ge 6s-3$ left an infinite small-$n$ wedge for $s \ge 4$. Theorem 1.1 closes the entire tail $s \ge s_0$.};
+\node[bfcolumn] (pBleft) at (12,241) {Before: Stong (1991)};
+\node[bfcolumn,text=bfGainEdge] (pBright) at (196,241) {After: Theorem 1.1};
+\draw[bfaxis] ([xshift=5pt]pBleft.east) -- ([xshift=-7pt]pBright.west);
+
+\bfPlaneSN{16}{0}
+\bfPlaneSN{198}{1}
+
+\draw[rounded corners=2pt,bfrule] (0,418) rectangle (382,469);
+\node[bfcolumn] at (8,429) {Where an open case of Bermond's (1978) conjecture can still occur};
+\node[bfbody] at (8,441) {Finite range of ranks $3r+1 \le s < s_0$ (odd $m \ge 3$ arbitrary, $r \in \{1,2\}$, $2s+1 \le n \le 6\lceil s/r\rceil - 4$).};
+\node[bfbody] at (8,452) {Absolute threshold $s_0$ is existential (size unknown); horizontal and vertical scales are schematic.};
+\node[bfbody] at (8,463) {Figure 2 holds large rank $s \ge s_0$ fixed and shows vertex counts $n$, direct methods, and rainbow hosts.};
+\end{tikzpicture}
+\endgroup
+\BermondRankFigEnd

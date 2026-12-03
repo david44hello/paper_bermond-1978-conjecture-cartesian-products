@@ -1,0 +1,151 @@
+\ifdefined\tikzpicture
+  \let\BermondFigSixBegin\relax
+  \let\BermondFigSixEnd\relax
+\else
+  \def\BermondFigSixBegin{\documentclass[tikz,border=3pt]{standalone}\usepackage{amsmath,amssymb}\usetikzlibrary{arrows.meta,positioning,calc}\begin{document}}
+  \def\BermondFigSixEnd{\end{document}}
+\fi
+\BermondFigSixBegin
+\begingroup
+\definecolor{pInk}{HTML}{14261D}
+\definecolor{pDark}{HTML}{0E8348}
+\definecolor{pMid}{HTML}{CBEAD6}
+\definecolor{pLight}{HTML}{F5F9F6}
+\definecolor{pBlue}{HTML}{1B6CA8}
+\definecolor{pRed}{HTML}{C23038}
+\definecolor{pRule}{HTML}{99AAA0}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\scriptsize,
+  >=Latex,
+  pbox/.style={draw=pRule, fill=pLight, rounded corners=2.5pt, line width=0.45pt},
+  vhub/.style={rectangle, rounded corners=1.5pt, draw=pDark, fill=pMid, line width=0.75pt, inner sep=1.8pt, minimum size=10pt, font=\sffamily\fontsize{6.0}{6.8}\selectfont},
+  vmark/.style={circle, draw=pRed, fill=pRed!14, line width=0.8pt, inner sep=1pt, minimum size=12pt, font=\sffamily\fontsize{5.9}{6.6}\selectfont},
+  phead/.style={font=\sffamily\bfseries\fontsize{7.4}{8.5}\selectfont, text=pInk, anchor=west}
+]
+
+\filldraw[pbox] (0.00, 3.55) rectangle (7.30, 6.70);
+\filldraw[pbox] (7.70, 3.55) rectangle (15.00, 6.70);
+\filldraw[pbox] (0.00, 0.00) rectangle (7.30, 3.18);
+\filldraw[pbox] (7.70, 0.00) rectangle (15.00, 3.18);
+
+\node[phead] at (0.20, 6.40) {Step 1.\; Peel Hamilton cycle $C \supset X$ (Dirac) \& pack $H^*$};
+
+\begin{scope}[shift={(1.75, 4.92)}]
+  \fill[pMid!55] (0,0) circle (0.98cm);
+  \draw[pDark, line width=0.9pt, densely dashed] (0,0) circle (0.98cm);
+  \foreach \k/\ang in {0/90, 1/45, 2/0, 3/-45, 4/-90, 5/-135, 6/180, 7/135} {
+    \node[circle, draw=pInk, fill=white, line width=0.55pt, inner sep=0pt, minimum size=4.5pt] (c\k) at (\ang:0.98) {};
+  }
+  \draw[pRed, line width=1.65pt, ->] (c7) to[bend left=18] node[above left=-1pt, font=\sffamily\bfseries\fontsize{6.2}{7}\selectfont, text=pRed] {$e_0$} (c0);
+  \draw[pRed, line width=1.45pt, ->] (c1) to[bend left=18] node[above right=-1pt, font=\sffamily\fontsize{6.0}{7}\selectfont, text=pRed] {$e_1$} (c2);
+  \draw[pRed, line width=1.45pt, ->] (c3) to[bend left=18] node[below right=-1pt, font=\sffamily\fontsize{6.0}{7}\selectfont, text=pRed] {$e_2$} (c4);
+  \draw[pRed, line width=1.45pt, ->] (c5) to[bend left=18] node[left=0pt, font=\sffamily\fontsize{6.0}{7}\selectfont, text=pRed] {$e_3$} (c6);
+  \node[font=\sffamily\bfseries\fontsize{6.8}{7.8}\selectfont, text=pDark] at (0, 0.14) {$H$};
+  \node[font=\sffamily\fontsize{5.9}{6.8}\selectfont, text=pInk] at (0, -0.22) {$C \supset X$};
+\end{scope}
+
+\draw[pInk, line width=0.9pt, ->] (3.00, 4.92) -- (3.68, 4.92);
+\node[font=\sffamily\fontsize{5.6}{6.4}\selectfont, text=pInk] at (3.34, 5.14) {peel $C$};
+
+\begin{scope}[shift={(5.45, 4.92)}]
+  \draw[pDark, fill=white, rounded corners=2pt, line width=0.7pt] (-1.65, -0.96) rectangle (1.65, 0.96);
+  \node[font=\sffamily\bfseries\fontsize{6.3}{7.2}\selectfont, text=pDark] at (0, 0.72) {$\vec{H}^* = \vec{H} \setminus C$ (Lem.~\ref{lem:orientation})};
+  \draw[pBlue, fill=pBlue!12, rounded corners=2pt, line width=0.6pt] (-1.48, -0.10) rectangle (-0.08, 0.44);
+  \node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=pBlue] at (-0.78, 0.17) {reservoir $G_1$};
+  \draw[pDark, fill=pMid, rounded corners=2pt, line width=0.6pt] (0.08, -0.10) rectangle (1.48, 0.44);
+  \node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=pInk] at (0.78, 0.17) {$G_2 \to \{G_2^w\}$};
+  \node[font=\sffamily\fontsize{5.9}{6.8}\selectfont, text=pInk, align=center] at (0, -0.52) {KS Lem.~7.1 packs $G_2$\\\textbf{automatically disjoint from $X$}};
+\end{scope}
+
+\node[phead] at (7.90, 6.40) {Step 2.\; Contract $e_0 = \overrightarrow{x_0 y_0}$ in $G_1 \cup \{e_0\}$ (KOT Thm.~16)};
+
+\node[vmark] (x0) at (9.15, 5.20) {$x_0$};
+\node[vmark] (y0) at (10.35, 5.20) {$y_0$};
+\draw[pRed, line width=1.55pt, ->] (x0) -- node[above=1pt, font=\sffamily\bfseries\fontsize{6.3}{7}\selectfont, text=pRed] {$e_0$} (y0);
+
+\foreach \dy in {0.42, 0.0, -0.42} {
+  \draw[pBlue, line width=0.75pt, ->] (8.25, 5.20+\dy) -- (x0);
+}
+\node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=pBlue] at (8.45, 4.40) {$N^-_{G_1}(x_0)$};
+\foreach \dy in {0.42, 0.0, -0.42} {
+  \draw[pDark, line width=0.75pt, ->] (y0) -- (11.25, 5.20+\dy);
+}
+\node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=pDark] at (11.05, 4.40) {$N^+_{G_1}(y_0)$};
+
+\draw[pInk, line width=0.95pt, ->] (11.45, 5.20) -- (12.15, 5.20);
+\node[font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=pInk] at (11.80, 5.43) {contract};
+
+\node[vmark, minimum size=13pt] (zs) at (13.35, 5.20) {$z^*$};
+\foreach \dy in {0.38, 0.0, -0.38} {
+  \draw[pBlue, line width=0.75pt, ->] (12.50, 5.20+\dy) -- (zs);
+  \draw[pDark, line width=0.75pt, ->] (zs) -- (14.20, 5.20+\dy);
+}
+\draw[pDark, line width=1.15pt, densely dashed, ->] (14.20, 4.82) .. controls (14.45, 3.96) and (12.25, 3.96) .. (12.50, 4.82);
+\node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=pDark] at (13.35, 3.98) {expand $z^* \Rightarrow C_0 = \{e_0\} \cup P_0$};
+\node[font=\sffamily\fontsize{5.9}{6.8}\selectfont, text=pInk, anchor=west] at (7.95, 3.76) {$\vec{H}_{\mathrm{rem}} = \vec{H} \setminus C_0$ is exactly $h$-regular.};
+
+\node[phead] at (0.20, 2.88) {Step 3.\; Hall matching $w \leftrightarrow e_w$ on colour-$0$ spokes $J_1^0$};
+
+\node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=pDark] at (1.05, 2.46) {Hubs $W_{\mathrm{hub}}$ ($h$)};
+\node[vhub] (w1) at (1.05, 1.98) {$w_1$};
+\node[vhub] (w2) at (1.05, 1.28) {$w_2$};
+\node[vhub] (w3) at (1.05, 0.58) {$w_3$};
+
+\node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=pRed] at (3.00, 2.46) {Marks $X \setminus \{e_0\}$};
+\node[vmark] (e1) at (3.00, 1.98) {$e_1$};
+\node[vmark] (e2) at (3.00, 1.28) {$e_2$};
+\node[vmark] (e3) at (3.00, 0.58) {$e_3$};
+
+\draw[pRule, line width=0.5pt] (w1) -- (e2);
+\draw[pRule, line width=0.5pt] (w2) -- (e1);
+\draw[pRule, line width=0.5pt] (w2) -- (e3);
+\draw[pRule, line width=0.5pt] (w3) -- (e2);
+\draw[pDark, line width=1.5pt] (w1) -- (e1);
+\draw[pDark, line width=1.5pt] (w2) -- (e2);
+\draw[pDark, line width=1.5pt] (w3) -- (e3);
+
+\begin{scope}[shift={(5.52, 1.32)}]
+  \draw[pRule, fill=white, rounded corners=2pt, line width=0.45pt] (-1.56, -1.04) rectangle (1.56, 1.10);
+  \node[font=\sffamily\bfseries\fontsize{6.0}{7}\selectfont, text=pInk] at (0.0, 0.90) {Safe pair $(e_w, w)$};
+  \node[vmark, minimum size=11.5pt] (sx) at (-0.78, 0.34) {$x_w$};
+  \node[vmark, minimum size=11.5pt] (sy) at (0.78, 0.34) {$y_w$};
+  \node[vhub, minimum size=9.5pt]  (sw) at (0.0, -0.28) {$w$};
+  \draw[pRed, line width=1.4pt, ->] (sx) -- node[above=0.5pt, font=\sffamily\fontsize{5.7}{6.5}\selectfont, text=pRed] {$e_w$} (sy);
+  \draw[pBlue, line width=0.9pt, ->] (sx) -- node[left=0pt, font=\sffamily\fontsize{5.4}{6.1}\selectfont, text=pBlue] {$J_1^0$} (sw);
+  \draw[pBlue, line width=0.9pt, ->] (sy) -- node[right=0pt, font=\sffamily\fontsize{5.4}{6.1}\selectfont, text=pBlue] {$J_1^0$} (sw);
+  \node[font=\sffamily\fontsize{5.1}{6.1}\selectfont, text=pInk, align=center] at (0.0, -0.74) {eligible ($x_w,y_w \notin B_w$);\\$\Pr(\text{both in } J_1^0 \mid \text{elig.}) > 1/9$};
+\end{scope}
+
+\node[phead] at (7.90, 2.88) {Step 4.\; $11$-edge slot on $F_w^1$ \& KS Lem.~8.3 completion};
+
+\node[font=\sffamily\fontsize{6.0}{6.8}\selectfont, text=pInk, anchor=west] at (7.95, 2.48) {Reserved initial $11$-edge segment inside connector $L_w \subset F_w^1$:};
+
+\def\slotY{1.75}
+\foreach \i/\px in {0/8.10, 1/8.60, 2/9.10, 3/9.60, 4/10.10, 7/12.60, 8/13.10, 9/13.60, 10/14.10, 11/14.60} {
+  \node[circle, draw=pInk, fill=white, line width=0.55pt, inner sep=0pt, minimum size=4.8pt] (f\i) at (\px, \slotY) {};
+}
+\node[vmark, minimum size=13pt] (f5) at (10.72, \slotY) {$x_w$};
+\node[vmark, minimum size=13pt] (f6) at (11.98, \slotY) {$y_w$};
+
+\foreach \i in {0,1,2,3,4,6,7,8,9,10} {
+  \pgfmathtruncatemacro{\j}{\i+1}
+  \draw[pBlue, line width=0.95pt, ->] (f\i) -- (f\j);
+}
+\draw[pRed, line width=1.7pt, ->] (f5) -- node[above=2pt, font=\sffamily\bfseries\fontsize{6.1}{6.9}\selectfont, text=pRed] {$e_w$ (edge 6)} (f6);
+
+\draw[pBlue, line width=0.55pt] (8.10, 1.38) -- (8.10, 1.30) -- (10.72, 1.30) -- (10.72, 1.38);
+\node[font=\sffamily\fontsize{5.5}{6.3}\selectfont, text=pBlue] at (9.41, 1.13) {5-edge bridge ($G_1 \setminus C_0$)};
+\draw[pBlue, line width=0.55pt] (11.98, 1.38) -- (11.98, 1.30) -- (14.60, 1.30) -- (14.60, 1.38);
+\node[font=\sffamily\fontsize{5.5}{6.3}\selectfont, text=pBlue] at (13.29, 1.13) {5-edge bridge ($G_1 \setminus C_0$)};
+
+\node[draw=pDark, fill=pMid, rounded corners=2pt, line width=0.65pt, align=center, inner sep=2.5pt, font=\sffamily\fontsize{5.4}{6.5}\selectfont, text=pInk] at (11.35, 0.52)
+  {KS Lem.~8.3 fills $Y_w^1$ intervals in $G_1'$ $\;\Rightarrow\;$ \textbf{Hamilton cycles $\{C_0\} \cup \{C_w\}$}\\partition $E(H)$ with \textbf{one marked edge per cycle} ($e_0 \in C_0$, $e_w \in C_w$).};
+
+\draw[pInk, line width=0.95pt, ->] (7.30, 5.12) -- (7.70, 5.12);
+\draw[pInk, line width=0.95pt, ->] (7.30, 1.58) -- (7.70, 1.58);
+\draw[pInk, line width=0.85pt, ->] (11.35, 3.55) -- (11.35, 3.36) -- (3.65, 3.36) -- (3.65, 3.18);
+
+\end{tikzpicture}
+\endgroup
+\BermondFigSixEnd
