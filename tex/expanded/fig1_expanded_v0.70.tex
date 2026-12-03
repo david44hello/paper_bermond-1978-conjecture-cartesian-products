@@ -1,0 +1,145 @@
+\ifdefined\tikzpicture
+  \let\BermondExpFigOneBegin\relax
+  \let\BermondExpFigOneEnd\relax
+\else
+  \def\BermondExpFigOneBegin{\documentclass[tikz,border=1pt]{standalone}\begin{document}}
+  \def\BermondExpFigOneEnd{\end{document}}
+\fi
+\BermondExpFigOneBegin
+\begingroup
+\definecolor{bfInk}{HTML}{192A26}
+\definecolor{bfKnown}{HTML}{355C50}
+\definecolor{bfGain}{HTML}{A6CDB5}
+\definecolor{bfOpen}{HTML}{EBECE9}
+\definecolor{bfHatch}{HTML}{939792}
+\definecolor{bfRule}{HTML}{9EA9A0}
+\begin{tikzpicture}[
+  x=1pt,y=-1pt,text=bfInk,
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  bfbody/.style={font=\sffamily\fontsize{7.9}{9.4}\selectfont,anchor=west},
+  bfsmall/.style={font=\sffamily\fontsize{7.3}{8.4}\selectfont},
+  bfhead/.style={font=\sffamily\bfseries\fontsize{10.1}{11.8}\selectfont,anchor=west},
+  bfcolumn/.style={font=\sffamily\bfseries\fontsize{7.8}{9.2}\selectfont,anchor=west},
+  bfaxis/.style={draw=bfInk,line width=.5pt,->,>=stealth},
+  bfseg/.style={draw=bfInk,line width=.5pt},
+  bfrule/.style={draw=bfRule,line width=.4pt}]
+
+\def\bfHatched#1#2#3#4{%
+  \begin{scope}
+    \clip (#1,#2) rectangle (#3,#4);
+    \fill[bfOpen] (#1,#2) rectangle (#3,#4);
+    \foreach \u in {-90,-84,...,164}
+      \draw[bfHatch,line width=.34pt] (\u,#4) -- ++(100,-100);
+  \end{scope}}
+\def\bfColumns#1#2#3{%
+  \node[bfcolumn] (bfleft#1) at (3,#1) {Before: #2};
+  \node[bfcolumn] (bfright#1) at (192,#1) {After: #3};
+  \draw[bfaxis] ([xshift=5pt]bfleft#1.east) -- ([xshift=-7pt]bfright#1.west);}
+\def\bfOrderBar#1#2#3#4{%
+  \begin{scope}[shift={(#1,#2)}]
+    \ifnum#3=0 \bfHatched{0}{0}{#4}{12}%
+    \else \fill[bfGain] (0,0) rectangle (#4,12);\fi
+    \fill[bfKnown] (#4,0) rectangle (157,12);
+    \draw[bfaxis] (0,13) -- (163,13);
+    \draw[bfInk,line width=.5pt] (0,13) -- (0,16) (#4,13) -- (#4,16);
+    \node[bfsmall,anchor=west] at (0,23) {$2s+1$};
+    \node[bfsmall] at (#4,23) {$N$};
+    \node[bfsmall] at (161,23) {$n$};
+  \end{scope}}
+\def\bfLandscape#1#2{%
+  \begin{scope}[shift={(#1,277)}]
+    \ifnum#2=0
+      \bfHatched{0}{0}{111}{52}
+    \else
+      \bfHatched{0}{0}{38}{52}
+      \fill[bfGain] (38,0) rectangle (111,52);
+    \fi
+    \fill[bfKnown] (111,0) rectangle (142,52);
+    \foreach \y/\m in {43/3,29/5,15/7}{
+      \node[bfsmall,anchor=east] at (-4,\y) {$\m$};
+      \draw[bfInk] (-2,\y) -- (0,\y);
+      \ifnum#2=1
+        \draw[bfInk,line width=1.25pt] (1.2,\y) -- (38,\y);
+        \fill[bfInk] (1.2,\y) circle[radius=1.4pt];
+      \fi}
+    \node[bfsmall,anchor=east] at (-3,1) {$\vdots$};
+    \draw[bfaxis] (0,53) -- (0,-6);
+    \node[bfsmall,anchor=south] at (0,-8) {$m$};
+    \draw[bfaxis] (0,53) -- (149,53);
+    \foreach \x/\v in {0/{2+1/s},38/{2+\eta},74/{4},111/{t_s}}{
+      \draw[bfInk,line width=.45pt] (\x,53) -- (\x,56);
+      \node[bfsmall] at (\x,64) {$\v$};}
+    \node[bfsmall,anchor=east] at (149,64) {$n/s$};
+    \ifnum#2=1
+      \draw[bfInk,line width=.6pt,->,>=stealth] (74,72) -- (74,75) -- (147,75);
+      \node[bfsmall] at (108,83) {bipartite $H$ ($n/s\ge 4$)};
+    \fi
+  \end{scope}}
+
+\node[bfhead,font=\sffamily\bfseries\fontsize{10.1}{12.4}\selectfont] at (0,7)
+  {Bermond's (1978) Conjecture on Cartesian Products: Expanded Overview};
+\node[bfbody] at (0,21) {Panels~A--B: $G \mathbin{\square} H$ ($m,n$ vertices; ranks $r\le s$). Panel~C: prescribed marks (Theorem~1.5).};
+\draw[bfrule] (0,31) -- (357,31);
+
+\node[bfhead] at (0,43) {A.\quad Uniform large-rank resolution for every factor order (Theorem 1.1)};
+\node[bfbody] at (0,56) {Stong covers even $m$, $r\ge3$, or $s\le3r$. Bars show odd $m$, $r=1,2$, and \textbf{large rank $s\ge s_0$}.};
+\bfColumns{72}{Stong (1991)}{Theorem 1.1}
+\node[bfbody] at (3,88) {$r=1\qquad N=6s-3$};
+\bfOrderBar{3}{96}{0}{120} \bfOrderBar{192}{96}{1}{120}
+\node[bfbody] at (3,134) {$r=2\qquad N=6\lceil s/2\rceil-3$};
+\bfOrderBar{3}{142}{0}{30} \bfOrderBar{192}{142}{1}{30}
+
+\fill[bfKnown] (3,177) rectangle (14,185);
+\node[bfsmall,anchor=west] at (18,181) {Prior literature};
+\fill[bfGain] (88,177) rectangle (99,185);
+\node[bfsmall,anchor=west] at (103,181) {Proved here};
+\begin{scope}[shift={(162,177)}]\bfHatched{0}{0}{11}{8}\end{scope}
+\node[bfsmall,anchor=west] at (177,181) {Not covered by indicated result};
+\draw[bfInk,line width=1.25pt] (304,181) -- (315,181);
+\fill[bfInk] (304,181) circle[radius=1.4pt];
+\node[bfsmall,anchor=west] at (319,181) {Thm.\ 1.4};
+\draw[bfrule] (0,194) -- (357,194);
+
+\node[bfhead] at (0,206) {B.\quad Direct constructions reusing the given factor cycles};
+\node[bfbody] at (0,220) {For $C_m \mathbin{\square} H$ (odd $m$, $s>3$), where $t_s = 6 - 3/s$:};
+\bfColumns{236}{Stong (1991)}{Thm.\ 1.2, Cor.\ 1.3, Thm.\ 1.4}
+\bfLandscape{20}{0} \bfLandscape{209}{1}
+
+\node[bfbody] at (0,371) {\textbf{1.2}\; $n/s\ge 2+\eta$, $s\ge s_1(\eta)$.\; \textbf{1.3}\; Bipartite $H$ ($n/s\ge 4$).\; \textbf{1.4}\; Odd $m$, $s\ge s_3(m)$, to $2+1/s$.};
+\node[bfsmall,anchor=west] at (0,384) {Theorem~1.1 covers the hatched sliver uniformly for $s \ge s_0$.};
+\draw[bfrule] (0,393) -- (357,393);
+
+\node[bfhead] at (0,405) {C.\quad Prescribed rainbow decompositions in almost-complete hosts (Theorem 1.5)};
+\node[bfbody] at (0,418) {Simple $2s$-regular $H$ ($n \ge n_0'$), $s$-edge $X \subset E(H)$ with $\Delta(X) \le 2$ (cycles allowed).};
+\node[bfbody] at (0,430) {Each Hamilton cycle gets one of the $s$ marked edges (prior work: complete host $K_n$, odd $n$).};
+\bfColumns{445}{Liu--Chen / Javadi--Miralaei}{Theorem 1.5 (Sec.\ 7)}
+
+\begin{scope}[shift={(3,456)}]
+  \bfHatched{0}{0}{152}{12}
+  \draw[bfseg] (0,13) -- (152,13);
+  \draw[bfInk,line width=.5pt] (0,13) -- (0,16) (152,13) -- (152,16);
+  \fill[bfKnown] (152,6) circle[radius=3.8pt];
+  \draw[bfInk,line width=.5pt] (152,6) circle[radius=3.8pt];
+  \node[bfsmall,anchor=west] at (0,24) {$(1-\xi)n$};
+  \node[bfsmall] at (72,24) {degree $2s$};
+  \node[bfsmall,anchor=east] at (158,24) {$n-1$ (odd $n$)};
+\end{scope}
+\begin{scope}[shift={(192,456)}]
+  \fill[bfGain] (0,0) rectangle (152,12);
+  \draw[bfseg] (0,13) -- (152,13);
+  \draw[bfInk,line width=.5pt] (0,13) -- (0,16) (152,13) -- (152,16);
+  \fill[bfKnown] (152,6) circle[radius=3.8pt];
+  \draw[bfInk,line width=.5pt] (152,6) circle[radius=3.8pt];
+  \node[bfsmall,anchor=west] at (0,24) {$(1-\xi)n$};
+  \node[bfsmall] at (72,24) {degree $2s$};
+  \node[bfsmall,anchor=east] at (158,24) {$n-1$ (odd $n$)};
+\end{scope}
+\node[bfsmall,anchor=west] at (0,491) {Also here: $5$-row near-complete proof exchanging $\le 2$ edges for non-edges (Sec.\ 8); worked examples (Sec.\ 9).};
+
+\draw[rounded corners=2pt,bfrule] (0,502) rectangle (357,548);
+\node[bfcolumn] at (8,513) {Where an open case of Bermond's conjecture can still occur};
+\node[bfbody] at (8,526) {$4\le s<s_0$, odd $m$, $r\in\{1,2\}$, $s>3r$, and $2s+1\le n\le 6\lceil s/r\rceil-4$.};
+\node[bfbody] at (8,539) {Thresholds $s_0$, $s_1(\eta)$, $s_3(m)$, $n_0'$ are existential; horizontal scales are schematic.};
+\end{tikzpicture}
+\endgroup
+\BermondExpFigOneEnd

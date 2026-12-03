@@ -1,0 +1,1282 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,shapes.geometric}
+
+\definecolor{stongDark}{RGB}{42,84,78}
+\definecolor{newMid}{RGB}{138,186,162}
+\definecolor{openLight}{RGB}{236,236,236}
+\definecolor{accentBlue}{RGB}{55,108,148}
+\definecolor{carrierRed}{RGB}{128,44,47}
+\definecolor{accentAmber}{RGB}{204,136,36}
+\definecolor{inkGray}{RGB}{72,72,72}
+
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{
+  pdftitle={Expanded Version of "Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank"},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\boxprod}{\mathbin{\square}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\od}{\mathrm{od}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\raw}{\mathrm{raw}}
+\newcommand{\KS}{\mathrm{KS}}
+\newcommand{\KOT}{\mathrm{KOT}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\one}{\mathbf{1}}
+
+\newcommand{\paperversion}{1.01}
+\newcommand{\paperdate}{December 3, 2026}
+\newcommand{\paperfirstdate}{December 3, 2026}
+
+\title[Bermond's (1978) Conjecture on Cartesian Products (Expanded)]{Expanded Version of ``Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank''}
+\author{Dave Goel}
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\begin{document}
+
+\maketitle
+\vspace{-15pt}
+
+\begin{center}
+\footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
+\end{center}
+
+\medskip
+{\footnotesize\noindent\textbf{NOTE:} This is an expanded version of the more focused article~\cite{GoelFocused}: \url{https://doi.org/10.5281/zenodo.24781765}}
+\smallskip
+
+\begin{abstract}
+In 1978, Bermond conjectured that the Cartesian product of any two graphs whose edges partition into Hamilton cycles again admits such a partition. If two finite simple graphs decompose into $r$ and $s$ Hamilton cycles, call $r$ and $s$ their \emph{ranks}. We prove Bermond's conjecture uniformly at large rank: there exists an absolute constant $s_0$ such that whenever $\max(r, s) \ge s_0$, the Cartesian product decomposes into $r + s$ edge-disjoint Hamilton cycles. This threshold depends on neither factor's order nor the smaller rank, and requires no order slack beyond simplicity.
+
+Stong's (1991) theorem left open large-rank cases in which the smaller-rank factor has odd order and rank~$1$ or~$2$, and the larger-rank factor has order below his linear bound in the rank ratio; our uniform theorem closes all remaining large-rank cases. We also prove two standalone theorems that build the product cycles directly from the given factor cycles: for every fixed $\eta > 0$, a uniform resolution whenever the larger rank $s$ is sufficiently large in terms of $\eta$ ($s \ge s_1(\eta)$) and its factor has order $n \ge (2 + \eta) s$ (immediately covering every product with a large-rank bipartite Hamilton-decomposable factor), and for each fixed odd cycle $C_m$, a complete resolution across all admissible orders $n \ge 2s + 1$ once $s$ is large relative to $m$. In addition, for every sufficiently large almost-complete $2s$-regular graph $H$ on $n$ vertices and every $s$-edge subgraph $X$ of maximum degree at most~$2$ (allowing cycles), we construct a Hamilton decomposition placing one edge of $X$ in each cycle. Finally, in the near-complete regime ($n = 2s + d$ with small $d/n$), we give an alternative five-row construction whose auxiliary $2s$-regular host differs from $H$ in symmetric difference at most~$4$ (exchanging at most two edges for two non-edges) regardless of $d$, together with non-bipartite twin-clique hosts at the bipartite threshold $n = 4s$ and worked small-order traces.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ and $H$ be finite simple graphs of orders $m = |V(G)| \ge 3$ and $n = |V(H)| \ge 3$. Their \emph{Cartesian product} $G \boxprod H$ has vertex set $V(G) \times V(H)$, with $(u,x)$ adjacent to $(v,y)$ whenever either $uv \in E(G)$ and $x = y$, or $u = v$ and $xy \in E(H)$. A graph is \emph{Hamilton-decomposable} of \emph{rank}~$r$ if its edge set can be partitioned into $r$ edge-disjoint Hamilton cycles (so it is $2r$-regular). If $G$ and $H$ are Hamilton-decomposable of ranks $r$ and $s$, then $G \boxprod H$ is $2(r+s)$-regular, so any Hamilton decomposition of $G \boxprod H$ must consist of precisely $r + s$ spanning cycles.
+
+Kotzig~\cite{Kotzig1973} showed that the Cartesian product of two cycles decomposes into two Hamilton cycles and asked whether the Cartesian product of any three cycles decomposes into three Hamilton cycles. Foregger~\cite{Foregger1978} answered Kotzig's three-cycle question affirmatively in 1978. In the same year, Bermond~\cite[Conjecture~1.11]{Bermond1978} formulated the general conjecture that bears his name: \emph{if $G$ and $H$ are Hamilton-decomposable graphs, then $G \boxprod H$ is Hamilton-decomposable.} The conjecture was highlighted as Conjecture~2 in the survey of Alspach, Bermond, and Sotteau~\cite{AlspachBermondSotteau1990}, as Conjecture~8.30 in Bondy's chapter of the \emph{Handbook of Combinatorics}~\cite[p.~89]{Bondy1995}, and more recently as a central open problem in the literature on cycle decompositions of products~\cite{AberleGoldMosheOffner2025,AxenovichOffnerTompkins2021}.
+
+\begin{figure}[p]
+\centering
+\input{./fig1_expanded_v0.70.tex}
+\caption{Overview of all main results of this expanded version against prior literature. Panels~A and~B compare Stong's (1991) benchmark~\eqref{eq:stong} with Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:D} and Corollary~\ref{cor:C}. Panel~C shows Theorem~\ref{thm:E} extending the complete-host ($2s = n - 1$, odd $n$) theorem of Liu--Chen~\cite{LiuChen2023} (linear forests)---and the maximum-degree-$2$ case of Javadi--Miralaei~\cite{JavadiMiralaei2026} (arbitrary $s$-edge subgraphs)---across the almost-complete band $2s \ge (1 - \xi)n$ (for a small absolute constant $\xi > 0$).}\label{fig:tldr}
+\end{figure}
+
+Early progress came from Aubert and Schneider, who decomposed products of complete graphs $K_m \boxprod K_n$~\cite{AubertSchneider1981} and proved that $C_m \boxprod H$ is Hamilton-decomposable whenever $H$ has rank~$2$~\cite{AubertSchneider1982}, which by grouping cycles yields Bermond's conjecture whenever $\max(r, s) \le 2\min(r, s)$ (and, by induction, for all finite products of cycles). The standing general benchmark for more than three decades has been the theorem of Stong~\cite{Stong1991}.
+
+Ordering the ranks so that $1 \le r \le s$ (with $m = |V(G)|$ and $n = |V(H)|$), Stong proved that $G \boxprod H$ is Hamilton-decomposable whenever any one of the following four conditions holds:
+\begin{equation}\label{eq:stong}
+  s \le 3r, \qquad r \ge 3, \qquad m \text{ is even}, \qquad \text{or} \qquad n \ge 6\lceil s/r \rceil - 3.
+\end{equation}
+
+Thus the entire unresolved portion of Bermond's conjecture lies in the regime where $m \ge 3$ is odd, $r \in \{1, 2\}$, $s > 3r$ (so $s \ge 4$), and $2s + 1 \le n \le 6\lceil s/r \rceil - 4$. For $r = 1$ and odd~$m$, Stong's order criterion leaves the interval $2s + 1 \le n \le 6s - 4$ whenever $s \ge 4$. Although special structured families inside this band are known---such as products of complete graphs~\cite{AubertSchneider1981}, which include $C_3 \boxprod K_{2s+1}$---no general theorem previously handled arbitrary Hamilton-decomposable graphs $H$ below Stong's threshold $6\lceil s/r \rceil - 3$.
+
+\subsection{Main results}
+
+Our main theorem resolves Bermond's conjecture uniformly once the larger rank exceeds an absolute constant.
+
+\begin{theorem}[Uniform asymptotic resolution of Bermond's conjecture]\label{thm:A}
+There exists an absolute constant $s_0$ (independent of $m, n, r, G, H$) such that for every integer $s \ge s_0$, every integer $r \ge 1$, every simple Hamilton-decomposable graph $G$ of rank~$r$ on $m \ge 3$ vertices, and every simple Hamilton-decomposable graph $H$ of rank~$s$ on $n \ge 2s + 1$ vertices, the Cartesian product $G \boxprod H$ admits a Hamilton decomposition into $r + s$ edge-disjoint Hamilton cycles.
+\end{theorem}
+
+Theorem~\ref{thm:A} imposes no slack on the order $n$ beyond the simplicity bound $n \ge 2s + 1$, and its threshold $s_0$ does not depend on the order $m$ of $G$. Every remaining open case of Bermond's conjecture therefore satisfies
+\[
+  4 \le s < s_0, \qquad m \ge 3 \text{ odd}, \qquad r \in \{1,2\}, \qquad s > 3r, \qquad 2s + 1 \le n \le 6\lceil s/r \rceil - 4.
+\]
+Figure~\ref{fig:tldr} displays these results against prior literature.
+
+In proving Theorem~\ref{thm:A}, we also obtain two standalone supplied-decomposition theorems (plus an immediate bipartite corollary) that build the Hamilton decomposition of $G \boxprod H$ directly from the \emph{given} Hamilton decompositions of $G$ and $H$, without re-decomposing $H$ via dense-graph absorption.
+
+\begin{theorem}[Fixed-slack resolution from supplied decompositions]\label{thm:B}
+For every fixed $\eta > 0$, there exists $s_1(\eta)$ (independent of $m$) such that for every integer $s \ge s_1(\eta)$, every integer $r \ge 1$, every simple Hamilton-decomposable graph $G$ of rank~$r$ on $m \ge 3$ vertices, and every simple Hamilton-decomposable graph $H$ of rank~$s$ on $n \ge (2 + \eta)s$ vertices, $G \boxprod H$ admits a Hamilton decomposition.
+\end{theorem}
+
+Every simple bipartite $2s$-regular graph has at least $2s$ vertices in each bipartition class and hence order $n \ge 4s$. Setting $\eta = 2$ in Theorem~\ref{thm:B} immediately resolves Bermond's conjecture for all simple bipartite graphs of sufficiently large rank.
+
+\begin{corollary}[All simple bipartite graphs at large rank]\label{cor:C}
+Set $s_2 := s_1(2)$. For every integer $s \ge s_2$, every integer $r \ge 1$, every simple Hamilton-decomposable graph $G$ of rank~$r$ on $m \ge 3$ vertices, and every simple bipartite Hamilton-decomposable graph $H$ of rank~$s$, the Cartesian product $G \boxprod H$ admits a Hamilton decomposition.
+\end{corollary}
+
+In the opposite direction, if the odd cycle factor $C_m$ is held fixed, the supplied-decomposition method reaches all the way down to the simplicity threshold $n = 2s + 1$.
+
+\begin{theorem}[Every fixed odd cycle factor down to $n = 2s + 1$]\label{thm:D}
+For every fixed odd integer $m \ge 3$, there exists $s_3(m)$ such that for every integer $s \ge s_3(m)$ and every simple Hamilton-decomposable graph $H$ of rank~$s$ on $n \ge 2s + 1$ vertices, the Cartesian product $C_m \boxprod H$ admits a Hamilton decomposition.
+\end{theorem}
+
+Although Theorem~\ref{thm:A} provides a uniform threshold independent of~$m$, Theorem~\ref{thm:D} is proved directly from the supplied cycles using only Sections~\ref{sec:slab}--\ref{sec:stage1}, avoiding both the R\"odl nibble of Section~\ref{sec:absorber} and the dense-graph absorption of Section~\ref{sec:near-complete}.
+
+To close the near-complete sliver uniformly across all odd $m \ge 3$, Section~\ref{sec:near-complete} proves an independent prescribed-forest rainbow Hamilton decomposition theorem (Theorem~\ref{thm:PFL}) for all sufficiently large almost-complete $2s$-regular graphs. In Section~\ref{sec:thmE} of this expanded edition, we strengthen that result to arbitrary maximum-degree-$2$ subgraphs (allowing cycles):
+
+\begin{theorem}[Prescribed maximum-degree-$2$ rainbow Hamilton decompositions]\label{thm:E}
+There exist absolute constants $\xi > 0$ (fixed in~\eqref{eq:xi-def}) and $n_0'$ such that for every simple $2s$-regular graph $H$ on $n \ge n_0'$ vertices with $2s \ge (1 - \xi) n$, and every $s$-edge subgraph $X \subset E(H)$ with maximum degree $\Delta(X) \le 2$ (allowing cycles, including triangles), there exists a Hamilton decomposition $C_1, \dots, C_s$ of $H$ in which $X$ is rainbow (each $C_i$ contains exactly one edge of $X$).
+\end{theorem}
+
+Beyond the results of the focused article~\cite{GoelFocused}, this expanded edition proves Theorem~\ref{thm:E} via a bounded-degree wheel restriction using Ehard--Glock--Joos~\cite{EhardGlockJoos2020} (Section~\ref{sec:thmE}), presents an alternative five-row near-complete construction exchanging at most two edges for two non-edges regardless of deficit (Section~\ref{sec:five-row}), and supplies concrete twin-clique $n = 4s$ hosts and worked small-order traces (Section~\ref{sec:examples}).
+
+\subsection{Overview of the proof and constant coupling}\label{sec:overview}
+
+We split the proof according to the order of the larger-rank factor $H$ at a single fixed slack $\eta_0 > 0$. In the direct cut-switching approach, switching $s$ disjoint edges on a cut leaves a free-vertex fraction of roughly $f = (n - 2s)/n$ (up to four excluded core sites and parity quotas); repairing the $\F_2$ circuit rank and absorbing paths uniformly in~$m$ require a linear free-vertex reservoir $f = \Omega(\eta)$, which vanishes as $s$ grows at $n = 2s + 1$. When $m$ is held fixed (Theorem~\ref{thm:D}), we manufacture $\approx n/m$ free vertices on each cut even at $n = 2s + 1$ by omitting one cut per color, but that slack vanishes as $m \to \infty$. In the uniform near-complete sliver ($2s + 1 \le n < (2 + \eta_0)s$), we therefore switch from cut-switching to per-layer spanning-path decompositions:
+\begin{enumerate}
+  \item \emph{Fixed-slack regime ($n \ge (2 + \eta_0) s$, Sections~\ref{sec:slab}--\ref{sec:absorber}):} Starting from $H = H_1 \oplus \dots \oplus H_s$, we wire $C_m \boxprod H_1$ into two spanning carrier tours (blue and red) and switch edges along cuts using rainbow matchings whose $\F_2$ signed-crossing matrices are nonsingular (Section~\ref{sec:slab}). A unified random greedy and bounded-edit rank-repair procedure (Section~\ref{sec:stage1}) builds full-rank odd- and even-cut matchings while keeping the free vertex set quasirandom. For odd $m \ge 5$, a randomized port-split, exact integral max-flow, and self-contained R\"odl nibble with acyclic absorption produce the third matching $M_A$ (Section~\ref{sec:absorber}). Applying Theorem~\ref{thm:stage1} sequentially across $m$ parity-matched cuts yields Theorem~\ref{thm:D} (Section~\ref{sec:fixed-m}).
+  \item \emph{Near-complete regime ($2s + 1 \le n < (2 + \eta_0) s$, Section~\ref{sec:near-complete}):} Writing $n = 2s + d$ with $1 \le d < \xi n$, we build a unified \emph{three-row cyclic-exchange} template on $C_3 \boxprod H$ that lifts to every odd $m \ge 3$ by prepending reversible row pairs, eliminating all $m$-dependence. Each row reduces to finding a Hamilton decomposition of $H$ (or, when $d \ge 2$, of a simple $2s$-regular auxiliary host $H'$ obtained by exchanging $d$ edges for $d$ non-edges; $H' = H$ when $d = 1$) in which a prescribed $s$-edge linear forest $X$ is rainbow. We prove this prescribed-forest decomposition theorem (Theorem~\ref{thm:PFL}) using a regular typical orientation, Dirac's theorem~\cite{Dirac1952}, K\"uhn--Osthus--Treglown~\cite{KuhnOsthusTreglown2010}, Hall's theorem~\cite{Hall1935}, and Lemmas~7.1 and~8.3 of Keevash and Staden~\cite{KeevashStaden2022}.
+\end{enumerate}
+
+Choose the constants in the following order (with the Keevash--Staden and K\"uhn--Osthus--Treglown parameters fixed in Section~\ref{sec:pfl}):
+\begin{enumerate}
+  \item Fix the absolute near-completeness constant $\xi > 0$ of~\eqref{eq:xi-def} in Section~\ref{sec:pfl} (satisfying $\xi \le 1/25$), and define the fixed slack constant
+  \begin{equation}\label{eq:eta0-def}
+    \eta_0 \;:=\; \frac{2\xi}{1 - \xi} \;>\; 0,
+  \end{equation}
+  so that $n = \frac{2s}{1 - \xi} = (2 + \eta_0) s$. Every admissible pair $(n, s)$ with $n \ge 2s + 1$ falls into either the \emph{fixed-slack regime} $n \ge (2 + \eta_0)s$ or the \emph{near-complete regime} $2s + 1 \le n < (2 + \eta_0)s \iff 1 \le d := n - 2s < \xi n$ (where $\xi \le 1/25$ implies $s > 0.48 n$).
+  \item Choose $n_0$ sufficiently large for Theorem~\ref{thm:PFL} and Lemma~\ref{lem:orientation} in Section~\ref{sec:pfl}.
+  \item Let $t(\eta)$ denote the cycle-factor ($r = 1$) threshold established in Section~\ref{sec:absorber} (so $s_1(\eta) := \max(t(\eta), 2 t(1) + 2, 3)$ handles all ranks $r \ge 1$). Finally set the absolute threshold
+  \begin{equation}\label{eq:s0-def}
+    s_0 \;:=\; \max\!\bigl(s_1(\eta_0),\; n_0\bigr).
+  \end{equation}
+\end{enumerate}
+
+Table~\ref{tab:reduction} records the sequential reduction of all admissible tuples $(r, s, m, n)$ with $s \ge s_0$, where each row treats the cases remaining after the preceding rows. Note that if $r > s$ with $s \ge s_0 \ge 3$, exchanging the roles of $G$ and $H$ places $s \ge 3$ on the smaller-rank side and invokes Stong's $r \ge 3$ criterion. For $r = 2$, splitting $G = G_1 \oplus G_2$ and partitioning the Hamilton cycles of $H$ into two groups $H = H^{(1)} \oplus H^{(2)}$ of sizes $q_1 = \lfloor s/2 \rfloor$ and $q_2 = \lceil s/2 \rceil$ decomposes $G \boxprod H = (G_1 \boxprod H^{(1)}) \oplus (G_2 \boxprod H^{(2)})$ on the full vertex set; since $q_j \ge t(1)$ and
+\[
+  \frac{n}{q_j} \;\ge\; \frac{2s + 1}{\lceil s/2 \rceil} \;\ge\; 4 - \frac{2}{s + 1} \;>\; 3 \;=\; 2 + 1
+\]
+for odd $s$ (and $n/q_j \ge 4$ for even $s$), the cycle-factor case of Theorem~\ref{thm:B} at $\eta = 1$ covers both halves for all $n \ge 2s + 1$.
+
+\begin{table}[ht]
+\centering
+\caption{Sequential reduction table for Theorem~\ref{thm:A} ($s \ge s_0$, simple $2r$-regular $G$ of order $m \ge 3$, simple $2s$-regular $H$ of order $n \ge 2s+1$). Rows are applied in order, each handling cases remaining after earlier rows.}\label{tab:reduction}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Remaining case & Threshold used & Proof source \\
+\midrule
+$r > s$, or $r \ge 3$, or $m$ even, or $n \ge 6\lceil s/r \rceil - 3$ & $s \ge 3$ & Stong~\cite{Stong1991} \\
+$r = 2$, odd $m \ge 3$, $2s + 1 \le n < 6\lceil s/2 \rceil - 3$ & $s \ge 2 t(1) + 2$ & Cycle-split + $r = 1$ Theorem~\ref{thm:B} ($\eta = 1$) \\
+$r = 1$, odd $m \ge 3$, $(2 + \eta_0)s \le n \le 6s - 4$ & $s \ge t(\eta_0)$ & Theorem~\ref{thm:B} (Sections~\ref{sec:slab}--\ref{sec:absorber}) \\
+$r = 1$, odd $m \ge 3$, $2s + 1 \le n < (2 + \eta_0)s$ & $n > s \ge n_0$ & Three-row exchange + Theorem~\ref{thm:PFL} (Section~\ref{sec:near-complete}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Base Two-Cycle Wiring, Circuit Nullity, and the Slab-Lift}\label{sec:slab}
+
+Fix an odd integer $m \ge 3$ and a simple $2s$-regular Hamilton-decomposable graph $H = H_1 \oplus H_2 \oplus \dots \oplus H_s$ on $n$ vertices. Label $V(C_m) = \Z_m = \{0, 1, \dots, m - 1\}$ (with layers indexed cyclically modulo~$m$) and label $V(H) = \{0, 1, \dots, n - 1\}$ so that the reference cycle is $H_1 = (0, 1, \dots, n - 1, 0)$. Set the excluded core $S_{\mathrm{excl}} := \{0, 1, 2, 3\}$ and the working column set $W := \{4, \dots, n - 1\}$.
+
+In $C_m \boxprod H$, a \emph{vertical edge} on cut $(h, h+1)$ at column $x \in V(H)$ is $\{(h, x), (h+1, x)\}$, and a \emph{horizontal edge} in layer $h$ is $\{(h, x), (h, y)\}$ for $xy \in E(H)$. A \emph{switch} on cut $(h, h+1)$ along a horizontal edge $e = xy \in E(H_j)$ trades the two vertical edges at $x, y$ on cut $(h, h+1)$ for the two horizontal copies of $e$ in layers $h$ and $h + 1$, preserving every vertex degree in both participating $2$-factors.
+
+\subsection{Base two-cycle wiring of \texorpdfstring{$C_m \boxprod H_1$}{C\_m square H\_1}}
+
+\begin{lemma}[Base wiring for all odd $m \ge 3$ and both parities of $n$]\label{lem:base-wiring}
+For every odd $m \ge 3$ and every $n \ge 5$, the edge set of $C_m \boxprod H_1$ partitions into two Hamilton cycles, called \emph{blue} and \emph{red}, with the following port geometry on $W = \{4, \dots, n - 1\}$ (illustrated in Figure~\ref{fig:wiring}):
+\begin{enumerate}
+  \item Every vertical edge on cut $(0,1)$ and on cut $(m-1, 0)$ at columns $x \in W$ belongs to the blue cycle. Along the blue cycle, all vertical edges on cut $(0,1)$ at $W$ lie on a single strand in monotone column order $4, 5, \dots, n-1$, with traversal directions alternating with the parity of $x$. The same holds for cut $(m-1, 0)$ at $W$, and along layer $m - 1$ at least $n/2 - O(1)$ consecutive pairs of columns in $W$ are joined by surviving blue horizontal $H_1$-edges.
+  \item Every vertical edge on the interior cuts $(1,2), (2,3), \dots, (m-2, m-1)$ at columns $x \in W$ belongs to the red cycle, so at each $x \in W$ the red cycle contains the intact vertical path $(1, x) - (2, x) - \dots - (m-1, x)$. These $n - 4$ vertical paths appear in monotone column order along the red cycle, linked alternately at layer~$m - 1$ (on odd-numbered prefix links) and at layer~$1$ (on even-numbered prefix links) by horizontal $H_1$-edges, so their traversal directions alternate with the parity of $x$ and at least $n/2 - O(1)$ consecutive column pairs in $W$ are joined in layer~$m - 1$ by red horizontal $H_1$-edges.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $L := 0$ and $R := 2$, and let $P_A$ be the path $L - (n-1) - (n-2) - \dots - 3 - R$ of $H_1$. Begin with an initial $2$-factorization of $C_m \boxprod H_1$ into blue and red as follows. In the initial blue graph, take a copy of $P_A$ on every layer $0, \dots, m - 1$, pair the $L$-ports on even cuts $(0,1), (2,3), \dots, (m-3, m-2)$, pair the $R$-ports on odd cuts $(1,2), (3,4), \dots, (m-2, m-1)$, and connect $(0, R)$ to $(m-1, L)$ via the horizontal edge $12$ in layer~$0$, the vertical path $(0,1) - (1,1) - \dots - (m-1, 1)$ at column~$1$, and the horizontal edge $10$ in layer~$m-1$. (Equivalently, on the three core columns $\{0, 1, 2\}$, blue omits edge $01$ in layers $0, \dots, m-2$ and edge $12$ in layers $1, \dots, m-1$.) The complementary red graph consists of one vertical $m$-cycle at each column $3, \dots, n - 1$, together with a single $3m$-cycle on columns $\{0, 1, 2\}$: at layer~$0$ it uses $01$, wraps vertically at column~$1$ to layer~$m-1$, uses $12$ at layer~$m-1$, wraps vertically at column~$2$ back to layer~$0$, steps vertically on cut $(0,1)$ from $(0,2)$ to $(1,2)$, snakes across the interior layers $1, 2, \dots, m - 2$ along alternating horizontal paths $2-1-0$ (on odd layers) and $0-1-2$ (on even layers) linked by vertical edges at column~$0$ (on odd cuts) and column~$2$ (on even cuts), steps vertically on cut $(m-2, m-1)$ from $(m-2, 0)$ to $(m-1, 0)$, and closes via the wrap $(m-1, 0) - (0, 0)$.
+
+Now absorb the $t := n - 3$ consecutive links of the prefix $L, n-1, n-2, \dots, 3$ of $P_A$ in order. On odd-numbered links ($1, 3, 5, \dots$), trade the two blue horizontal edges in layers $m-1$ and $0$ for the two red vertical edges on cut $(m-1, 0)$ at the link's endpoints; on even-numbered links ($2, 4, 6, \dots$), trade the two blue horizontal edges in layers $0$ and $1$ for the two red vertical edges on cut $(0, 1)$. Thus on every processed link, layer~$0$ moves to red, while in layers $\{1, m-1\}$:
+\begin{itemize}
+  \item on each odd-numbered link, red acquires the horizontal $H_1$-edge in layer~$m - 1$ and blue retains the horizontal $H_1$-edge in layer~$1$;
+  \item on each even-numbered link, red acquires the horizontal $H_1$-edge in layer~$1$ and blue retains the horizontal $H_1$-edge in layer~$m - 1$.
+\end{itemize}
+Because the wrap $(m-1, L) - (0, L)$ starts in red and successive trades alternate between cuts $(m-1, 0)$ and $(0, 1)$, each trade joins the growing red cycle to a fresh vertical $m$-cycle (whose previously untouched cut still carries a red vertical edge), so after all $t$ trades red is a single Hamilton cycle. Every column $x \in W$ keeps its entire vertical path from layer~$1$ to layer~$m-1$ in red, linked alternately at layer~$m - 1$ (odd links) and layer~$1$ (even links) to its neighboring columns, giving property~(2).
+
+To verify that blue remains a single Hamilton cycle for either parity of $n$, suppress the internal vertices of each processed link and track the ports $L_i = (i, L)$ and $R_i = (i, R)$ ($0 \le i \le m - 1$). Each internal prefix vertex acquires a blue through-path from layer~$1$ to layer~$m-1$ via layer~$0$ using its vertical edges on cuts $(0, 1)$ and $(m-1, 0)$. Including the untouched final link $3 - 2$, let $b_t = m - 1$ if $t$ is odd and $b_t = 1$ if $t$ is even, and let $c_t$ be the other element of $\{1, m-1\}$. The processed prefix plus link $3 - 2$ induces on the core ports precisely the pairings
+\[
+  L_0 \text{---} L_{m-1}, \qquad R_0 \text{---} R_{b_t}, \qquad L_1 \text{---} R_{c_t}, \qquad L_i \text{---} R_i \quad (2 \le i \le m - 2).
+\]
+Together with the untouched core connections ($L$-even cuts, $R$-odd cuts, and the core path $R_0 \text{---} L_{m-1}$ through column~$1$), tracing $L_1 - L_0 - L_{m-1} - R_0 - R_{b_t}$ reaches the unique serpentine path between $R_1$ and $R_{m-1}$ formed by the $R$-odd cuts, the horizontal links $L_i - R_i$ ($2 \le i \le m-2$), and the interior $L$-even cuts (for $m = 3$, this is just $R_1 - R_2$). Traversing that path from $R_{b_t}$ to $R_{c_t}$ and closing via $R_{c_t} - L_1$ visits every port and every suppressed column vertex exactly once, independent of the parity of $n$. Along the processed strand, every vertical edge on cut $(0,1)$ and cut $(m-1, 0)$ at $x \in W$ is traversed in monotone column order with alternating directions, and every even-numbered link leaves its layer-$(m-1)$ blue horizontal $H_1$-edge intact, yielding property~(1).
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$\F_2$}{F\_2} component-count identity for signed port switches}
+
+Let $C$ be an oriented Hamilton cycle containing a distinguished set of \emph{port edges} indexed by a subset $W_0$ of vertices, each carrying a traversal sign $\sigma(x) \in \{+1, -1\}$ relative to a fixed direction across the cut. For a matching $M$ on $W_0$, define the symmetric binary matrix $A(M) \in \F_2^{M \times M}$ by
+\begin{itemize}
+  \item $A(M)_{e,e} = 1$ if the two endpoints of $e = xy$ have the \emph{same} port sign $\sigma(x) = \sigma(y)$, and $A(M)_{e,e} = 0$ if $\sigma(x) \neq \sigma(y)$;
+  \item for distinct $e, f \in M$, $A(M)_{e,f} = 1$ if the endpoints of $e$ and $f$ \emph{strictly interlace} (cross) in the cyclic order of $W_0$ along $C$, and $A(M)_{e,f} = 0$ otherwise.
+\end{itemize}
+Switching every $e = xy \in M$ removes the two port edges at $x, y$ and reconnects the four half-edges across the cut: if $\sigma(x) = \sigma(y)$ then the incoming half at $x$ joins the incoming half at $y$ (and outgoing to outgoing), whereas if $\sigma(x) \neq \sigma(y)$ then incoming at $x$ joins outgoing at $y$ (and outgoing at $x$ joins incoming at $y$). The following component-count identity extends the transposition-cycle formula of Cohn and Lempel~\cite{CohnLempel1972} (see also Traldi~\cite{Traldi2011}) to arbitrary signed ports.
+
+\begin{lemma}[Signed circuit-nullity identity]\label{lem:nullity}
+Switching a matching $M$ of port edges on an oriented Hamilton cycle $C$ produces a $2$-regular graph with precisely $1 + \nullity_{\F_2}(A(M))$ connected components.
+\end{lemma}
+
+\begin{proof}
+Cutting $C$ at the $2|M|$ matched ports divides $C$ into $2|M|$ arcs. Assign each arc a bit in $\F_2$ that is constant on every connected component of the switched $2$-factor; the number of such labelings is $2^c$, where $c$ is the number of components. At each matched port $x$, let $\Delta_x \in \F_2$ be the XOR of the bits on the two arcs immediately preceding and following $x$ along $C$. For each $e = xy \in M$, the two cross-reconnections force the two bit-jumps to agree: $\Delta_x = \Delta_y =: t_e \in \F_2$. Choosing one base arc bit and the vector $t = (t_e)_{e \in M} \in \F_2^M$ determines all arc bits consistently around $C$ because every $t_e$ appears twice.
+
+Along the arc of $C$ from just before $x$ to just before $y$, the accumulated bit change equals $t_e + \sum_{f \text{ crosses } e} t_f$ (counting $x$ itself and every chord $f$ having one endpoint strictly between $x$ and $y$). If $\sigma(x) = \sigma(y)$, the reconnection pairs the arc just before $x$ with the arc just before $y$, requiring $t_e + \sum_{f \text{ crosses } e} t_f = 0$, which is precisely $(A(M) t)_e = 0$. If $\sigma(x) \neq \sigma(y)$, the reconnection pairs just before $x$ with just after $y$, adding $t_e$ and requiring $\sum_{f \text{ crosses } e} t_f = 0$, which again is $(A(M) t)_e = 0$. Conversely, satisfying $A(M) t = 0$ satisfies both reconnection constraints at every $e \in M$. Thus $2^c = 2 \cdot |\ker_{\F_2} A(M)| = 2^{1 + \nullity_{\F_2}(A(M))}$.
+\end{proof}
+
+Note that on the alternating-sign $W$-ports of Lemma~\ref{lem:base-wiring}, $\sigma(x) = \sigma(y)$ holds if and only if $x \equiv y \pmod 2$. For any signed oriented cycle $C$ and chords $e, f$ on $C$, we write $d_C(e) \in \F_2$ for the diagonal bit ($1$ if the endpoints of $e$ have the same port sign, $0$ otherwise) and $s_C(e, f) \in \F_2$ for the crossing bit ($1$ if $e$ and $f$ strictly interlace along $C$, $0$ otherwise); when $C = C_T$ is the switched circle of an invertible base $T$, we abbreviate these to $d_T(e)$ and $s_T(e, f)$.
+
+\subsection{Decoupled three-matching slab-lift}
+
+Let $k_2 \in \{1, 2\}$ and $k_3 = \dots = k_s = 1$ be color quotas with total matching size $q := \sum_{j=2}^s k_j$ even (so $q = s - 1$ for odd $s$ with $k_2 = 1$, and $q = s$ for even $s$ with $k_2 = 2$). A matching $M \subset (H_2 \oplus \dots \oplus H_s)[W]$ is \emph{$(k_2, \dots, k_s)$-rainbow} if $|M \cap E(H_j)| = k_j$ for each $2 \le j \le s$. When $k_2 = 2$, two $2$-element subsets of $E(H_2)$ \emph{cyclically alternate} along $H_2$ if each of the two arcs of $H_2$ between the edges of the first subset contains one edge of the second subset (possibly sharing an endpoint).
+
+\begin{theorem}[Decoupled slab-lift theorem]\label{thm:Kpp}
+Let $m \ge 3$ be odd, let $H = H_1 \oplus \dots \oplus H_s$ be simple $2s$-regular on $n \ge 2q + 5$ vertices, and let $k_2 \in \{1, 2\}$, $k_3 = \dots = k_s = 1$ with $q = \sum_{j=2}^s k_j$ even. Suppose $M_{\od}, M_{\ev} \subset (H_2 \oplus \dots \oplus H_s)[W]$ (and, if $m \ge 5$, also $M_A \subset (H_2 \oplus \dots \oplus H_s)[W]$) are $(k_2, \dots, k_s)$-rainbow matchings such that:
+\begin{enumerate}
+  \item $\det_{\F_2}(A(M_{\od})) = 1$ (on the red $W$-ports of Lemma~\ref{lem:base-wiring});
+  \item $\det_{\F_2}(A(M_{\ev})) = 1$ (on the blue $(0,1)$-cut $W$-ports), $M_{\ev} \cap M_{\od} = \emptyset$, and if $k_2 = 2$ then $M_{\ev} \cap E(H_2)$ cyclically alternates with $M_{\od} \cap E(H_2)$ along $H_2$;
+  \item (for $m \ge 5$ only) $M_A \cup M_{\od}$ is a vertex-disjoint union of even-length alternating paths in $W$ (an \emph{even-path forest}), and if $k_2 = 2$ then $M_A \cap E(H_2)$ cyclically alternates with $M_{\od} \cap E(H_2)$ along $H_2$.
+\end{enumerate}
+Then $C_m \boxprod H$ admits a Hamilton decomposition into $s + 1$ Hamilton cycles.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\input{./fig2_wiring_v0.40.tex}
+\caption{Base carrier wiring and red strip compression: (A)~four working columns of $C_5 \boxprod C_9$ showing the dashed blue and solid red carrier tours of Lemma~\ref{lem:base-wiring}; (B)~following a two-edge alternating path of $M_A \cup M_{\od}$ across the interior red strip reproduces the same boundary port switch as at $m = 3$.}\label{fig:wiring}
+\end{figure}
+
+\begin{proof}
+Start from the base blue and red Hamilton cycles of $C_m \boxprod H_1$ (Lemma~\ref{lem:base-wiring}) together with $m$ horizontal copies of each $H_j$ ($2 \le j \le s$). Apply the following cut switches (illustrated in Figures~\ref{fig:wiring} and~\ref{fig:gap}):
+\begin{itemize}
+  \item On cut $(0,1)$, switch blue against $M_{\ev}$.
+  \item For $m = 3$, on cut $(1,2)$, switch red against $M_{\od}$.
+  \item For odd $m \ge 5$, switch red against $M_{\od}$ on every odd interior cut $(1,2), (3,4), \dots, (m-2, m-1)$, and switch red against $M_A$ on every even interior cut $(2,3), (4,5), \dots, (m-3, m-2)$.
+\end{itemize}
+
+\emph{Edge partition.} Each switch trades two vertical edges on its cut for two horizontal copies on the cut's bounding layers. Within any cut, the switched edges form a matching in $W$, so no vertical edge is used twice. On a shared layer, the only possible horizontal conflicts are $M_{\ev}$ with $M_{\od}$ in layer~$1$ (excluded by $M_{\ev} \cap M_{\od} = \emptyset$) and $M_A$ with $M_{\od}$ in layers $2, \dots, m - 2$ (excluded because any shared edge of $M_A$ and $M_{\od}$ would form an isolated length-$1$ component in $M_A \cup M_{\od}$, contradicting that $M_A \cup M_{\od}$ is an even-path forest). Since $H_2, \dots, H_s$ are pairwise edge-disjoint and disjoint from $H_1$, every edge of $C_m \boxprod H$ belongs to exactly one color class and all local degrees remain~$2$.
+
+\emph{Blue cycle.} Blue switches only on cut $(0,1)$ using $M_{\ev}$. By Lemma~\ref{lem:nullity} and $\det_{\F_2}(A(M_{\ev})) = 1$, blue remains a single Hamilton cycle.
+
+\emph{Red cycle.} For $m = 3$, red switches only on cut $(1,2)$ using $M_{\od}$, hence stays a single Hamilton cycle by Lemma~\ref{lem:nullity}. For odd $m \ge 5$, keep the entire base red tour outside the $W$-columns of $V(M_A \cup M_{\od})$ untouched. Every nontrivial component of $M_A \cup M_{\od}$ is an even alternating path $w_0 - w_1 - \dots - w_{2h}$ ($h \ge 1$), oriented so that $w_0 w_1 \in M_A$, $w_1 w_2 \in M_{\od}$, $\dots$, $w_{2h-1} w_{2h} \in M_{\od}$. Inside the slab of layers $1, \dots, m - 1$ over $\{w_0, \dots, w_{2h}\}$:
+\begin{itemize}
+  \item in layers~$1$ and~$m - 1$, the red horizontal edges are the $M_{\od}$-pairs $w_1 w_2, w_3 w_4, \dots, w_{2h-1} w_{2h}$;
+  \item in each interior layer $2, \dots, m - 2$, the red horizontal edges form the entire path $w_0 - w_1 - \dots - w_{2h}$, while vertical edges between successive interior layers survive only at the alternating endpoints $w_0$ (on odd cuts) and $w_{2h}$ (on even cuts).
+\end{itemize}
+Entering the slab at $(1, w_0)$ climbs to $(2, w_0)$, traverses the path to $(2, w_{2h})$, climbs to $(3, w_{2h})$, traverses back to $(3, w_0)$, and repeats across the $m - 3$ (even) interior layers, covering every interior vertex of $\{w_0, \dots, w_{2h}\}$ once and exiting at $(m-1, w_0)$ with no internal cycles (Figure~\ref{fig:wiring}B). Meanwhile, the layer-$1$ and layer-$(m-1)$ horizontal $M_{\od}$-edges induce the exact same boundary port pairing on $\{w_1, \dots, w_{2h}\}$ as compressing each $W$-column of the original red tour to a single vertical port and switching $M_{\od}$. By Lemma~\ref{lem:nullity} and $\det_{\F_2}(A(M_{\od})) = 1$, red forms a single Hamilton cycle.
+
+\emph{Ordinary cycles $H_j$ ($2 \le j \le s$).} Orient $H_j$ and label its $k_j \in \{1,2\}$ edges in $M_{\od}$ in cyclic order as $f_t = u_t v_t$ (indices modulo $k_j$). The $t$-th \emph{gap} is the subpath of $H_j$ from $v_t$ to $u_{t+1}$. By hypothesis (using cyclic alternation when $k_2 = 2$), each gap contains exactly one $M_{\ev}$-edge $e_t = p_t q_t$ and, when $m \ge 5$, exactly one $M_A$-edge (either may meet a gap endpoint, yielding a length-$0$ arm).
+\begin{itemize}
+  \item In layers $0$ and $1$, starting from $(1, u_{t+1})$, follow the arm of $H_j$ backward to $(1, q_t)$, step vertically to $(0, q_t)$, traverse $H_j$ forward past $f_{t+1}$ to $(0, p_{t+1})$, step vertically to $(1, p_{t+1})$, and follow the arm backward to $(1, v_{t+1})$. Thus layers $0$ and $1$ partition into $k_j$ disjoint paths joining $(1, u_t)$ to $(1, v_t)$ for each $t$.
+  \item In layers $2, \dots, m - 1$, all $f_t$ are absent horizontally, so each gap is isolated. For $m = 3$, layer~$2$ is the intact gap joining $(2, v_t)$ to $(2, u_{t+1})$. For odd $m \ge 5$, the unique $M_A$-edge splits the $t$-th gap into two arms (possibly length~$0$). Starting at $(2, v_t)$, traverse the first arm to its $M_A$-endpoint, step up to layer~$3$, traverse back to $(3, v_t)$, step up on the odd cut to $(4, v_t)$, and snake upward until reaching layer~$m - 1$, where the entire gap is intact; then snake downward along the second arm in reverse layer order to $(2, u_{t+1})$ (Figure~\ref{fig:gap}). This covers every vertex of the $t$-th gap in layers $2, \dots, m - 1$ exactly once.
+\end{itemize}
+Finally, the two vertical edges of $f_t = u_t v_t$ on cut $(1, 2)$ connect the layers $0$--$1$ pairing $(1, u_t) \leadsto (1, v_t)$ to the layers $2$--$(m-1)$ pairing $(2, v_t) \leadsto (2, u_{t+1})$, advancing cyclically by one gap at each step and yielding a single Hamilton cycle for every $2 \le j \le s$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >=Latex,
+  vert/.style={circle, fill=black, inner sep=1.3pt},
+  upperline/.style={line width=1.35pt, accentBlue},
+  lowerline/.style={line width=1.35pt, accentAmber},
+  joinline/.style={line width=1.2pt, carrierRed, dashed}
+]
+\node[font=\sffamily\bfseries\small, anchor=west] at (-0.6, 5.15) {One gap of an ordinary Hamilton color $H_j$ across $m = 5$ layers};
+\foreach \y/\lbl in {0.7/0, 1.55/1, 2.4/2, 3.25/3, 4.1/4} {
+  \node[anchor=east, text=inkGray] at (-0.45, \y) {layer $\lbl$};
+}
+\foreach \x/\lbl in {0.6/v_t, 2.0/p_t, 3.4/q_t, 4.8/a_1, 6.2/a_2, 7.6/u_{t+1}} {
+  \node[anchor=north, text=inkGray] at (\x, 0.42) {$\lbl$};
+}
+\foreach \y in {0.7, 1.55, 2.4, 3.25, 4.1} {
+  \foreach \x in {0.6, 2.0, 3.4, 4.8, 6.2, 7.6} {
+    \node[vert] at (\x, \y) {};
+  }
+}
+\draw[upperline] (-0.15, 0.7) -- (0.6, 0.7) -- (2.0, 0.7) -- (2.0, 1.55) -- (0.6, 1.55);
+\draw[upperline, ->] (-0.15, 0.7) -- (0.28, 0.7);
+\draw[upperline, ->] (7.6, 1.55) -- (3.4, 1.55) -- (3.4, 0.7) -- (7.6, 0.7) -- (8.35, 0.7);
+\node[text=accentBlue, anchor=east] at (-0.15, 0.35) {\tiny past $f_t$};
+\node[text=accentBlue, anchor=west] at (8.35, 0.35) {\tiny past $f_{t+1}$};
+
+\draw[joinline] (0.6, 1.55) -- (0.6, 2.4);
+\draw[joinline] (7.6, 1.55) -- (7.6, 2.4);
+\node[text=carrierRed, anchor=west] at (0.68, 1.98) {\tiny at $v_t$ on $f_t$};
+\node[text=carrierRed, anchor=east] at (7.52, 1.98) {\tiny at $u_{t+1}$ on $f_{t+1}$};
+
+\draw[lowerline] (0.6, 2.4) -- (4.8, 2.4) -- (4.8, 3.25) -- (0.6, 3.25) -- (0.6, 4.1) -- (7.6, 4.1) -- (7.6, 3.25) -- (6.2, 3.25) -- (6.2, 2.4) -- (7.6, 2.4);
+\draw[lowerline, ->] (0.6, 4.1) -- (4.3, 4.1);
+
+\node[anchor=west, align=left, text=inkGray] at (9.6, 3.45) {\textbf{Layers $2$--$4$ (gap):}\\serpentine split by\\$a_1 a_2 \in M_A$ on cut $(2,3)$};
+\node[anchor=west, align=left, text=inkGray] at (9.6, 2.0) {\textbf{Cut $(1,2)$ joins:}\\verticals of $f_t, f_{t+1} \in M_{\od}$\\link successive gaps};
+\node[anchor=west, align=left, text=inkGray] at (9.6, 0.85) {\textbf{Layers $0$--$1$:}\\$e_t = p_t q_t \in M_{\ev}$ on cut $(0,1)$\\routes past $f_t, f_{t+1}$ on layer~$0$};
+\end{tikzpicture}
+\caption{Gap-serpentine wiring of an ordinary Hamilton color $H_j$ in Theorem~\ref{thm:Kpp} for $m = 5$. When $k_2 = 2$, the dashed vertical joins at $v_t$ and $u_{t+1}$ belong to distinct consecutive $M_{\od}$-edges $f_t$ and $f_{t+1}$, chaining the two gaps into a single spanning cycle.}\label{fig:gap}
+\end{figure}
+
+\section{Full-Rank Rainbow Matchings on Signed Tours}\label{sec:stage1}
+
+In both Theorem~\ref{thm:B} and Theorem~\ref{thm:D}, we seek vertex-disjoint edges with prescribed color counts so that switching them keeps the carrier tour connected while the unused sites retain enough edges of every color for the remaining stages. Throughout this section, a \emph{slot} means one required representative of a color (in particular, when $k_2 = 2$, color~$2$ requires two slots). We prove a single unified theorem that serves both applications simultaneously, using $4$-site protected quadruples and a direct circuit-comparison visibility argument.
+
+\subsection{Setup and statement}
+
+Let $H = H_1 \oplus \dots \oplus H_s$ be simple $2s$-regular on $n$ vertices with $2s + 1 \le n \le 6s$, let $C_{\mathrm{init}}$ be a cyclic order on $W$ with arbitrary port signs $\sigma : W \to \{+1, -1\}$, and let $\mathcal{C} \subseteq \{2, \dots, s\}$ be a set of participating colors with quotas $k_j \in \{1, 2\}$ (at most one color, say $j = 2$, may have $k_2 = 2$; all others have $k_j = 1$) such that the target matching size $q := \sum_{j \in \mathcal{C}} k_j$ is \emph{even} and satisfies $q \ge c_1 n$ for a fixed constant $c_1 > 0$ (in our applications, $c_1 = 1/12$ suffices). Write $G_{\mathcal{C}} := \bigoplus_{j \in \mathcal{C}} H_j$ on the \emph{full} vertex set $V(H)$ (keeping sampling restricted to $W$ separately). For any $S \subseteq V(H)$, $F \subseteq W$, and $I \subseteq \mathcal{C}$, define the \emph{incidence sum}
+\[
+  E_I(S, F) \;:=\; \sum_{z \in S} \sum_{j \in I} \deg_{H_j}(z, F)
+\]
+(so an edge with both endpoints in $S \cap F$ contributes $2$). Suppose we are also given constants $f_{\min} > 0$, $\kappa > 0$, $C_{\mathrm{forb}} \ge 0$, and:
+\begin{itemize}
+  \item a set $F_{\mathrm{forb}} \subset E(H[W])$ of globally forbidden edges with $|F_{\mathrm{forb}} \cap E(H_j)| \le C_{\mathrm{forb}}$ for every $j \in \mathcal{C}$ and $\Delta(F_{\mathrm{forb}}) \le C_{\mathrm{forb}}$;
+  \item free-fraction floor $n - 2q \ge f_{\min} n$;
+  \item initial non-perimeter floor: every participating color $j \in \mathcal{C}$ has at least $\kappa n$ eligible (non-forbidden) edges in $H_j[W]$ that are \emph{not} adjacent along $C_{\mathrm{init}}$;
+  \item when $k_2 = 2$, an invertible even-size \emph{lock seed} $M_0 \subset H[W] \setminus F_{\mathrm{forb}}$ of size $|M_0| \in \{2, 4\}$ respecting the color quotas: either $|M_0| = 4$ using both $H_2$-slots, or $|M_0| = 2$ using one $H_2$-slot while restricting the second $H_2$-slot to $I_2 \cap E(H_2[W])$, where $I_2 \subset H_2$ is a contiguous arc of $H_2$ missing at most $C_{\mathrm{forb}}$ edges; when all $k_j = 1$, $M_0 = \emptyset$.
+\end{itemize}
+
+\begin{theorem}[Unified full-rank signed-tour matching theorem]\label{thm:stage1}
+For every $c_1, f_{\min}, \kappa > 0$, every $C_{\mathrm{forb}} \ge 0$, and every sufficiently small tolerance $\varepsilon = \varepsilon(c_1, f_{\min}, \kappa) > 0$, there exists a threshold $s_{\mathrm{S1}} = s_{\mathrm{S1}}(c_1, f_{\min}, \kappa, C_{\mathrm{forb}}, \varepsilon)$ such that whenever $s \ge s_{\mathrm{S1}}$ and the hypotheses above hold, there exists an eligible $(k_j)_{j \in \mathcal{C}}$-rainbow matching $M \supset M_0$ of size $q$ in $H[W]$ such that:
+\begin{enumerate}
+  \item $\det_{\F_2}(A(M)) = 1$ on $(C_{\mathrm{init}}, \sigma)$;
+  \item writing $F := W \setminus V(M)$ and $f := |F|/n = 1 - 2q/n - O(1/n)$, every vertex $z \in V(H)$ satisfies $\deg_{G_{\mathcal{C}}}(z, F) = 2 |\mathcal{C}| f \pm O(\varepsilon n)$, every color $j \in \mathcal{C}$ satisfies $e(H_j[F]) = n f^2 \pm O(\varepsilon n)$, and simultaneously for \emph{all} $S \subseteq V(H)$ and \emph{all} $I \subseteq \mathcal{C}$,
+  \begin{equation}\label{eq:rect}
+    \bigl|E_I(S, F) - 2 f |S| |I|\bigr| \;\le\; O(\varepsilon n^2).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Even-\texorpdfstring{$s$}{s} paired lock seeds (for Theorem~\ref{thm:B})}
+
+\begin{lemma}[Paired even-$s$ lock seeds]\label{lem:seeds}
+For every sufficiently large even $s$ and every simple $2s$-regular $H = H_1 \oplus \dots \oplus H_s$ on $n \le 6s$ vertices, there exists a contiguous subpath $P_0 \subset H_2[W]$ of length $L_0 := 90{,}040$ containing three disjoint ordered windows $W_1, W_2, W_3$ of $30{,}000$ consecutive edges each (separated by $10$-edge buffers) such that:
+\begin{enumerate}
+  \item There is a size-$4$ matching $M_0^{\od} = \{f_1, g_1, f_2, g_2\} \subset H[W]$ with $f_1 \in E(W_1)$, $f_2 \in E(W_3)$, $g_1, g_2$ from two distinct colors in $\{3, \dots, s\}$, and $\det_{\F_2}(A(M_0^{\od})) = 1$ on the red $W$-ports.
+  \item Let $I_1 \subset P_0$ be the open subpath of $H_2$ between $f_1$ and $f_2$ (containing $W_2$), and let $I_2 := H_2 \setminus (I_1 \cup \{f_1, f_2\})$ in the full cycle $H_2$. For any $(2, 1, \dots, 1)$-rainbow matching $M_{\od} \supset M_0^{\od}$ of size $s$ in $H[W]$, forbidding $E(M_{\od})$ still permits a size-$2$ matching $M_0^{\ev} = \{e_1, g_3\} \subset (H[W] \setminus E(M_{\od}))$ with $e_1 \in E(W_2)$, $g_3 \in E(H_j)$ ($j \ge 3$), and $\det_{\F_2}(A(M_0^{\ev})) = 1$ on the blue $(0,1)$-cut $W$-ports.
+  \item The first edge $v_1 v_2 \in E(I_1)$ incident to the endpoint of $f_1$ facing $I_1$ is strictly vertex-disjoint from $f_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider any invertible even base $T \subset H[W]$ of size $|T| \in \{0, 2\}$ on the switched free circle $C_T$ (of length $N_T \le 6s$), and let $G_{\mathrm{aux}}$ be the union of all unused auxiliary colors in $\{3, \dots, s\}$ on $V(C_T)$ after removing a forbidden matching (costing degree $\le 1$ per vertex). Every vertex of $C_T$ has $\deg_{G_{\mathrm{aux}}}(v) \ge 2s - O(1)$. A strict $H_2$-chord $e$ (i.e., an edge of $H_2$ whose endpoints are non-adjacent along $C_T$) can be paired with a vertex-disjoint edge $g \in E(G_{\mathrm{aux}})$ to keep the matching invertible if and only if $s_T(e, g) + d_T(e) d_T(g) = 1$ (their $2 \times 2$ Schur determinant over $\F_2$).
+
+We claim that at most $13{,}000$ strict $H_2$-chords $e$ fail to admit such a partner $g \in E(G_{\mathrm{aux}})$. Place $32$ evenly spaced landmarks around $C_T$; at most $64$ edges of $H_2$ meet a landmark. Classify every remaining failing strict $H_2$-chord $e$ by its diagonal bit $d_T(e) \in \{0,1\}$ and the subset of landmarks lying in one chosen open arc between its endpoints (at most $32 \cdot 31 + 2 = 994$ subsets). Suppose two failing chords $e, e'$ lie in the same class. If $d_T(e) = d_T(e') = 0$, every edge of $G_{\mathrm{aux}}$ avoiding $V(e) \cup V(e')$ has $s_T(e, g) = s_T(e', g) = 0$; if $d_T(e) = d_T(e') = 1$, every such edge has $s_T(e, g) = d_T(g) = s_T(e', g)$. In either case, no edge of $G_{\mathrm{aux}} - (V(e) \cup V(e'))$ crosses the symmetric difference $\Delta$ of their chosen open arcs. Yet $\Delta$ is a union of at most four landmark-free arcs, so $|\Delta| \le 4 \lceil 6s/32 \rceil < s$, whereas any nonempty vertex set with no outgoing edge in $G_{\mathrm{aux}} - (V(e) \cup V(e'))$ has size at least $\delta(G_{\mathrm{aux}}) - 3 \ge 2s - O(1)$, a contradiction for large $s$. Hence $\Delta \subseteq V(e) \cup V(e')$. Fixing $e$ and one endpoint $u$ of $e$, the two neighbors $u^-, u^+$ of $u$ on $C_T$ lie on opposite sides of $e$; if $e'$ avoided $\{u^-, u, u^+\}$, then $u^-$ and $u^+$ would lie on the same side of $e'$, contradicting $\Delta \subseteq V(e) \cup V(e')$. Since $\Delta(H_2) = 2$, at most $6$ chords $e'$ in the class meet $\{u^-, u, u^+\}$. Summing over $2 \cdot 994$ classes and adding the $64$ landmark edges gives at most $6 \cdot 2 \cdot 994 + 64 = 11{,}992 < 13{,}000$ failing strict $H_2$-chords.
+
+Deleting $S_{\mathrm{excl}} = \{0,1,2,3\}$ from $H_2$ leaves at most four paths, so for large $s$ some contiguous subpath $P_0 \subset H_2[W]$ has length $L_0 = 90{,}040$ containing three $30{,}000$-edge windows $W_1, W_2, W_3$ separated by $10$-edge buffers. On the empty base $T = \emptyset$, at most one seam edge $\{4, n-1\}$ of $C_\emptyset$ can lie in $H_2$, leaving at least $29{,}999 > 13{,}000$ strict edges in $W_1$ and supplying an invertible pair $\{f_1, g_1\}$ with $f_1 \in E(W_1)$. On the $2$-edge switched base $T = \{f_1, g_1\}$, the four switched sites touch at most $8$ edges of $H_2$ and create at most $5$ new consecutive boundary adjacencies on $C_T$, leaving at least $29{,}985 > 13{,}000$ strict edges in $W_3$ and supplying an invertible pair $\{f_2, g_2\}$ with $f_2 \in E(W_3)$ and $g_2$ of a new color, giving $\det_{\F_2}(A(M_0^{\od})) = 1$ by the Schur determinant formula. After any $(2, 1, \dots, 1)$-rainbow $M_{\od} \supset M_0^{\od}$ is chosen, restarting on the empty blue base $T = \emptyset$ and forbidding $E(M_{\od})$ forbids at most $2$ edges in $H_2$ (namely $f_1, f_2 \notin E(W_2)$) and at most $1$ seam edge, leaving at least $29{,}997 > 13{,}000$ strict edges in $W_2$ and supplying $\{e_1, g_3\} = M_0^{\ev}$. Because $W_1$ and $W_3$ are separated by over $30{,}000$ edges, the first edge $v_1 v_2 \in E(I_1)$ adjacent to $f_1$ is vertex-disjoint from $f_2$.
+\end{proof}
+
+\subsection{Uniform random greedy matching with scalar rectangles and \texorpdfstring{$4$}{4}-site quadruples}
+
+To drive the rank-repair step of Section~3.4 without conditioning on the switched circle's global shape, we track two auxiliary combinatorial families during the random greedy matching: indexed $4$-site tests $Q(u \to v)$ that guarantee a linear supply of strict chords on any later switched circle, and fixed neighbor-pair multigraphs $T_{zw}$ whose scalar concentration implies uniform rectangle quasirandomness~\eqref{eq:rect} via Cauchy--Schwarz. Orient each participating color $j \in \mathcal{C}$ arbitrarily along $H_j$. For every eligible (non-forbidden, seed-disjoint, and within $I_2$ if $j = 2$ with $|M_0| = 2$) oriented edge $u \to v$ of $H_j[W]$ that is \emph{not} adjacent in $C_{\mathrm{init}}$, record the indexed $4$-site test
+\[
+  Q(u \to v) \;:=\; \{u^-, u, u^+, v\} \subset W,
+\]
+where $u^-, u^+$ are the immediate neighbors of $u$ in $C_{\mathrm{init}}$. Because $uv$ is not a perimeter edge of $C_{\mathrm{init}}$, all four sites of $Q(u \to v)$ are distinct, and within each color $j \in \mathcal{C}$ any fixed vertex $w \in W$ belongs to at most $4$ indexed tests $Q(u \to v)$ (at most one each as $u^-, u, u^+, v$). Let $\mathcal{Q}_j$ be the indexed family of these $4$-site tests for color $j$ (retaining multiplicity if two oriented edges share the same underlying $4$-set); by hypothesis, $|\mathcal{Q}_j| \ge \kappa n - O(1)$.
+
+For each ordered pair $(z, w) \in V(H)^2$, let $T_{zw}$ be the fixed non-loop multigraph on $V(H)$ whose edges are all unordered non-loop pairs $\{u, v\}$ ($u \neq v$) obtained from ordered pairs $(u, v)$ with $u \in N_{H_j}(z)$ and $v \in N_{H_j}(w)$ for some $j \in \mathcal{C}$, and let $l_{zw}$ count the corresponding loops $u = v$ on $V(H)$. Because $H$ is simple, each vertex $u \in V(H)$ belongs to $N_{H_j}(z)$ for at most one $j \in \mathcal{C}$ and to $N_{H_j}(w)$ for at most one $j \in \mathcal{C}$, each admitting at most $2$ partners in that color; hence the maximum multidegree of $T_{zw}$ is at most $4$, its edge count is $4|\mathcal{C}| - l_{zw}$, and summing over all $(z, w) \in V(H)^2$ gives $\sum_{z, w} l_{zw} = 4 |\mathcal{C}| n$.
+
+\begin{lemma}[Full random greedy matching with simultaneous scalar, rectangle, $4$-site, and nullity control]\label{lem:greedy}
+Fix $c_1, f_{\min}, \kappa > 0$, $C_{\mathrm{forb}} \ge 0$, and a sufficiently small constant $\varepsilon = \varepsilon(c_1, f_{\min}, \kappa) > 0$. Starting from $M_0$ (with initial free set $F_0 := W \setminus V(M_0)$), iteratively select a uniformly random eligible edge in $F$ from the currently unused participating color slots until all $q$ slots are filled, producing a full rainbow matching $M_{\raw} \supset M_0$ of size $q$. Then for all sufficiently large $s$, with positive probability (at least $1/2 - O(n^{-4})$), $M_{\raw}$ simultaneously satisfies:
+\begin{enumerate}
+  \item writing $F_{\raw} := W \setminus V(M_{\raw})$ and $f_{\raw} := |F_{\raw}|/n$, every $j \in \mathcal{C}$ has $e(H_j[F_{\raw}]) = n f_{\raw}^2 \pm O(\varepsilon n)$, every $z \in V(H)$ has $\deg_{G_{\mathcal{C}}}(z, F_{\raw}) = 2|\mathcal{C}| f_{\raw} \pm O(\varepsilon n)$, and every $j \in \mathcal{C}$ retains at least $|\mathcal{Q}_j| f_{\raw}^4 - O(\varepsilon n) \ge \frac{1}{2} \kappa f_{\min}^4 n$ surviving all-free tests in $\mathcal{Q}_j$;
+  \item simultaneously for all $S \subseteq V(H)$ and all $I \subseteq \mathcal{C}$,
+  \[
+    \bigl|E_I(S, F_{\raw}) - 2 f_{\raw} |S| |I|\bigr| \;\le\; O(\varepsilon n^2);
+  \]
+  \item $\nullity_{\F_2}(A(M_{\raw})) = O_{c_1, f_{\min}}(\sqrt{q \log q})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $h$ denote the number of remaining unused slots and $f_t := |F_t|/n$ after $t$ random insertions, stopping the tracked phase at $t_1$ when $h = \lfloor \varepsilon q \rfloor$. Throughout $0 \le t \le t_1$, track the $O(n^2)$ scalar quantities:
+\begin{itemize}
+  \item $m_j(t) := e(H_j[F_t])$ (target $n f_t^2$) and $q_j(t) := |\{e \in \mathcal{Q}_j : Q(e) \subseteq F_t\}|$ (target $|\mathcal{Q}_j| f_t^4$) for all $j \in \mathcal{C}$;
+  \item $d_z(t) := \deg_{\mathrm{unused}}(z, F_t)$ (target $2 h f_t$) and $g_z(t) := \deg_{G_{\mathcal{C}}}(z, F_t)$ (target $2|\mathcal{C}| f_t$) for all $z \in V(H)$ (counting edges in the full graph $G_{\mathcal{C}}$ with the other endpoint in $F_t$, including for $z \notin F_t$ and $z \in S_{\mathrm{excl}}$);
+  \item $p_{zw}(t) := e(T_{zw}[F_t])$ (target $f_t^2(4|\mathcal{C}| - l_{zw})$) for all $(z, w) \in V(H)^2$.
+\end{itemize}
+Let $\Delta_t$ be the maximum absolute deviation of all these variables from their targets, and stop the tracking martingale if $\Delta_t > n^{3/4}$. At $t = 0$, all deviations are $O(C_{\mathrm{forb}} + 1) = O(1)$. While $\Delta_t \le n^{3/4}$, the total number of eligible edges in unused slots is $E_t = h n f_t^2 + O(n(\Delta_t + 1)) = \Omega_{\varepsilon, c_1, f_{\min}}(n^2)$. Consequently:
+\begin{itemize}
+  \item each unused slot is chosen with probability $1/h + O_{\varepsilon}((\Delta_t + 1)/n^2)$;
+  \item each free vertex $u \in F_t$ is removed with probability $2/|F_t| + O_{\varepsilon}((\Delta_t + 1)/n^2)$;
+  \item by simplicity of $H$, each specified unordered pair $\{u, v\}$ is sampled with probability at most $1/E_t = O_{\varepsilon}(1/n^2)$.
+\end{itemize}
+Hence the one-step conditional expected drops of $m_j, q_j, g_z, d_z, p_{zw}$ are respectively
+\[
+  \frac{4 m_j}{|F_t|}, \qquad \frac{8 q_j}{|F_t|}, \qquad \frac{2 g_z}{|F_t|}, \qquad \frac{2 d_z}{|F_t|} + \frac{d_z}{h}, \qquad \frac{4 p_{zw}}{|F_t|},
+\]
+each up to $O_{\varepsilon}((\Delta_t + 1)/n)$ (double endpoint hits occur on $O(n)$ pairs for $m_j$ and $q_j$, and at most $4$ edges per unused color for $d_z$, costing $O_{\varepsilon}(1/n)$ per step). These agree with the discrete target increments to $O_{\varepsilon}((\Delta_t + 1)/n)$. Every tracked variable has bounded one-step increment ($\le 4$ for $m_j, g_z, d_z$; $\le 8$ for $q_j, p_{zw}$). By the Azuma--Hoeffding inequality~\cite{Azuma1967,Hoeffding1963} and a union bound over $O(n^3)$ variable-time pairs, the martingale fluctuations are uniformly $O_{\varepsilon}(\sqrt{n \log n})$ with probability $1 - O(n^{-4})$. Discrete Gronwall on $\Delta_t \le O_{\varepsilon}(\sqrt{n \log n}) + (C_{\varepsilon}/n) \sum_{a < t} (\Delta_a + 1)$ yields $\Delta_t = O_{\varepsilon}(\sqrt{n \log n}) < n^{3/4}$ through $t = t_1$ with probability $1 - O(n^{-4})$.
+
+\emph{Rectangle bound before the tail.} At $t = t_1$, let $A_{z,j} := \deg_{H_j}(z, F_{t_1}) \in \{0, 1, 2\}$ and $C_{z,j} := A_{z,j} - 2 f_{t_1}$. On the tracking event, for every $(z, w) \in V(H)^2$,
+\[
+  \sum_{j \in \mathcal{C}} A_{z,j} A_{w,j} \;=\; p_{zw}(t_1) + O(l_{zw}) \;=\; 4 |\mathcal{C}| f_{t_1}^2 + O_{\varepsilon}(\sqrt{n \log n}) + O(l_{zw}),
+\]
+and expanding $\sum_{j \in \mathcal{C}} C_{z,j} C_{w,j} = \sum_j A_{z,j} A_{w,j} - 2 f_{t_1}(g_z(t_1) + g_w(t_1)) + 4|\mathcal{C}| f_{t_1}^2$ cancels the main term, leaving $|\sum_{j \in \mathcal{C}} C_{z,j} C_{w,j}| \le O_{\varepsilon}(\sqrt{n \log n}) + O(l_{zw})$. For any $S \subseteq V(H)$ and $I \subseteq \mathcal{C}$, summing over $(z, w) \in S^2$ and applying Cauchy--Schwarz yields
+\begin{align*}
+  \Bigl(\sum_{z \in S,\, j \in I} C_{z,j}\Bigr)^2
+  &\;\le\; |I| \sum_{j \in \mathcal{C}} \Bigl(\sum_{z \in S} C_{z,j}\Bigr)^2
+   \;=\; |I| \sum_{z, w \in S} \sum_{j \in \mathcal{C}} C_{z,j} C_{w,j} \\
+  &\;=\; O_{\varepsilon}\bigl(n^{7/2}\sqrt{\log n}\bigr) + O(n^3) \;=\; o(n^4).
+\end{align*}
+Hence $|E_I(S, F_{t_1}) - 2 f_{t_1} |S| |I|| = o(n^2)$ simultaneously for all $S$ and $I$.
+
+\emph{Full tail completion.} At $t = t_1$, every remaining unused slot still has $m_j(t_1) - O(C_{\mathrm{forb}}) \ge \frac{1}{2} f_{\min}^2 n$ eligible free edges. Each subsequent tail insertion removes $2$ vertices and destroys at most $4$ edges in any color, so choosing $\varepsilon < f_{\min}^2 / 16$ ensures that every remaining slot retains at least $a_0 n$ eligible free edges ($a_0 := f_{\min}^2 / 4 > 0$) throughout all $h \le \varepsilon q$ tail steps, keeping $E_t \ge a_0 n h$ all the way to a full size-$q$ rainbow matching $M_{\raw}$. Deterministically, the $\le \varepsilon q$ tail steps remove at most $2\varepsilon q$ vertices, altering every $m_j, g_z, q_j$ by $O(\varepsilon n)$ and every incidence sum $E_I(S, F)$ by at most $O(\varepsilon n^2)$ (linear in $\varepsilon$, with no $\sqrt{\varepsilon}$ loss).
+
+\emph{Short-circuit-birth nullity bound.} Track the switched $2$-regular boundary circuits on $C_{\mathrm{init}}$ as $M_{\raw}$ is drawn (starting from $1$ circuit after the invertible seed $M_0$). Assign mass~$1$ to each original $C_{\mathrm{init}}$-segment and mass~$0$ to each switching join (total mass $|W| \le n$). Merging two circuits never increases the number of circuits of mass $< L$ (though merging two very short circuits may yield one short circuit). Splitting a circuit into a piece of mass $< L$ requires sampling two free vertices on the \emph{same} current circuit separated by an arc of mass $< L$. Since every intact vertex encounters at most $O(L)$ intact vertices within arc mass $L$ along its circuit, at most $O(n L)$ unordered pairs across the entire graph can create a short circuit at any step, and each such pair is represented by at most one edge of simple $H$. Halting on the $O(n^{-4})$ tracking failure event, at $h$ remaining slots we have $E_t \ge a_0 n h$, so the conditional probability of creating a short circuit (at most $2$ per split) is at most $\min(1, C_{f_{\min}} L / h)$. Summing over $h = 1, \dots, q$ gives $\E[\#\text{circuits of mass } < L] = O_{f_{\min}}(L \log q) + O(n^{-3})$, while deterministically at most $n/L$ circuits have mass $\ge L$. Setting $L := \sqrt{q / \log q}$ yields $\E[\nullity_{\F_2}(A(M_{\raw}))] = O_{c_1, f_{\min}}(\sqrt{q \log q})$. By Markov's inequality, intersecting the probability $1 - O(n^{-4})$ tracking event with the probability $\ge 1/2$ event $\nullity_{\F_2}(A(M_{\raw})) \le 2\, \E[\nullity]$ establishes all three claims simultaneously.
+\end{proof}
+
+\subsection{Direct circuit comparison, hitting-set visibility, and proof of Theorem~\ref{thm:stage1}}
+
+The random greedy matching $M_{\raw}$ leaves $o(q)$ excess circuits; we extract an invertible submatching $U_0$ of size $q - o(q)$ and restore the missing slots two at a time within at most $6$ edits per step. The key algebraic tool is the alternating inverse $J_U$ of $A(U)$, whose $1$-entries identify unlocked edge pairs whose removal keeps the circuit connected, while Lemma~\ref{lem:localization} forces any obstruction to a $+2$ augmentation to collapse into a small set of slots. Starting from $M_{\raw}$ in Lemma~\ref{lem:greedy}, take the Schur complement of $A(M_0)$ inside $A(M_{\raw})$. In any symmetric binary matrix, repeatedly pivoting a nonzero diagonal entry singly or a nonzero off-diagonal pair extracts a nonsingular principal minor of size equal to its rank. Reattaching $M_0$ yields an invertible rainbow matching of size $q - \nullity_{\F_2}(A(M_{\raw})) = q - O(\sqrt{q \log q})$. If this size is odd, the unlocked complementary block of its inverse is a nonsingular symmetric binary matrix of odd order, hence possesses a nonzero diagonal entry; deleting that unlocked edge produces an \emph{even}-size invertible rainbow matching $U_0 \supset M_0$ of size $\rho_0 = q - o(q)$.
+
+To repair the $o(q)$ missing slots two at a time, work at any invertible even matching $U \supset M_0$ of size $\rho = q - o(q)$ obtained from $U_0$ by $o(q)$ edits, with single switched free circle $C_U$ of length $N := |F(U)| \ge f_{\min} n$. Label each slot of the full $(k_j)_{j \in \mathcal{C}}$ multiset distinctly (in particular, when $k_2 = 2$ and $|M_0| = 2$, the locked short-arc $H_2$-slot and the remaining long-arc $H_2$-slot carry distinct slot labels with their respective eligible edge sets). Let $A_U := A(U) \in \F_2^{U \times U}$, let $a_i := (A_U^{-1})_{ii}$ for $i \in U$, and define the \emph{alternating inverse} $J_U \in \F_2^{U \times U}$ by
+\[
+  (J_U)_{ij} \;:=\; (A_U^{-1})_{ij} + a_i a_j \pmod 2.
+\]
+Note that $J_U = A_U^{-1} + a a^T$ is a rank-$1$ perturbation of the invertible matrix $A_U^{-1}$ (so $\rank_{\F_2}(J_U) \ge \rho - 1$) with zero diagonal ($a_i + a_i^2 = 0$ in $\F_2$); because every alternating matrix has even rank and $\rho$ is even, $J_U$ is \emph{nonsingular}. Moreover, for any distinct $i, j \in U$, the determinant of the $2 \times 2$ principal block of $A_U^{-1}$ on $\{i, j\}$ equals $a_i a_j + (A_U^{-1})_{ij}^2 = (J_U)_{ij} \pmod 2$. By Jacobi's complementary-minor identity, whenever $(J_U)_{ij} = 1$, the reduced matching $U \setminus \{i, j\}$ is \emph{nonsingular} (so switching $U \setminus \{i, j\}$ produces a single circuit).
+
+\begin{lemma}[Direct circuit comparison and crossing-independent visibility exclusion]\label{lem:localization}
+Let $U \supset M_0$ be an invertible even matching of size $\rho = q - o(q)$ obtained from $U_0$ by $o(q)$ edits, so that every slot retains at least $c_0 n$ surviving all-free $4$-site tests from $\mathcal{Q}_j$ (where $c_0 := \frac{1}{3} \kappa f_{\min}^4$) and satisfies~\eqref{eq:rect}. Let $P$ be the set of eligible strict chords on $C_U$ of one missing unlocked slot $a$.
+\begin{enumerate}
+  \item \emph{(Automatic strict-chord floor.)} Every surviving $4$-site test $Q(u \to v) = \{u^-, u, u^+, v\} \subseteq F(U)$ in $\mathcal{Q}_a$ yields a strict chord $uv \in P$ on $C_U$. Hence $|P| \ge c_0 n$.
+  \item \emph{(Direct common-interval circuit comparison.)} Let $V \supset M_0$ be any invertible matching differing from $U$ in at most $4$ deletions and insertions in total (possibly using sites of $F(U)$ or sites freed by deletions). Removing the $O(1)$ altered switch sites cuts $C_U$ and $C_V$ into the same $O(1)$ common path intervals (permuted and possibly reversed). If no pair of compatible eligible edges $p \in P$ and $y$ of a slot $i$ (avoiding the $O(1)$ altered sites) can be added to $V$ to produce a single circuit, then for all such $(p, y)$ the crossing bit $s_{C_U}(p, y)$ is determined solely by the $C_U$-diagonal bits $d_{C_U}(p), d_{C_U}(y)$ and the interval labels containing the four endpoints of $p$ and $y$.
+  \item \emph{(Crossing-independent single-obstacle exclusion.)} Choosing $\varepsilon$ sufficiently small relative to $c_1, f_{\min}, c_0$, any family $I$ of distinct unlocked slots (each associated with $O(1)$ interval boundaries and $O(1)$ excluded vertices on $C_U$) whose eligible edges $y$ on $F(U)$ have $s_{C_U}(p, y)$ determined on $P$ solely by $d_{C_U}(p), d_{C_U}(y)$ and the interval labels of the four endpoints satisfies $|I| < q / 10$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If all four sites of $Q(u \to v) = \{u^-, u, u^+, v\}$ remain free in $U$, then neither arc $(u^-, u)$ nor $(u, u^+)$ of $C_{\mathrm{init}}$ contains a matched endpoint of $U$. Hence $u^-$ and $u^+$ remain the two immediate neighbors of $u$ on the switched free circle $C_U$ (up to reversal). Since $v \notin \{u^-, u, u^+\}$, $uv$ cannot be a perimeter edge of $C_U$ and is therefore a strict chord in $P$.
+
+(2) View $C_U$ and $C_V$ as reconnections of the same labeled original tour $C_{\mathrm{init}}$. Deleting the $O(1)$ edges where $U$ and $V$ differ affects only $O(1)$ port sites and their reconnections; discarding those boundedly many touched sites leaves the exact same $O(1)$ maximal common path intervals on $C_U$ and $C_V$, appearing in some permuted cyclic order and with possible reversals. Choose linear orders starting at interval boundaries on $C_U$ and $C_V$. For vertex-disjoint test chords $p, y$ off the touched sites, their crossing bit on either circle equals the parity of the number of ordered endpoint pairs $(x \in p, z \in y)$ in increasing order (alternating endpoints give an odd count; non-alternating give an even count). Permuting the intervals changes comparisons between endpoints in distinct intervals purely as a function of the four interval labels; reversing an interval flips comparisons between two endpoints inside that interval and flips all traversal signs on that interval. Consequently, both $s_{C_V}(p, y) - s_{C_U}(p, y)$ and $d_{C_V}(x) - d_{C_U}(x)$ ($x \in \{p, y\}$) depend only on the four interval labels. By Lemma~\ref{lem:nullity}, failure of $V \cup \{p, y\}$ to form a single circuit means $s_{C_V}(p, y) = d_{C_V}(p) d_{C_V}(y) \pmod 2$. Substituting the interval-label shifts determines $s_{C_U}(p, y)$ from $d_{C_U}(p), d_{C_U}(y)$, and the four interval labels.
+
+(3) Set $K_0 := \lceil n^{3/4} \rceil$. Call two distinct sites in $F(U)$ \emph{mutually visible} against a chord set $A \subseteq P$ if the chord joining them crosses no chord of $A$ strictly on $C_U$. Let $V_{\mathrm{vis}}(A) \subseteq F(U)$ be the set of sites having at least $K_0$ visible destinations in $F(U)$ against $A$.
+
+\emph{Thinned separated obstacle and linear low-visibility set $S$.} First greedily thin $P$ ($|P| \ge c_0 n$, maximum degree $\le 2$) to a separated submatching $P_1 \subseteq P$ of size at least $c_0 n / 20$: repeatedly pick a chord $e \in P$ and discard all chords having an endpoint within circular distance~$2$ of either endpoint of $e$ on $C_U$ (at most $10$ sites of degree $\le 2$, discarding at most $20$ chords including $e$). Distinct chords of $P_1$ have all endpoints at distance at least~$3$ on $C_U$. For each $e \in P_1$, fix one endpoint $u(e)$; by strictness of $e$, its two immediate neighbors $u(e)^-, u(e)^+$ on $C_U$ are distinct from the other endpoint of $e$, are free of all endpoints of $P_1$, and form pairwise disjoint flank pairs $\{u(e)^-, u(e)^+\}$ across distinct $e \in P_1$.
+
+Next stabilize $P_1$: starting from $A := P_1$, repeatedly delete up to $n / \log^2 n$ chords from $A$ whenever doing so increases $|V_{\mathrm{vis}}(A)|$ by more than $n / \log n$. At most $\log n$ rounds can occur, deleting $o(n)$ chords and leaving a fixed thinned set $A \subseteq P_1$ of size $|A| \ge c_0 n / 20 - o(n)$ and $V_{\mathrm{vis}} := V_{\mathrm{vis}}(A)$ such that any further deletion of at most $n / \log^2 n$ chords expands $V_{\mathrm{vis}}$ to $V'_{\mathrm{vis}}$ with $|V'_{\mathrm{vis}} \setminus V_{\mathrm{vis}}| \le n / \log n$.
+
+Sample a random set $T \subseteq F(U)$ of $\lceil 3 N \log n / K_0 \rceil = O(n^{1/4} \log n)$ independent uniform sites. Each fixed vertex of $V_{\mathrm{vis}}$ misses $T$ in its $\ge K_0$ visible destinations with probability at most $(1 - K_0/N)^{|T|} \le n^{-3}$; by a union bound, fix a deterministic set $T$ of size $O(n^{1/4} \log n)$ meeting the visible destinations of every site in $V_{\mathrm{vis}}$. Temporarily discard the at most $|T|$ chords of $A$ incident to $T$ (preserving visibility already certified against $A$). Suppose a remaining chord $e \in A$ has \emph{both} flanks $u(e)^-, u(e)^+ \in V_{\mathrm{vis}}$. Choose $x, y \in T$ visible from $u(e)^-$ and $u(e)^+$ respectively. Neither $x, y$ nor $u(e)^-, u(e)^+$ is an endpoint of any remaining chord of $A$. Visibility places $x$ on the same side of every remaining chord as $u(e)^-$, and $y$ on the same side as $u(e)^+$. Because $e$ is the \emph{unique} remaining chord of $A$ with an endpoint in the $3$-vertex arc $\{u(e)^-, u(e), u(e)^+\}$, $e$ is the unique remaining chord of $A$ separating $x$ and $y$ on $C_U$. Hence each pair $(x, y) \in T^2$ witnesses at most one such chord $e$, so at most $|T|^2 + |T| = O(n^{1/2} \log^2 n) = o(n)$ chords of $A$ have both flanks in $V_{\mathrm{vis}}$. Every remaining chord of $A$ contributes a distinct flank to $S := F(U) \setminus V_{\mathrm{vis}}$, proving
+\[
+  |S| \;\ge\; \frac{c_0}{20}\, n - o(n).
+\]
+
+\emph{Origin-to-destination incidence count into $S$.} Partition $C_U$ into $B := \lceil \log^3 n \rceil$ equal cyclic bins. For each slot $i \in I$, record the bin tuple of its $O(1)$ interval boundaries and excluded vertices on $C_U$ ($B^{O(1)} = \operatorname{polylog}(n)$ tuples). Fix one bin tuple, and delete from $A$ all chords incident to any of its $O(1)$ bins (at most $O(n / \log^3 n) \le n / \log^2 n$ deletions), producing $A'$ and $V'_{\mathrm{vis}} := V_{\mathrm{vis}}(A')$ with $|V'_{\mathrm{vis}} \setminus V_{\mathrm{vis}}| \le n / \log n$. On $A'$, every obstacle chord has both endpoints outside the selected bins, so its interval labels are fixed up to a bounded choice of numbering and permutation; hence each eligible non-exceptional edge $y$ of any slot $i \in I$ in this tuple selects one of $O(1)$ common crossing profiles against $A'$.
+
+Fix \emph{any} origin $z \in F(U)$, and count candidate destinations $v \in F(U) \setminus V'_{\mathrm{vis}}$ of edges $zv$ across all slots in this bin tuple (discarding the $O(1)$ ineligible/exceptional edges per slot). Split those destinations $v$ by (a)~the $O(1)$ crossing profiles of $zv$ against $A'$, and (b)~the side of the at most one chord of $A'$ incident to $z$ (setting aside its other endpoint). Any two destinations $v, w$ in the same class are mutually visible against $A'$: any chord $e \in A'$ disjoint from $\{z, v, w\}$ crosses $zv$ and $zw$ with the same bit, placing $v$ and $w$ on the same side of $e$; any chord of $A'$ incident to $z$ was handled by the side split; and any chord incident to $v$ or $w$ cannot cross $vw$ strictly. Therefore, if a class contained more than $K_0$ sites, every site in that class would have at least $K_0$ visible destinations against $A'$ and hence belong to $V'_{\mathrm{vis}}$, contradicting $v \in F(U) \setminus V'_{\mathrm{vis}}$. Thus each origin $z \in F(U)$ has at most $O(K_0)$ destinations in $F(U) \setminus V'_{\mathrm{vis}}$ across all slots in the tuple. By simplicity of $H$, summing over all origins $z \in F(U)$ bounds the total number of edges in this tuple incident to $F(U) \setminus V'_{\mathrm{vis}}$ by $O(N K_0)$. Restoring the $|V'_{\mathrm{vis}} \setminus V_{\mathrm{vis}}| \le n / \log n$ vertices costs at most $O(n / \log n)$ incidences per slot. Summing over all $\operatorname{polylog}(n)$ bin tuples yields
+\[
+  E_I(S, F(U)) \;\le\; O\bigl(n K_0 \operatorname{polylog}(n)\bigr) + O\bigl(|I| n / \log n\bigr) + O(|I|) \;=\; o(n^2)
+\]
+(since $n K_0 = O(n^{7/4})$). On the other hand, apart from at most one duplicate slot in $H_2$, each slot in $I$ corresponds to a distinct color in $\mathcal{C}$, so~\eqref{eq:rect} forces
+\[
+  E_I(S, F(U)) \;\ge\; 2 f_{\min} |S| (|I| - 1) - O(\varepsilon n^2) \;\ge\; \frac{f_{\min} c_0}{10}\, n |I| - O(\varepsilon n^2) - o(n^2).
+\]
+Since $q \ge c_1 n$, choosing $\varepsilon$ sufficiently small relative to $c_1, f_{\min}, c_0$ rules out $|I| \ge q / 10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stage1}]
+Apply Lemma~\ref{lem:greedy} and extract the even invertible matching $U_0 \supset M_0$ of size $\rho_0 = q - o(q)$. Repeat the following $+2$ rank-augmentation step at most $(q - \rho_0)/2 = o(q)$ times until $\rho = q$: at the current even invertible matching $U \supset M_0$ of size $\rho = q - o(q)$ (still within $o(q)$ edits of $M_{\raw}$, preserving the $4$-site floors and~\eqref{eq:rect} up to $o(n^2)$ disturbance), select two distinct missing unlocked slots $a, b$ and freeze all other missing slots, working in the active system formed by $U$ and $\{a, b\}$. Let $P$ and $Q$ be the sets of eligible strict chords on $C_U$ of slots $a$ and $b$ respectively.
+
+Suppose for contradiction that no invertible size-$(\rho + 2)$ matching containing $M_0$ exists within $6$ edits of $U$ in this active system. Let $X_P$ (resp.\ $X_Q$) be the set of unlocked slots $i \in U$ admitting an invertible size-$\rho$ matching $V_i \supset M_0$ within $4$ edits of $U$ missing slots $\{a, i\}$ (resp.\ $\{b, i\}$). Because no $+2$ augmentation of $V_i$ exists within $2$ further edits (which would lie within $6$ edits of $U$), Lemma~\ref{lem:localization}(2)--(3) gives $|X_P| < q / 10$ and $|X_Q| < q / 10$, so $|X_P \cup X_Q| < q / 5$.
+
+Call any unlocked slot $i \in U \setminus (X_P \cup X_Q)$ \emph{inert}. Consider any unlocked slot $j \in U \setminus \{i\}$ with $(J_U)_{ij} = 1$. As observed above, Jacobi's complementary-minor identity implies that $V_{ij} := U \setminus \{i, j\}$ is \emph{nonsingular} (and contains $M_0$, differing from $U$ in $2$ deletions). If $V_{ij}$ admitted a compatible pair $(p, y_j)$ from slots $(a, j)$ yielding a single circuit, then $(U \setminus \{i, j\}) \cup \{p, y_j\}$ would be an invertible size-$\rho$ matching within $4$ edits of $U$ missing $\{b, i\}$, contradicting $i \notin X_Q$. Hence no such pair $(p, y_j)$ exists. Choosing one witness inert row $i$ for each unlocked column $j$ that meets at least one inert row in $J_U$, Lemma~\ref{lem:localization}(2)--(3) applied to $V_{ij} = U \setminus \{i, j\}$ bounds the total number of unlocked columns $j$ meeting \emph{any} inert row in $J_U$ by strictly less than $q / 10$. Since $J_U$ is nonsingular and only $|M_0| = O(1)$ columns are locked, the number of inert rows is at most $q / 10 + O(1)$. Therefore
+\[
+  \rho \;=\; |M_0| + |X_P \cup X_Q| + |\{\text{inert rows}\}| \;<\; \frac{3}{10} q + O(1),
+\]
+contradicting $\rho = q - o(q)$. Thus a $+2$ augmentation exists within at most $6$ edits of $U$. Repeating $(q - \rho_0)/2 = o(q)$ times produces an invertible full-size matching $M \supset M_0$ of size $q$ within $o(q)$ edits of $M_{\raw}$, preserving all scalar estimates and~\eqref{eq:rect}.
+\end{proof}
+
+\section{Quasirandom Port-Split Max-Flow and Acyclic Absorption}\label{sec:absorber}
+
+In this section we construct the third matching $M_A$ required by Theorem~\ref{thm:Kpp} for odd $m \ge 5$, completing the proofs of Theorem~\ref{thm:B} and Corollary~\ref{cor:C}. We first prove the cycle-factor ($r = 1$) case with threshold $t(\eta)$, and then deduce all ranks $r \ge 1$.
+
+Fix a slack $\eta > 0$ and assume $H = H_1 \oplus \dots \oplus H_s$ has order $n$ in the compact band $(2 + \eta) s \le n \le 6s - 4$. Let $M_{\od} \subset (H_2 \oplus \dots \oplus H_s)[W]$ be the full-rank odd-cut matching produced by Theorem~\ref{thm:stage1} (with $q = s - 1$ for odd $s$, or $q = s$ containing the seed $M_0^{\od}$ of Lemma~\ref{lem:seeds} for even $s$), with free set $F := W \setminus V(M_{\od})$ and free fraction $f := |F|/n \ge \frac{\eta}{2 + \eta} - O(1/s) > 0$.
+
+\subsection{Even-\texorpdfstring{$s$}{s} short-arc contraction, fair coin port-split, and exact \texorpdfstring{$D^*$}{D*}-regular flow}
+
+When $s$ is odd, set $k' := s - 1$, $M'_{\od} := M_{\od}$, $U_W := F$, and $\mathcal{C}' := \{2, \dots, s\}$. When $s$ is even, we first eliminate the short-arc $H_2$-slot by a pre-lock and contraction: let $f_1 = v_0 v_1 \in M_0^{\od}$ be the first locked $H_2$-edge (with $v_1$ facing $I_1$) and pre-lock the adjacent short-arc edge $a_2^{(1)} := v_1 v_2 \in E(I_1)$ into $M_A$ (by Lemma~\ref{lem:seeds}(3), $v_1 v_2$ is disjoint from $f_2 \in M_0^{\od}$).
+\begin{itemize}
+  \item If $v_2 \in F$, delete $f_1 = \{v_0, v_1\}$ from $M_{\od}$ and replace $v_2$ in $F$ by $v_0$ (so $U_W := (F \setminus \{v_2\}) \cup \{v_0\}$: attaching any path at $v_0$ continues $v_0 \to v_1 \to v_2 \in F$ to a free sink).
+  \item If $v_2 \in V(M_{\od})$ lies on some $f_j = \{a_j, v_2\} \in M_{\od}$ ($f_j \neq f_1, f_2$), contract the $3$-edge alternating path $v_0 - v_1 - v_2 - a_j$ into the single pair $\{v_0, a_j\}$ (forbidding the single edge $v_0 a_j$ from all colors) and set $U_W := F$.
+\end{itemize}
+In either case we are left with a collection $M'_{\od} = \{e_1, \dots, e_{k'}\}$ of $k' = s - 1$ disjoint vertex pairs (with endpoints $V'_{\od}$) and $k' = s - 1$ remaining color slots $\mathcal{C}' = \{I_2, H_3, \dots, H_s\}$, where every edge set loses only $O(L_0) = O(1)$ edges. Any \emph{full} size-$k'$ rainbow matching $M'_A$ from one side of each pair into the opposite side plus $U_W$ such that $M'_A \cup M'_{\od}$ is acyclic uncontracts to an even-path forest $M_A \cup M_{\od}$ whose two $H_2$-edges $(a_2^{(1)}, a_2^{(2)})$ cyclically alternate with $(f_1, f_2)$: at full coverage, every directed path starts at an unmatched mate vertex in $B_{\od}$ (or in $M_{\od}$ after uncontraction) and ends at a free sink in $U_W$, so its edges alternate between $M_{\od}$ and $M_A$ and have even length.
+
+\begin{lemma}[Quasirandom port-split and exact $D^*$-regular integral flow]\label{lem:port-flow}
+Let $f_{\min} := \frac{\eta}{2 + \eta} > 0$, and assume $\varepsilon = \varepsilon(f_{\min})$ in Theorem~\ref{thm:stage1} is sufficiently small. Flipping an independent fair coin $\sigma_j \in \{-1, +1\}$ for each pair $e_j = \{x_j, y_j\} \in M'_{\od}$ splits $V'_{\od} = A \sqcup B_{\od}$ ($|A| = |B_{\od}| = k'$), and we set $B := U_W \sqcup B_{\od}$. Let $\mathcal{H}_{\mathrm{cut}} = (A \sqcup \mathcal{C}' \sqcup B, \mathcal{E}_{\mathrm{cut}})$ be the simple $3$-uniform hypergraph of all triples $\{a_j, c, b\}$ with $a_j \in A$, $c \in \mathcal{C}'$, $b \in B \setminus \{b_j\}$, and $a_j b \in E(H_c)$ (where $b_j \in B_{\od}$ is the mate of $a_j$ in $M'_{\od}$). Then for all sufficiently large $s$, with probability $1 - o(1)$, $\mathcal{H}_{\mathrm{cut}}$ contains a subhypergraph $\mathcal{H}^* \subseteq \mathcal{H}_{\mathrm{cut}}$ such that:
+\begin{enumerate}
+  \item every $a \in A$ and every $c \in \mathcal{C}'$ has exact degree $D^* := \lfloor (1 + f/2) k' \rfloor \ge (1 + \delta_1) k'$ in $\mathcal{H}^*$, where $\delta_1 := f / 3 > 0$;
+  \item every $b \in B$ has degree at most $k'$ in $\mathcal{H}^*$, and the maximum pair codegree satisfies $\Delta_2(\mathcal{H}^*) \le 2$;
+  \item for every pair $(a_0, \beta) \in A \times \mathcal{C}'$, there are at least $\delta_1 (k')^2 - O(k')$ triples $\{a, c, b\} \in \mathcal{E}(\mathcal{H}^*)$ with $a \neq a_0$, $c \neq \beta$, and three pairwise distinct vertices $b, y_1, y_2 \in B$ satisfying $\{a_0, c, y_1\} \in \mathcal{E}(\mathcal{H}^*)$ and $\{a, \beta, y_2\} \in \mathcal{E}(\mathcal{H}^*)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $z \in V(H)$ and $c \in \mathcal{C}'$, write $A_{z,c}^B := \deg_{H_c}(z, B) \in \{0, 1, 2\}$ and $A_{z,c}^F := \deg_{H_c}(z, F) \in \{0, 1, 2\}$. Up to an $O(1)$-per-vertex and per-color deterministic correction for $S_{\mathrm{excl}}$ and the even-$s$ contraction (altering any subset sum by $O(k')$), we have
+\[
+  A_{z,c}^B - (1 + f) \;=\; \frac{1}{2}\bigl(A_{z,c}^F - 2 f\bigr) + Z_{z,c}, \qquad Z_{z,c} \;:=\; \sum_{j=1}^{k'} \sigma_j\, d_{z,c,j},
+\]
+where $d_{z,c,j} := \frac{1}{2}(\one_{z x_j \in H_c} - \one_{z y_j \in H_c}) \in \{-\frac{1}{2}, 0, \frac{1}{2}\}$ and $|Z_{z,c}| \le 1$.
+
+\emph{Mixing via McDiarmid's inequality.} For each fixed ordered pair $(z, w) \in V(H)^2$, define $F_{zw}(\sigma) := \sum_{c \in \mathcal{C}'} Z_{z,c} Z_{w,c}$. Because $H$ is simple, flipping a single coin $\sigma_j$ alters $Z_{z,c}$ for at most $2$ colors $c$ (by at most $1$ each, corresponding to the edges from $z$ to $x_j$ and $y_j$) and alters $Z_{w,c}$ for at most $2$ colors $c$ (by at most $1$ each). Since $|Z_{z,c}|, |Z_{w,c}| \le 1$, expanding $(Z_{z,c} + \Delta_1)(Z_{w,c} + \Delta_2) - Z_{z,c} Z_{w,c}$ shows that flipping $\sigma_j$ changes $F_{zw}(\sigma)$ by at most $4$ (even if the affected colors coincide). Furthermore,
+\[
+  \sum_{z, w \in V(H)} \bigl|\E[F_{zw}]\bigr| \;\le\; \sum_{c \in \mathcal{C}'} \sum_{j=1}^{k'} \Bigl(\sum_{z \in V(H)} |d_{z,c,j}|\Bigr)^2 \;\le\; \sum_{c, j} 2^2 \;=\; 4 (k')^2,
+\]
+because each endpoint of $e_j$ has degree $2$ in $H_c$. By McDiarmid's inequality~\cite{McDiarmid1989} ($\sum_{j=1}^{k'} 4^2 = 16 k'$) and a union bound over all $O(n^2)$ pairs $(z, w)$, with probability $1 - o(1)$ we have $|F_{zw} - \E[F_{zw}]| = O(\sqrt{k' \log k'})$ simultaneously for all $(z, w)$. For \emph{any} $X \subseteq V(H)$ (including adaptive subsets of the realized left set $A$) and \emph{any} $Y \subseteq \mathcal{C}'$, Cauchy--Schwarz gives
+\[
+  \Bigl(\sum_{z \in X, c \in Y} Z_{z,c}\Bigr)^2 \;\le\; |Y| \sum_{z, w \in X} F_{zw} \;=\; O\bigl((k')^{7/2} \sqrt{\log k'}\bigr) \implies \Bigl|\sum_{z \in X, c \in Y} Z_{z,c}\Bigr| \;=\; o\bigl((k')^2\bigr).
+\]
+Combining with~\eqref{eq:rect} for $A_{z,c}^F - 2f$, the cap-$2$ integer matrix $M_{a,c} := e_{H_c}(a, B \setminus \{b_a\}) \in \{0, 1, 2\}$ ($a \in A, c \in \mathcal{C}'$) satisfies
+\begin{equation}\label{eq:port-rect}
+  M(X, Y) \;:=\; \sum_{a \in X, c \in Y} M_{a,c} \;=\; (1 + f) |X| |Y| \pm O\bigl(\varepsilon (k')^2\bigr) \pm o\bigl((k')^2\bigr)
+\end{equation}
+uniformly for all $X \subseteq A$ and $Y \subseteq \mathcal{C}'$.
+
+\emph{Individual row and column minima.} Conditioned on $z \in e_j$ landing in $A$, its available degree into $B \setminus \{b_j\}$ is a sum of $k' - 1$ independent $[0,1]$-valued variables plus its degree into $U_W$, with expectation $(1 + f) k' \pm O(\varepsilon k')$; Hoeffding's inequality~\cite{Hoeffding1963} gives $M(\{a\}, \mathcal{C}') \ge (1 + f - O(\varepsilon) - o(1)) k'$ for all $a \in A$ w.h.p. For each color $c \in \mathcal{C}'$, because $M_{\od}$ is rainbow and at most one pair was contracted, at most $O(1)$ edges of $H_c$ join two endpoints of the same pair in $M'_{\od}$; every edge of $H_c$ between distinct pairs of $M'_{\od}$ or between $V'_{\od}$ and $U_W$ lands in $A \times B$ with probability $1/2$, giving expectation $(1 + f) k' \pm O(\varepsilon k')$, and flipping any $\sigma_j$ changes the color sum by at most $4$. McDiarmid's inequality gives $M(A, \{c\}) \ge (1 + f - O(\varepsilon) - o(1)) k'$ for all $c \in \mathcal{C}'$ w.h.p.
+
+\emph{Exact $D^*$-regular integral max-flow.} By the max-flow min-cut theorem~\cite{FordFulkerson1956} on the bipartite network $A \times \mathcal{C}'$ with edge capacities $M_{a,c}$ and vertex demands $D^*$, an integral submatrix $M' \le M$ with all row and column sums equal to $D^* = \lfloor (1 + f/2) k' \rfloor$ exists if and only if $M(X, Y) \ge D^*(|X| + |Y| - k')$ for every $X \subseteq A, Y \subseteq \mathcal{C}'$ with $|X| + |Y| > k'$. Write $u := |X|/k'$ and $v := 1 - |Y|/k' < u$:
+\begin{itemize}
+  \item If $u \le 1/2$ (and symmetrically if $|Y| \le k'/2$), using the row minimum and $M_{a,c} \le 2$ on the $k' - |Y| = v k'$ omitted columns gives
+  \[
+    \frac{M(X, Y) - D^*(|X| + |Y| - k')}{(k')^2} \;\ge\; \Bigl(\frac{f}{2} - O(\varepsilon) - o(1)\Bigr) u + \Bigl(1 + \frac{f}{2} - 2u\Bigr) v \;>\; 0
+  \]
+  for sufficiently small $\varepsilon = \varepsilon(f_{\min})$.
+  \item If $|X|, |Y| > k'/2$, then $|X||Y| - k'(|X| + |Y| - k') = (k' - |X|)(k' - |Y|) \ge 0$, so~\eqref{eq:port-rect} gives
+  \[
+    \frac{M(X, Y) - D^*(|X| + |Y| - k')}{(k')^2} \;\ge\; \frac{f}{2} \cdot \frac{|X| |Y|}{(k')^2} - O(\varepsilon) - o(1) \;\ge\; \frac{f}{8} - O(\varepsilon) - o(1) \;>\; 0.
+  \]
+\end{itemize}
+Keeping $M'_{a,c}$ edges of $\mathcal{H}_{\mathrm{cut}}$ for each $(a, c)$ produces $\mathcal{H}^* \subseteq \mathcal{H}_{\mathrm{cut}}$ satisfying~(1) and~(2) (with $\deg_{\mathcal{H}^*}(b) \le |A| = k'$ and $\Delta_2(\mathcal{H}^*) \le 2$ by simplicity of $H$ and $\Delta(H_c) = 2$).
+
+\emph{Deterministic distinct-witness absorbing-triple count.} Fix $(a_0, \beta) \in A \times \mathcal{C}'$. Let $N^*_{\mathcal{C}'}(a_0) := \{c \in \mathcal{C}' : \deg_{\mathcal{H}^*}(a_0, c) \ge 1\}$ and $N^*_A(\beta) := \{a \in A : \deg_{\mathcal{H}^*}(a, \beta) \ge 1\}$. Since $\Delta_2(\mathcal{H}^*) \le 2$, both sets have size at least $D^*/2 \ge (\frac{1}{2} + \frac{\delta_1}{2}) k'$. Each $c \in N^*_{\mathcal{C}'}(a_0)$ sends at least $D^* - 2(k' - |N^*_A(\beta)|) \ge 2\delta_1 k' - 1$ edges of $\mathcal{H}^*$ into $N^*_A(\beta)$, yielding at least $\delta_1 (k')^2 - O(k')$ triples $\{a, c, b\} \in \mathcal{E}(\mathcal{H}^*)$ with $c \in N^*_{\mathcal{C}'}(a_0)$ and $a \in N^*_A(\beta)$. Pick one fixed witness $y_1(c) \in B$ with $\{a_0, c, y_1(c)\} \in \mathcal{E}(\mathcal{H}^*)$ for each $c \in N^*_{\mathcal{C}'}(a_0)$, and one fixed witness $y_2(a) \in B$ with $\{a, \beta, y_2(a)\} \in \mathcal{E}(\mathcal{H}^*)$ for each $a \in N^*_A(\beta)$. Discarding triples with $a = a_0$ or $c = \beta$ ($\le 4k'$), with $b \in \{y_1(c), y_2(a)\}$ ($\le O(k')$ by $\Delta_2 \le 2$), or with $y_1(c) = y_2(a)$ (at most $2k'$ pairs $(a, c)$---hence at most $4k'$ triples by $\Delta_2(\mathcal{H}^*) \le 2$---since $y_1(c)$ is distinct across colors $c$ by simplicity at $a_0$ and each vertex equals $y_2(a)$ for at most $2$ vertices $a$ by $\Delta(H_\beta) \le 2$) leaves at least $\delta_1 (k')^2 - O(k')$ triples with pairwise distinct $\{b, y_1(c), y_2(a)\}$.
+\end{proof}
+
+\subsection{R\"odl nibble and depth-\texorpdfstring{$1$}{1} acyclic absorption}
+
+Orienting every edge of $M'_{\od}$ from $B_{\od}$ to $A$ and every edge of a candidate matching $M'_A \subseteq \mathcal{E}(\mathcal{H}^*)$ from $A$ to $B$, the union $M'_A \cup M'_{\od}$ is a vertex-disjoint union of directed paths and directed cycles. At full coverage ($|M'_A| = k'$), every maximal directed path starts at a vertex of $B_{\od} \setminus V(M'_A)$ and ends at a vertex of $U_W$, alternating between $M'_{\od}$ and $M'_A$, so $M'_A \cup M'_{\od}$ is an even-path forest if and only if $M'_A \cup M'_{\od}$ contains no directed cycle.
+
+\begin{lemma}[Acyclic rainbow matching via R\"odl nibble and absorption]\label{lem:absorber}
+Given $\mathcal{H}^*$ from Lemma~\ref{lem:port-flow} with $\delta_1 = f/3 > 0$, for all sufficiently large $k'$ there exists a rainbow matching $M'_A \subseteq \mathcal{E}(\mathcal{H}^*)$ of size $k'$ (covering every $a \in A$ and every $c \in \mathcal{C}'$) such that $M'_A \cup M'_{\od}$ is acyclic.
+\end{lemma}
+
+\begin{proof}
+The proof proceeds in four steps: we reserve a random sink set $B_0 \subseteq B$ (Step~1), regularize the remaining hypergraph via a $3$-copy Latin-square gadget (Step~2), run a R\"odl nibble that covers almost all slots while preserving rich absorbing families and few cycle-closing paths (Step~3), and absorb the remaining slots one at a time without creating cycles (Step~4). Write $k := k'$ throughout the proof and fix the constant hierarchy (all depending solely on $\delta_1$):
+\[
+  p := \frac{\delta_1}{4}, \qquad c_A := (1 - p) p^2 \cdot \frac{\delta_1}{2}, \qquad \eta_{\mathrm{abs}} := \min\!\left(10^{-3},\; \frac{c_A}{10{,}000}\right), \qquad L := \left\lceil \frac{4}{\eta_{\mathrm{abs}}} \right\rceil,
+\]
+\[
+  \varepsilon_0 := \frac{\eta_{\mathrm{abs}}}{1000}\!\left(\frac{\eta_{\mathrm{abs}}}{40}\right)^4, \qquad T_0 := \left\lfloor \frac{0.1}{\varepsilon_0} \right\rfloor, \qquad T := \left\lceil \frac{1}{\varepsilon_0} \ln\!\left(\frac{40}{\eta_{\mathrm{abs}}}\right) \right\rceil,
+\]
+\[
+  C_{\mathrm{cr}} := \sum_{t=1}^T \frac{\varepsilon_0}{e^{-2(t-1)\varepsilon_0}}, \qquad \varepsilon_{\mathrm{res}} := \min\!\left(10^{-4},\; \frac{\delta_1}{20},\; \frac{\eta_{\mathrm{abs}}}{400\, C_{\mathrm{cr}}}\right).
+\]
+
+\emph{Step 1: Random reservoir $B_0 \subseteq B$.} Include each $b \in B$ independently in $B_0$ with probability $p$, and set $B_1 := B \setminus B_0$ and $\mathcal{H}_1 := \mathcal{H}^*[B_1]$. For each $(a_0, \beta) \in A \times \mathcal{C}'$, let $\mathcal{A}(a_0, \beta) \subseteq \mathcal{E}(\mathcal{H}_1)$ be the set of triples $\{a, c, b\} \in \mathcal{E}(\mathcal{H}_1)$ from Lemma~\ref{lem:port-flow}(3) whose fixed distinct witnesses satisfy $y_1(c), y_2(a) \in B_0$. By Lemma~\ref{lem:port-flow}(3), $\E[|\mathcal{A}(a_0, \beta)|] \ge (1 - p) p^2 (\delta_1 k^2 - O(k)) \ge 1.9 c_A k^2$. For each $v \in A \cup \mathcal{C}'$, $\deg_{\mathcal{H}_1}(v)$ depends on at most $D^* \le 2k$ vertices of $B$ with bounded differences $\le 2$; for $|\mathcal{A}(a_0, \beta)|$, the $\le O(k)$ witness vertices each affect $O(k)$ triples and ordinary vertices $w \in B$ affect at most $\deg_{\mathcal{H}^*}(w) \le k$ triples with $\sum_w \deg_{\mathcal{H}^*}(w)^2 \le k \cdot 2 k^2 = 2k^3$, giving $\sum_w c_w^2 = O(k^3)$ (independent of $n$). By McDiarmid's inequality~\cite{McDiarmid1989} and a union bound over all $k^2 + 2k$ events, fix a deterministic partition $B = B_0 \sqcup B_1$ such that:
+\begin{itemize}
+  \item every $v \in A \cup \mathcal{C}'$ has $\deg_{\mathcal{H}_1}(v) = (1 - p \pm \varepsilon_{\mathrm{res}}) D^* > (1 + 0.4 \delta_1) k > k \ge \deg_{\mathcal{H}_1}(b)$ for all $b \in B_1$;
+  \item every $(a_0, \beta) \in A \times \mathcal{C}'$ has $|\mathcal{A}(a_0, \beta)| \ge c_A k^2$.
+\end{itemize}
+
+\emph{Step 2: Exact $D$-regularization via $3$-copy Latin-square gadget.} Set $D := \lceil (1 - p + \varepsilon_{\mathrm{res}}) D^* \rceil$ and let $V_1 := A \sqcup \mathcal{C}' \sqcup B_1^{\mathrm{act}}$ where $B_1^{\mathrm{act}} := \{b \in B_1 : \deg_{\mathcal{H}_1}(b) \ge 1\}$ ($|V_1| \le 2k^2 + 2k$). Take three vertex-disjoint copies $\mathcal{H}_1^{(1)}, \mathcal{H}_1^{(2)}, \mathcal{H}_1^{(3)}$ of $\mathcal{H}_1$. Let $\mathcal{G}_D$ be the $D$-regular linear $3$-uniform hypergraph $\{(x, y, (x+y)\bmod D) : x, y \in \Z_D\}$ on $\Z_D \times \{0,1,2\}$ ($3D$ vertices, $\Delta_2 \le 1$). Deleting the single edge $\{(0,0), (0,1), (0,2)\}$ from two disjoint copies of $\mathcal{G}_D$ leaves six port vertices $p_1, p_2, p_3, q_1, q_2, q_3$ of degree $D - 1$ and $6D - 6$ internal vertices of degree $D$. For every $v \in V_1$ with deficit $D - \deg_{\mathcal{H}_1}(v) > 0$, attach $D - \deg_{\mathcal{H}_1}(v)$ fresh copies of this $2$-copy gadget to $(v^{(1)}, v^{(2)}, v^{(3)})$ by adding the three edges $\{v^{(i)}, p_i, q_i\}$ ($i = 1,2,3$). The resulting $3$-graph $\widetilde{\mathcal{H}} = (\widetilde{V}, \widetilde{\mathcal{E}})$ is \emph{exactly $D$-regular}, has $\Delta_2(\widetilde{\mathcal{H}}) \le 2$ and $|\widetilde{V}| \le 60 k^4$, and adds at most $4 \varepsilon_{\mathrm{res}} k + 1$ dummy edges at each $a \in A^{(1)}$.
+
+\emph{Step 3: R\"odl nibble~\cite{Rodl1985}, Chain-Rule bound, and early-round absorber tracking.} Define $D_t := e^{-2t\varepsilon_0} D$, $p_t := \varepsilon_0 / D_{t-1}$, and $\gamma_0 := 0$, $\gamma_t := (1 + 4\varepsilon_0)\gamma_{t-1} + 6\varepsilon_0^2$ (note $\gamma_t \le \frac{3}{2} \varepsilon_0 e^{4 T \varepsilon_0} \le \eta_{\mathrm{abs}} / 500$ for all $t \le T$). Starting from $\mathcal{H}^{(0)} := \widetilde{\mathcal{H}}$ and $\widetilde{M} := \emptyset$, for $t = 1, \dots, T$: if any surviving $v \in V^{(t-1)}$ violates $|d_{t-1}(v) - D_{t-1}| \le \gamma_{t-1} D_{t-1}$, trigger \texttt{STOP} and halt; otherwise sample each $e \in \mathcal{E}^{(t-1)}$ independently into $S_t$ with probability $p_t$, add the isolated edges $M_t := \{e \in S_t : e \cap e' = \emptyset\ \forall e' \in S_t \setminus \{e\}\}$ to $\widetilde{M}$, and delete $V(S_t)$ to form $\mathcal{H}^{(t)}$.
+
+\begin{enumerate}
+  \item \emph{Degree maintenance (Talagrand).} Conditioned on passing round $t - 1$, for each $v \in V^{(t-1)}$, let $Y_v := |\{e = \{v, u, w\} \in \mathcal{E}^{(t-1)} : u, w \notin V(S_t)\}|$ and $Z_v := d_{t-1}(v) - Y_v$. Since $\Delta_2 \le 2$, $\E[Y_v] = d_{t-1}(v) e^{-2\varepsilon_0}(1 \pm (3\varepsilon_0 \gamma_{t-1} + O(1/k)))$ lies within $(\gamma_t - 5\varepsilon_0^2) D_t$ of $D_t$, and $Z_v$ is $6$-Lipschitz and $1$-certifiable (each edge hits at most $3$ vertices, each sharing $\le 2$ edges with $v$). By Talagrand's inequality~\cite{Talagrand1995} and a union bound over $T \cdot |\widetilde{V}| = O(k^4)$ events, $\Prob(\texttt{STOP}) = o(1)$.
+  \item \emph{Vertex coverage (retaining $\gamma_{\max} \le \eta_{\mathrm{abs}} / 500$).} For each $v \in A^{(1)}$, survival past round $t$ has conditional probability $(1 - p_t)^{d_{t-1}(v)} \le \exp(-(1 - \gamma_{t-1})\varepsilon_0) \le \exp(-(1 - \eta_{\mathrm{abs}}/500)\varepsilon_0)$. Hence
+  \[
+    \Prob(v \in V^{(T)} \wedge \neg\texttt{STOP}) \;\le\; \exp\!\bigl(-(1 - \eta_{\mathrm{abs}}/500) T \varepsilon_0\bigr) \;\le\; \frac{\eta_{\mathrm{abs}}}{40} \exp\!\Bigl(\frac{\eta_{\mathrm{abs}}}{500} \ln\frac{40}{\eta_{\mathrm{abs}}}\Bigr) \;<\; \frac{\eta_{\mathrm{abs}}}{35}
+  \]
+  (valid for all $0 < \eta_{\mathrm{abs}} \le 10^{-3}$). The probability that $v$ is wasted ($v \in V(S_t) \setminus V(M_t)$) is at most $4\varepsilon_0^2$ per round, totaling $\le 4 T \varepsilon_0^2 \le \eta_{\mathrm{abs}}/100$. Thus $\Prob(v \notin V(\widetilde{M})) \le \eta_{\mathrm{abs}}/20$ for large $k$.
+  \item \emph{Exact Chain-Rule bound.} Because $p_t$ is deterministic and \texttt{STOP} only zeroes future probabilities, for any $\ell$ pairwise vertex-disjoint edges $e_1, \dots, e_\ell \in \widetilde{\mathcal{E}}$, summing round tuples $(t_1, \dots, t_\ell) \in [T]^\ell$ gives
+  \[
+    \Prob\bigl(\{e_1, \dots, e_\ell\} \subseteq \widetilde{M}\bigr) \;\le\; \Bigl(\sum_{t=1}^T p_t\Bigr)^\ell \;\le\; \Bigl(\frac{C_{\mathrm{cr}}}{k}\Bigr)^\ell.
+  \]
+  \item \emph{Size, cycles, and cycle-closing paths.} Put $M_1^{\raw} := \widetilde{M} \cap \mathcal{E}_1^{(1)}$. Each $a \in A^{(1)}$ has $\le 4\varepsilon_{\mathrm{res}} k + 1$ dummy edges, costing $\E[|\widetilde{M} \cap \mathcal{E}_{\mathrm{dummy}}(A^{(1)})|] \le k(4\varepsilon_{\mathrm{res}} k + 1)(C_{\mathrm{cr}}/k) \le 0.02 \eta_{\mathrm{abs}} k$, so $\E[|A^{(1)} \setminus V(M_1^{\raw})|] \le 0.07 \eta_{\mathrm{abs}} k$ and $\Prob(|A^{(1)} \setminus V(M_1^{\raw})| \ge \frac{1}{2}\eta_{\mathrm{abs}} k) \le 0.14$. For directed cycles of $M_1^{\raw} \cup M'_{\od}$ using $2 \le \ell \le L$ selected triples from $M_1^{\raw}$, each ordered $\ell$-tuple in $A$ determines at most one candidate cycle by simplicity, giving $\E[\#\text{short cycles}] \le \sum_{\ell=2}^L C_{\mathrm{cr}}^\ell = O(1)$, so $\Prob(\ge \frac{1}{4}\eta_{\mathrm{abs}} k) = O(1/k)$; long cycles ($> L$ triples) number deterministically at most $k/L \le \frac{1}{4}\eta_{\mathrm{abs}} k$.
+
+  For each color $\beta \in \mathcal{C}'$ and $1 \le \ell \le L$, let $X_{\beta, \ell}$ count directed paths in $M_1^{\raw} \cup M'_{\od}$ consisting of $\ell$ selected triples of $M_1^{\raw}$ (alternating with edges of $M'_{\od}$), starting at some $b_j \in B_0 \cap B_{\od}$ and ending at some $a_i \in A$ with $a_i b_j \in E(H_\beta)$ (\emph{cycle-closing pairs}). Because $M_1^{\raw} \cup M'_{\od}$ has in- and out-degree $\le 1$ at every vertex, any two realized paths from distinct starts $b_j \in B_0 \cap B_{\od}$ are vertex-disjoint; hence $X_{\beta,\ell}(X_{\beta,\ell} - 1)$ counts ordered pairs of vertex-disjoint length-$\ell$ paths ($2\ell$ disjoint hyperedges of $\widetilde{\mathcal{H}}$, at most $(2k \cdot k^{\ell - 1})^2$ pairs), giving $\E[X_{\beta,\ell}^2] \le 2 C_{\mathrm{cr}}^\ell + 4 C_{\mathrm{cr}}^{2\ell} = O(1)$. By Markov on $X_{\beta,\ell}^2$ and a union bound over $k L$ pairs $(\beta, \ell)$, with probability $1 - O(1/k)$ we have $\sum_{\ell=1}^L X_{\beta,\ell} \le \frac{1}{2}\eta_{\mathrm{abs}} k$ for every $\beta \in \mathcal{C}'$; long paths ($> L$ triples) contribute at most $2k/L \le \frac{1}{2}\eta_{\mathrm{abs}} k$ per color.
+  \item \emph{Early-round absorber tracking ($1 \le t \le T_0$, Freedman + Chernoff).} Fix $(a_0, \beta) \in A \times \mathcal{C}'$ and let $\mathcal{A}^{(t)} := \mathcal{A}(a_0, \beta) \cap \mathcal{E}^{(t)}$ (tracked in copy~$1$, $\mathcal{H}_1^{(1)}$). Define the deterministic decay targets $a_t := (1 - 10 t \varepsilon_0^2)\, e^{-3 t \varepsilon_0}\, c_A k^2$. For all $1 \le t \le T_0 = \lfloor 0.1 / \varepsilon_0 \rfloor$, the exact recurrence gives $\gamma_{t-1} = \frac{3}{2}\varepsilon_0((1 + 4\varepsilon_0)^{t-1} - 1) \le \frac{3}{2}(e^{0.4} - 1)\varepsilon_0 < 0.74\varepsilon_0$, and $10 T_0 \varepsilon_0^2 \le \varepsilon_0$, so $a_t \ge (1 - \varepsilon_0) e^{-0.3} c_A k^2 > 0.73 c_A k^2$. Conditioned on passing round $t - 1$ with $|\mathcal{A}^{(t-1)}| \ge a_{t-1}$: each surviving triple $e \in \mathcal{A}^{(t-1)}$ intersects at most $3(1 + \gamma_{t-1}) D_{t-1}$ surviving edges, hence survives round $t$ with probability at least $(1 - \varepsilon_0 / D_{t-1})^{3(1 + \gamma_{t-1}) D_{t-1}} \ge e^{-3\varepsilon_0}(1 - 3\varepsilon_0^2)$ for large $k$ at fixed $\varepsilon_0$. Consequently, the conditional expectation $\E[|\mathcal{A}^{(t)}|]$ exceeds $a_t$ by at least $7 \varepsilon_0^2 e^{-3 t \varepsilon_0} c_A k^2$. Revealing the indicators $\{I_f : f \in \mathcal{E}^{(t-1)}\}$ one by one in the Doob martingale for $|\mathcal{A}^{(t-1)}| - |\mathcal{A}^{(t)}|$, each trial $f$ affects at most $c_f := |\{e \in \mathcal{A}^{(t-1)} : e \cap f \neq \emptyset\}| \le 3(1 + \gamma_{t-1}) D_{t-1} = O(k)$ tracked triples, and by double-counting incidences with triples in $\mathcal{A}^{(t-1)}$ we have $\sum_f c_f \le 3(1 + \gamma_{t-1}) D_{t-1} |\mathcal{A}^{(t-1)}| = O(k^3)$; hence the predictable quadratic variation satisfies $p_t \sum_f c_f^2 \le p_t (\max_f c_f) \sum_f c_f = O(\varepsilon_0 k^3)$. By Freedman's inequality~\cite{Freedman1975}, $|\mathcal{A}^{(t)}| \ge a_t$ holds with probability $1 - \exp(-\Omega(\varepsilon_0^3 c_A^2 k))$.
+
+  Meanwhile, reveal $S_t \cap \mathcal{A}^{(t-1)}$ first and let $I_{\mathrm{in}}^{(t)}$ be the matching of internally isolated edges in $S_t \cap \mathcal{A}^{(t-1)}$; conditional on being sampled into $S_t$, each triple in $\mathcal{A}^{(t-1)}$ hits another sampled triple of $\mathcal{A}^{(t-1)}$ with probability at most $3(1+\gamma_{t-1})D_{t-1} p_t = 3(1+\gamma_{t-1})\varepsilon_0 < 0.1$ by a union bound, so it is internally isolated with probability at least $0.9 p_t$ (yielding $\E[|I_{\mathrm{in}}^{(t)}|] \ge 0.9 \cdot 0.73 c_A k^2 \cdot \varepsilon_0 / D_{t-1} > 0.3 c_A \varepsilon_0 k$, since $D_{t-1} \le D \le 2k$), and revealing the indicators of $\mathcal{A}^{(t-1)}$ one by one gives one-step increments at most~$4$ and predictable quadratic variation at most $16 p_t |\mathcal{A}^{(t-1)}| = O(\varepsilon_0 k)$, so Freedman's inequality yields $|I_{\mathrm{in}}^{(t)}| \ge 0.09 c_A \varepsilon_0 k$ w.h.p.
+
+  Conditioned on the matching $I_{\mathrm{in}}^{(t)}$, reveal $S_t \setminus \mathcal{A}^{(t-1)}$. At most $3(1 + \gamma_{t-1}) D_{t-1} |I_{\mathrm{in}}^{(t)}|$ outside edges of $\mathcal{E}^{(t-1)} \setminus \mathcal{A}^{(t-1)}$ intersect $V(I_{\mathrm{in}}^{(t)})$; each is sampled independently with probability $p_t = \varepsilon_0 / D_{t-1}$, giving a binomial count of hitting outside trials with mean at most $3(1 + \gamma_{t-1}) \varepsilon_0 |I_{\mathrm{in}}^{(t)}|$. Because each selected outside trial intersects at most $3$ edges of the matching $I_{\mathrm{in}}^{(t)}$, Chernoff's bound~\cite{Chernoff1952} applied to the number of selected outside trials guarantees that at most $12 \varepsilon_0 |I_{\mathrm{in}}^{(t)}|$ edges of $I_{\mathrm{in}}^{(t)}$ are spoiled, leaving $|M_t \cap \mathcal{A}^{(t-1)}| \ge 0.08 c_A \varepsilon_0 k$ with probability $1 - \exp(-\Omega(c_A \varepsilon_0^2 k))$. A union bound over all $T_0 k^2$ pairs yields $|M_1^{\raw} \cap \mathcal{A}(a_0, \beta)| \ge T_0 \cdot 0.08 c_A \varepsilon_0 k \ge 0.007 c_A k \ge 70 \eta_{\mathrm{abs}} k$ for all $(a_0, \beta)$ with probability $1 - o(1)$.
+\end{enumerate}
+
+Thus with probability at least $0.70 > 0$, all events hold simultaneously. Deleting one edge from each directed cycle of $M_1^{\raw} \cup M'_{\od}$ ($\le \frac{1}{2}\eta_{\mathrm{abs}} k$ deletions; every deleted edge ends in $B_1$, creating no new $B_0$ path-starts) leaves an \emph{acyclic} rainbow matching $M_1 \subseteq A \times B_1$ of size $k - q_{\mathrm{rem}}$ ($q_{\mathrm{rem}} \le \eta_{\mathrm{abs}} k$) with $|M_1 \cap \mathcal{A}(a_0, \beta)| \ge 69.5 \eta_{\mathrm{abs}} k$ for all $(a_0, \beta)$ and at most $\eta_{\mathrm{abs}} k$ cycle-closing pairs for every color $\beta$.
+
+\emph{Step 4: Pure depth-$1$ acyclic absorption.} Starting from $M := M_1$, iterate $q_{\mathrm{rem}} \le \eta_{\mathrm{abs}} k$ times: pick an unmatched $a_0 \in A \setminus V(M)$ and an unused color $\beta \in \mathcal{C}' \setminus \col(M)$. For every $a \in A$ (whether matched or unmatched in $M$), trace backward along its unique predecessor chain in the acyclic union $M \cup M'_{\od}$ until reaching a vertex with no incoming edge; denote this unique path-start by $y^*(a) \in B \setminus V(M)$ and the directed prefix from $y^*(a)$ to $a$ by $P(a)$ (note $y^*(a) \in B_{\od} \setminus V(M)$). Each earlier augmentation deleted $1$ edge of $M_1$, covered $2$ vertices of $B_0$ (invalidating at most $2 \cdot 4 = 8$ edges of $M_1 \cap \mathcal{A}(a_0, \beta)$, since each $b \in B_0$ serves as $y_1(c)$ for at most $1$ color by simplicity at $a_0$ and as $y_2(a)$ for at most $2$ vertices $a$ by $\Delta(H_\beta) \le 2$), and altered at most $2$ path-starts in $B_0$ (creating at most $4$ new cycle-closing pairs for color~$\beta$, since only those two altered path-starts gain new downstream vertices in $A$ and each has degree at most~$2$ in $H_\beta$). Accounting also for the at most $\eta_{\mathrm{abs}} k$ initial cycle-closing pairs of color~$\beta$ and excluding $y_1 = y^*(a_0)$ ($\le 1$ edge by simplicity) and $y_2 = y^*(a_0)$ ($\le 2$ edges by $\Delta(H_\beta) \le 2$) leaves at least
+\[
+  69.5 \eta_{\mathrm{abs}} k - \eta_{\mathrm{abs}} k - 8 \eta_{\mathrm{abs}} k - (1 + 4)\eta_{\mathrm{abs}} k - 3 \;=\; 55.5 \eta_{\mathrm{abs}} k - 3 \;\ge\; 1
+\]
+clean absorbing edge $(a_\gamma, b_\gamma, \gamma) \in M_1 \cap \mathcal{A}(a_0, \beta)$ whose distinct uncovered witnesses $y_1, y_2 \in B_0 \setminus V(M)$ satisfy $y_1 \neq y^*(a_0)$ and $y_2 \notin \{y^*(a_0), y^*(a_\gamma)\}$. Replace $(a_\gamma, b_\gamma, \gamma)$ by $(a_0, y_1, \gamma)$ and $(a_\gamma, y_2, \beta)$.
+\begin{itemize}
+  \item If $a_\gamma \notin P(a_0)$, creating a cycle requires $y_1 = y^*(a_0)$, $y_2 = y^*(a_\gamma)$, or ($y_1 = y^*(a_\gamma)$ and $y_2 = y^*(a_0)$)---all excluded.
+  \item If $a_\gamma \in P(a_0)$ (so $y^*(a_\gamma) = y^*(a_0)$), deleting $(a_\gamma, b_\gamma)$ splits $P(a_0)$ into a prefix from $y^*(a_0)$ to $a_\gamma$ and a suffix from $b_\gamma \in B_1$ to $a_0$; since $y_1, y_2 \in B_0$ cannot equal $b_\gamma \in B_1$, a cycle requires $y_2 = y^*(a_0)$---also excluded.
+\end{itemize}
+Thus $M \cup M'_{\od}$ remains acyclic at every step, terminating in a full size-$k$ acyclic rainbow matching $M'_A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B} and Corollary~\ref{cor:C}]
+We first establish the cycle-factor case ($r = 1$, $G = C_m$ with $m \ge 3$ odd) with threshold $t(\eta)$ independent of $m$. By Stong~\cite{Stong1991}, we may assume $(2 + \eta) s \le n \le 6s - 4$ (so $q \ge s - 1 \ge n/7 > n/12$). On the initial base tours of Lemma~\ref{lem:base-wiring}, every $H_j$ ($j \ge 2$) is edge-disjoint from $H_1$, so every $H_j[W]$ has at least $n - O(1)$ initially non-perimeter edges ($\kappa = 1/2$ holds with ample margin). Fix $f_{\min} := \frac{\eta}{2 + \eta}$ (so $\delta_1 = f/3 \ge f_{\min}/6$ uniformly across all $(2 + \eta)s \le n \le 6s - 4$ for large~$s$) and choose $\varepsilon = \varepsilon(f_{\min})$ small enough for both Theorem~\ref{thm:stage1} and Lemma~\ref{lem:port-flow}.
+\begin{itemize}
+  \item For odd $s$, apply Theorem~\ref{thm:stage1} (with $M_0 = \emptyset$, $q = s - 1$, $F_{\mathrm{forb}} = \emptyset$) to obtain $M_{\od}$, and apply Theorem~\ref{thm:stage1} again (with $M_0 = \emptyset$, $q = s - 1$, $F_{\mathrm{forb}} = E(M_{\od})$) to obtain $M_{\ev}$.
+  \item For even $s$, obtain $M_0^{\od}$ and $P_0 \supseteq I_1 \cup \{f_1, f_2\}$ from Lemma~\ref{lem:seeds}; apply Theorem~\ref{thm:stage1} with seed $M_0^{\od}$ ($q = s$) to obtain $M_{\od}$, then obtain $M_0^{\ev}$ from Lemma~\ref{lem:seeds}(2) and apply Theorem~\ref{thm:stage1} with seed $M_0^{\ev}$, $F_{\mathrm{forb}} = E(M_{\od})$, $C_{\mathrm{forb}} = L_0 = 90{,}040$, and the second $H_2$-slot restricted to $I_2 \cap E(H_2[W])$ to obtain $M_{\ev}$.
+\end{itemize}
+For $m \ge 5$, apply Lemmas~\ref{lem:port-flow} and~\ref{lem:absorber} (uncontracting the pre-locked $a_2^{(1)} = v_1 v_2$ when $s$ is even) to obtain $M_A$. Theorem~\ref{thm:Kpp} yields a Hamilton decomposition of $C_m \boxprod H$ for every odd $m \ge 3$, establishing the cycle-factor threshold $t(\eta)$ independent of $m$.
+
+Now define the all-rank threshold $s_1(\eta) := \max(t(\eta),\, 2 t(1) + 2,\, 3)$. For any $r \ge 1$ and $s \ge s_1(\eta)$ with $n \ge (2 + \eta) s$: if $r > s$ (so $s \ge 3$), swap $G \leftrightarrow H$ and apply Stong~\cite{Stong1991}; if $r \ge 3$ or $m$ is even, apply Stong~\cite{Stong1991}; if $r = 1$, apply the cycle-factor case above (since $s \ge t(\eta)$); and if $r = 2$ with $m$ odd, split $G = G_1 \oplus G_2$ and $H = H^{(1)} \oplus H^{(2)}$ into $\lfloor s/2 \rfloor$ and $\lceil s/2 \rceil$ Hamilton cycles (both $\ge t(1)$), where $n / \lceil s/2 \rceil \ge (2s + 1)/\lceil s/2 \rceil > 3 = 2 + 1$, and apply the cycle-factor case at $\eta = 1$ to each half. This proves Theorem~\ref{thm:B}. Setting $\eta = 2$ yields Corollary~\ref{cor:C} immediately, since every simple bipartite $2s$-regular graph satisfies $n \ge 4s$.
+\end{proof}
+
+\section{Fixed Odd Layer Counts Down to \texorpdfstring{$n = 2s + 1$}{n = 2s + 1}}\label{sec:fixed-m}
+
+We now prove Theorem~\ref{thm:D} by running the unified Theorem~\ref{thm:stage1} sequentially across the $m$ cuts of $C_m \boxprod H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Fix an odd integer $m \ge 3$. By Stong~\cite{Stong1991}, we may assume $2s + 1 \le n \le 6s - 4$. Start from the base blue and red Hamilton cycles of $C_m \boxprod H_1$ (Lemma~\ref{lem:base-wiring}) together with $m$ horizontal copies of each ordinary color $H_2, \dots, H_s$. Set $k := s - 1$ and $p := k \bmod 2 \in \{0, 1\}$.
+
+\emph{Balanced parity-matched cut omissions.} Assign each of the $k$ non-reference colors $H_2, \dots, H_s$ \emph{exactly one} omitted cut of $C_m$. Write $a_h$ for the number of colors omitting cut $h \in \Z_m$. Because $m$ is odd, $k - m p$ is even (and nonnegative for $s \ge m + 1$), so we may assign $p$ omissions to each cut and distribute the remaining $(k - m p)/2$ pairs as evenly as possible across the $m$ cuts. Thus every cut $h$ has omission count $a_h \equiv k \pmod 2$ within $O(1)$ of $k/m$, and the set $\mathcal{C}_h$ of colors participating on cut $h$ has \emph{even} size
+\[
+  q_h \;:=\; k - a_h \;=\; \frac{m - 1}{m} k \pm O(1) \;\ge\; \frac{n}{12}.
+\]
+Even at the minimum order $n = 2s + 1$, the free-vertex fraction on every cut $h$ satisfies
+\[
+  \frac{n - 2 q_h}{n} \;\ge\; \frac{1}{m} - O(1/s) \;\ge\; \frac{1}{2m} \;=:\; f_{\min}(m) \;>\; 0.
+\]
+
+\emph{Untouched upper cap and sequential application of Theorem~\ref{thm:stage1}.} By Lemma~\ref{lem:base-wiring}, on $W = \{4, \dots, n - 1\}$ the blue cycle owns cuts $(0, 1)$ and $(m - 1, 0)$, while the red cycle owns the interior strip cuts $(1, 2), (2, 3), \dots, (m - 2, m - 1)$. We construct one full-rank matching $M_h$ (with all quotas $k_j = 1$ and empty seed $M_0 = \emptyset$) on each cut $h$ in the following order:
+\begin{enumerate}
+  \item \emph{Blue cuts in order $(0, 1)$ then $(m - 1, 0)$.} On cut $(0, 1)$, the initial blue $W$-ports follow $H_1$ monotonically, so every color $H_j$ ($j \in \mathcal{C}_{01}$) has $n - O(1)$ initially non-perimeter edges. Apply Theorem~\ref{thm:stage1} to obtain $M_{01}$ with $\det_{\F_2}(A(M_{01})) = 1$, keeping blue a single Hamilton cycle. Next consider the switched blue tour at the ports of cut $(m - 1, 0)$. By Lemma~\ref{lem:base-wiring}(1), along the untouched upper layer $m - 1$, successive columns of $W$ are paired by at least $n/2 - O(1)$ surviving blue horizontal $H_1$-edges. Because switching on cut $(0, 1)$ touches no edge in layer $m - 1$, every such pair $\{x, y\}$ remains adjacent along the switched blue tour at the $(m-1, 0)$ ports. Since each $H_j$ ($j \ge 2$) is edge-disjoint from $H_1$, at most $n/2 + O(1)$ edges of $H_j[W]$ can be perimeter edges of the new $(m-1, 0)$-port order, leaving at least $n/2 - O(1)$ non-perimeter edges ($\kappa = 1/3$). Forbidding $E(M_{01})$ (at most $1$ edge per color and degree $\le 1$) and invoking Theorem~\ref{thm:stage1} yields $M_{(m-1)0}$ keeping blue a single Hamilton cycle.
+  \item \emph{Red cuts upward in order $(1, 2), (2, 3), \dots, (m - 2, m - 1)$.} When processing cut $(h, h + 1)$ ($1 \le h \le m - 2$), every earlier red switch occurred strictly below layer $h + 1$, so above cut $(h, h + 1)$ each $W$-column still rises intact to layer $m - 1$, crosses its surviving layer-$(m-1)$ red horizontal $H_1$-edge (Lemma~\ref{lem:base-wiring}(2)) to its paired neighbor, and returns to cut $(h, h + 1)$. Hence at least $n/2 - O(1)$ original $H_1$-pairs remain adjacent along the current red tour's $(h, h+1)$-port order. Every participating color $H_j$ ($j \in \mathcal{C}_{h, h+1}$) therefore retains at least $n/2 - O(1)$ non-perimeter edges ($\kappa = 1/3$). Forbidding the already chosen representatives on the adjacent cut(s) sharing layer $h$ or layer $h + 1$ (at most $2$ forbidden edges per color and $\Delta(F_{\mathrm{forb}}) \le 2$), Theorem~\ref{thm:stage1} yields $M_{h, h+1}$ keeping red a single Hamilton cycle.
+\end{enumerate}
+
+\emph{Exact cycle assembly.} After all $m$ switches, blue and red are each a single Hamilton cycle by Lemma~\ref{lem:nullity}. Within any cut, $M_h$ is a matching, and across any two cuts sharing a layer, forbidding previous adjacent-cut representatives guarantees that no horizontal edge is switched twice. For each ordinary color $H_j$ ($2 \le j \le s$), its $m - 1$ chosen cuts form a spanning path of $C_m$. Starting from the $m$ horizontal layer copies of $H_j$ and performing its $m - 1$ switches along that spanning path merges two distinct components at each step (valid even when distinct switched edges on adjacent cuts share a column vertex, because each edge is intact in both bounding layers), forming one Hamilton cycle on all $m n$ vertices. Altogether we obtain $(s - 1) + 2 = s + 1$ edge-disjoint Hamilton cycles partitioning $C_m \boxprod H$.
+\end{proof}
+
+\section{Near-Complete Regime: Three-Row Cyclic Exchange and Prescribed-Forest Decompositions}\label{sec:near-complete}
+
+It remains to settle the near-complete regime: $r = 1$ ($G = C_m$ with $m \ge 3$ odd) and $H$ simple $2s$-regular on $n = 2s + d$ vertices with $1 \le d < \xi n$ (where $\xi \le 1/25$ is fixed in~\eqref{eq:xi-def}). In this regime we do not use the input decomposition of $H$; instead, we decompose each layer of $C_m \boxprod H$ separately using a prescribed-forest rainbow Hamilton decomposition theorem (Theorem~\ref{thm:PFL}).
+
+\subsection{Pure-row formalism and the reversible pair lift}
+
+Call the $s$ Hamilton cycles of $C_m \boxprod H$ that each use exactly one vertical edge per cut the \emph{light} cycles (labeled $1, \dots, s$), and call the $(s + 1)$-st cycle---which uses the remaining $n - s = s + d$ vertical edges at every cut---the \emph{dark} cycle.
+
+Fix a layer $t \in \Z_m$, an entering light column set $S_t \subset V(H)$ of size $|S_t| = s$, and a permutation $F_t : V(H) \to V(H)$ such that every vertex of $S_t$ is moved by $F_t$ and every nontrivial cycle of $F_t$ contains \emph{exactly one} vertex outside $S_t$. Define the \emph{harvested directed edge set}
+\[
+  D_t \;:=\; \bigl\{\overrightarrow{x\, F_t(x)} : x \in S_t\bigr\}.
+\]
+Because every nontrivial cycle of $F_t$ meets $V(H) \setminus S_t$ in exactly one vertex, $D_t$ is a directed acyclic linear forest of $s$ arcs with tails $S_t$ and heads $S_{t+1} := F_t(S_t)$; in particular, $D_t$ contains no antiparallel pair (as no $2$-cycle of $F_t$ lies inside $S_t$), so its underlying undirected graph is a simple $s$-edge linear forest.
+
+We call layer $t$ a \emph{pure row} realizing $F_t$ if $D_t \subset E(H)$ (viewed undirected) and $E(H) \setminus D_t$ partitions into $s$ edge-disjoint spanning paths $P_1, \dots, P_s$ pairing $x$ with $F_t(x)$ for each $x \in S_t$. In a pure row:
+\begin{itemize}
+  \item each light cycle entering layer $t$ at column $x \in S_t$ traverses its spanning path $P_x$ (visiting all $n$ vertices of layer $t$) and exits vertically at column $F_t(x) \in S_{t+1}$;
+  \item for each component path $v_0 \to v_1 \to \dots \to v_\ell$ of $D_t$ (where $v_0, \dots, v_{\ell - 1} \in S_t$ and $v_\ell = F_t(v_{\ell - 1}) \notin S_t$), the dark strand enters vertically at $(t, v_\ell)$, traverses the harvested path \emph{backward} $v_\ell \to v_{\ell - 1} \to \dots \to v_0$, and exits vertically at $v_0 = F_t(v_\ell) \notin S_{t+1}$; every fixed point $e \notin S_t$ of $F_t$ passes straight through layer $t$ vertically (staying at $e = F_t(e)$).
+\end{itemize}
+Thus the dark segments cover every vertex of layer $t$ exactly once, every horizontal edge of $H$ in layer $t$ is used once, and both light and dark columns transform by $x \mapsto F_t(x)$ across layer $t$.
+
+\begin{lemma}[Reversible pair lift to all odd $m \ge m_0$]\label{lem:rev-lift}
+Let $m_0 \ge 3$ be odd. Suppose $C_{m_0} \boxprod H$ admits a Hamilton decomposition whose Row~$0$ is an unmodified pure row realizing $F_0$ (using actual edges of $H$ with harvested forest $D_0 \subset E(H)$ and spanning paths $P_1, \dots, P_s$ partitioning $E(H) \setminus D_0$). Then for every integer $b \ge 0$, $C_{m_0 + 2b} \boxprod H$ admits a Hamilton decomposition without changing the threshold on $s$.
+\end{lemma}
+
+\begin{proof}
+Define the reversed pure row $F_0^{\rev}$ with entering light set $S_1 = F_0(S_0)$ by traversing the exact same spanning paths $P_1, \dots, P_s$ in reverse (from $F_0(x)$ back to $x$) and reversing every arc of $D_0$; this induces $F_0^{-1}$ on $V(H)$. Prepending $b$ consecutive copies of the pair $(F_0, F_0^{\rev})$ immediately before Row~$0$ preserves every light cycle's spanning-path property and return map ($(F_0^{-1} F_0)^b = \id$), covers all $2bn$ added vertices along the existing $s + 1$ cycles, and preserves the dark return permutation identically.
+\end{proof}
+
+\subsection{Three-row cyclic exchange and auxiliary host \texorpdfstring{$H'$}{H'}}
+
+We now build a unified $3$-row decomposition of $C_3 \boxprod H$ for \emph{every} deficit $1 \le d < \xi n$ (both odd and even $d$), illustrated in Figure~\ref{fig:three-row}.
+
+\begin{lemma}[Three-row cyclic exchange]\label{lem:three-row}
+Let $H$ be a simple $2s$-regular graph on $n = 2s + d$ vertices with $1 \le d < n / 25$. Partition the $n$ abstract template labels into $H_{\mathrm{pair}} = \{h_1, \dots, h_s\}$, $L = \{L_1, \dots, L_s\}$, and $E = \{e_1, \dots, e_d\}$, and partition $L$ into $d$ nonempty ordered lists $L^{(1)}, \dots, L^{(d)}$ (possible since $s > 12d \ge d$) whose last elements are $L_{i_1}, \dots, L_{i_d}$. Define:
+\begin{itemize}
+  \item \emph{Row~$0$ ($F_0$, $S_0 = H_{\mathrm{pair}}$):} the matching $F_0 := \prod_{i=1}^s (h_i, L_i)$, with harvested matching $D_0 = \{h_i L_i : 1 \le i \le s\}$;
+  \item \emph{Row~$1$ ($F_1 = B$, $S_1 = L$):} the product of $d$ disjoint cycles rotating each list $L^{(j)}$ followed by $e_j$, with harvested $d$-path forest $D_1 = \{x \to B(x) : x \in L\}$ (so $\sigma(i) := B(L_i)$ satisfies $\sigma(i_j) = e_j$ for $1 \le j \le d$);
+  \item \emph{Row~$2$ (crossed dark matching $D$ and light matching $X$, $S_2 = B(L)$):} let $X := \{\sigma(i) h_i : 1 \le i \le s\}$. If $d = 1$, set $D := X$ and $H' := H$. If $d \ge 2$, replace the $d$ edges $\{h_{i_j} e_j : 1 \le j \le d\}$ in $X$ by the cyclically shifted edges $\{h_{i_j} e_{j+1} : 1 \le j \le d\}$ (indices modulo~$d$) to form
+  \[
+    D \;:=\; \bigl\{h_{i_j} e_{j+1} : 1 \le j \le d\bigr\} \cup \bigl\{\sigma(i) h_i : i \notin \{i_1, \dots, i_d\}\bigr\},
+  \]
+  and set $H' := (H \setminus D) \cup X$.
+\end{itemize}
+Then there exists a bijection $\phi : H_{\mathrm{pair}} \sqcup L \sqcup E \to V(H)$ such that:
+\begin{enumerate}
+  \item every edge of $D_0$, $D_1$, and $D$ maps into $E(H)$, and for $d \ge 2$ each of the $d$ virtual pairs $\{h_{i_j}, e_j\}$ maps into $E(\overline{H})$, so $H'$ is a simple $2s$-regular graph on $V(H)$;
+  \item if $H$ admits rainbow Hamilton decompositions for $(H, D_0)$ and $(H, D_1)$, and $H'$ admits a rainbow Hamilton decomposition for $(H', X)$, then deleting the prescribed forests yields a Hamilton decomposition of $C_3 \boxprod H$ (and hence of $C_m \boxprod H$ for every odd $m \ge 3$ by Lemma~\ref{lem:rev-lift}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part (2): Return permutations in the physical product.} Deleting $D_0$ (resp.\ $D_1$) from the rainbow Hamilton decomposition of $H$ yields $s$ spanning paths making Row~$0$ (resp.\ Row~$1$) a pure row realizing $F_0$ (resp.\ $B$). Deleting $X$ from the rainbow Hamilton decomposition of $H'$ yields $s$ spanning paths $P_1, \dots, P_s$ pairing $\sigma(i)$ with $h_i$ whose edges partition $E(H') \setminus X = E(H) \setminus D$---using no virtual edges in $C_3 \boxprod H$. Together with the physical dark matching $D \subset E(H)$, every horizontal edge of $H$ in Row~$2$ is used exactly once.
+
+We trace the $3$-row return permutations starting at cut $(2, 0)$ (entering Row~$0$ on the forward traversal):
+\begin{itemize}
+  \item \emph{Lights ($h_i \in S_0$):} $h_i \xrightarrow{F_0} L_i \xrightarrow{B} \sigma(i) \xrightarrow{P_i} h_i$. Thus all $s$ light cycles close after $3$ rows, each traversing a spanning path in every row.
+  \item \emph{Dark ($L \cup E$):} If $d = 1$, Row~$2$ is a pure matching ($H' = H$) returning every $L_i \xrightarrow{F_0} h_i \xrightarrow{B} h_i \xrightarrow{D} \sigma(i) = B(L_i)$ and fixing $B(e_1) \notin S_2$, so the dark return on $L \cup E$ is the single $(s + 1)$-cycle $B$. If $d \ge 2$, every $e_j \in E$ moves as $e_j \xrightarrow{F_0} e_j \xrightarrow{B} B(e_j)$ (which is the first element of $L^{(j)}$, outside $S_2$, hence fixed by $D$). Every $L_i$ with $i \notin \{i_1, \dots, i_d\}$ moves as $L_i \xrightarrow{F_0} h_i \xrightarrow{B} h_i \xrightarrow{D} \sigma(i) = B(L_i)$. Finally, each distinguished last light $L_{i_j}$ moves as $L_{i_j} \xrightarrow{F_0} h_{i_j} \xrightarrow{B} h_{i_j} \xrightarrow{D} e_{j+1} = B(L_{i_{j+1}})$. Thus the dark return on $L \cup E$ equals $B \circ T$, where $T := (L_{i_1}, L_{i_2}, \dots, L_{i_d})$ is a single $d$-cycle visiting one element from each of the $d$ disjoint cycles of $B$. Multiplying $B$ by $T$ cuts every orbit of $B$ at $L_{i_j}$ and splices the $d$ opened paths cyclically into one single $(s + d)$-cycle on $L \cup E$.
+\end{itemize}
+Hence Row~$0$, Row~$1$, and Row~$2$ partition $C_3 \boxprod H$ into $s + 1$ Hamilton cycles, and since Row~$0$ is an unmodified pure row of $H$, Lemma~\ref{lem:rev-lift} lifts the decomposition to $C_m \boxprod H$ for every odd $m \ge 3$.
+
+\emph{Part (1): Deterministic embedding $\phi$ into $H$.} Let $J := \overline{H}$ be the $(d - 1)$-regular complement of $H$. For $d = 1$, $H = K_n$ and any bijection $\phi$ succeeds immediately. Assume $d \ge 2$ (so $d - 1 \ge 1$). We first choose $d$ pairwise vertex-disjoint edges $a_1 b_1, \dots, a_d b_d \in E(J)$ (to serve as $\phi(e_j) = a_j$ and $\phi(h_{i_j}) = b_j$) such that $b_j a_{j+1} \in E(H)$ for all $1 \le j \le d$ (indices modulo~$d$). Choose them greedily for $j = 1, \dots, d$: having selected $a_1 b_1, \dots, a_{j-1} b_{j-1}$, forbid all $2(j - 1)$ already-chosen vertices, all $\le d - 1$ neighbors of $b_{j-1}$ in $J$ (for $j \ge 2$), and---at the final step $j = d$---all $\le d - 1$ neighbors of $a_1$ in $J$. At most $2(d - 1) + 2(d - 1) = 4(d - 1)$ vertices are forbidden at any step, incident to at most $4(d - 1)^2$ edges of $J$. Since $|E(J)| = n(d - 1)/2 > 4(d - 1)^2$ (as $n > 8(d - 1)$ holds for $d < n/25$), a valid complement edge $a_j b_j \in E(J)$ always exists (either orientation of $a_j b_j$ works at $j < d$, and at $j = d$ avoiding $N_J(b_{d-1}) \cup N_J(a_1)$ allows either orientation).
+
+Fix these $2d$ images $\phi(e_j) = a_j$, $\phi(h_{i_j}) = b_j$, and extend $\phi$ arbitrarily to a bijection on the remaining $n - 2d$ labels. Let $T_{\mathrm{phys}} := D_0 \cup D_1 \cup D$ be the union of all edges required to lie in $E(H)$. Observe that:
+\begin{itemize}
+  \item Every edge of $T_{\mathrm{phys}}$ with both endpoints in the $2d$ fixed labels is one of the $d$ shifted edges $h_{i_j} e_{j+1} \in D$, which already maps to $b_j a_{j+1} \in E(H)$ (indeed, $D_0$ pairs $h_i$ with $L_i \notin \text{fixed}$, $D_1$ pairs vertices of $L$ with $L \cup E$, and $D \setminus \{h_{i_j} e_{j+1}\}$ pairs $\sigma(i) \in L$ with $h_i \notin \text{fixed}$).
+  \item The maximum degree of $T_{\mathrm{phys}}$ satisfies $\Delta(T_{\mathrm{phys}}) \le 1 + 2 + 1 = 4$.
+\end{itemize}
+While there exists a \emph{bad} edge $uv \in E(T_{\mathrm{phys}})$ with $\phi(u)\phi(v) \in E(J)$, at least one endpoint (say $u$) is non-fixed. Swap $\phi(u)$ with $\phi(w)$ for a non-fixed label $w \notin \{u, v\}$ such that (i) $\phi(w)$ is not adjacent in $J$ to any $\phi(u')$ with $u' \in N_{T_{\mathrm{phys}}}(u) \setminus \{w\}$, and (ii) $\phi(u)$ is not adjacent in $J$ to any $\phi(w')$ with $w' \in N_{T_{\mathrm{phys}}}(w) \setminus \{u\}$. The forbidden choices for $w$ consist of the $2d$ fixed labels, $\{u, v\}$, at most $\Delta(T_{\mathrm{phys}})(d - 1) \le 4(d - 1)$ labels failing~(i), and at most $\Delta(T_{\mathrm{phys}})(d - 1) \le 4(d - 1)$ labels failing~(ii)---at most $2d + 2 + 8(d - 1) = 10d - 6 < n$ labels (valid for $d < n/25$). If $uw \in E(T_{\mathrm{phys}})$, its unordered image $\{\phi(u), \phi(w)\}$ is unchanged by the swap. Thus every swap strictly decreases the number of bad edges, terminating in at most $|E(T_{\mathrm{phys}})| \le 3s$ swaps with a valid embedding $\phi$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >=Latex,
+  rowbox/.style={draw=inkGray, fill=openLight!50, rounded corners=2pt, minimum width=15.4cm, minimum height=1.36cm, align=left},
+  pill/.style={draw=stongDark, fill=newMid!35, rounded corners=2pt, inner sep=2.5pt, align=center},
+  virt/.style={draw=accentBlue, fill=accentBlue!12, rounded corners=2pt, inner sep=2.5pt, align=center}
+]
+\node[font=\sffamily\bfseries\small, anchor=west] at (0, 6.72) {Three-row cyclic exchange on $C_3 \boxprod H$ and reversible lift $(F_0, F_0^{\rev})^b$ to all odd $m \ge 3$};
+\node[font=\sffamily\scriptsize, text=inkGray, anchor=west] at (0, 6.30) {Vertex partition $V(H) = H_{\mathrm{pair}} \sqcup L \sqcup E$ ($|H_{\mathrm{pair}}| = |L| = s$, $|E| = d$, $L = L^{(1)} \sqcup \dots \sqcup L^{(d)}$).};
+
+\node[draw=inkGray, dashed, fill=white, rounded corners=2pt, minimum width=15.4cm, minimum height=0.70cm, inner xsep=6pt] (lift) at (7.7, 5.62) {\textbf{Reversible pair lift:} prepend $b \ge 0$ copies of $(F_0, F_0^{\rev})$ before Row~$0$ $\;\Rightarrow\;$ $(F_0^{-1} F_0)^b = \id$, all odd $m = 3 + 2b$};
+
+\node[rowbox] (r0) at (7.7, 4.25) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west] at (0.2, 4.25) {Row 0 (phys.\ $H$)};
+\node[pill] at (5.80, 4.25) {Matching $F_0 = \prod (h_i, L_i)$\\$D_0 = \{h_i L_i\} \subset E(H)$};
+\node[anchor=west, align=left, text=inkGray, text width=5.2cm] at (9.95, 4.25) {Lights: $h_i \mapsto L_i$\\Dark: $L_i \mapsto h_i$, $e_j \mapsto e_j$};
+
+\node[rowbox] (r1) at (7.7, 2.55) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west] at (0.2, 2.55) {Row 1 (phys.\ $H$)};
+\node[pill] at (5.80, 2.55) {$d$ disjoint cycles $B$ on $L \cup E$\\$D_1 = \{x \to B(x) : x \in L\} \subset E(H)$};
+\node[anchor=west, align=left, text=inkGray, text width=5.2cm] at (9.95, 2.55) {Lights: $L_i \mapsto \sigma(i)$ ($\sigma(i_j) = e_j$)\\Dark: $h_i \mapsto h_i$, $e_j \mapsto B(e_j)$};
+
+\node[rowbox] (r2) at (7.7, 0.85) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west, align=left] at (0.2, 0.85) {Row 2 (phys.\ $H$,\\paths from $H'$)};
+\node[virt] at (5.80, 0.85) {Light paths: $E(H') \setminus X = E(H) \setminus D$\\Dark $D \subset E(H)$: shift $h_{i_j} e_j \mapsto h_{i_j} e_{j+1}$ ($d \ge 2$)};
+\node[anchor=west, align=left, text=inkGray, text width=5.2cm] at (9.95, 0.85) {Lights: $\sigma(i) \mapsto h_i$ (all $s$ close)\\3-row dark return: $B \circ (L_{i_1},\dots,L_{i_d})$\\(\textbf{one $(s{+}d)$-cycle}; $B$ when $d=1$)};
+
+\draw[->, line width=0.9pt, inkGray] (lift.south) -- (r0.north);
+\draw[->, line width=0.9pt, inkGray] (r0.south) -- (r1.north);
+\draw[->, line width=0.9pt, inkGray] (r1.south) -- (r2.north);
+\end{tikzpicture}
+\caption{The three-row cyclic exchange of Lemma~\ref{lem:three-row} ($1 \le d < n/25$, with $H' = H$ when $d = 1$). Cutting a rainbow Hamilton decomposition of $H' = (H \setminus D) \cup X$ at $X$ yields spanning light paths partitioning $E(H) \setminus D$ with no virtual edges in the physical layer, while the cyclic shift in $D \subset E(H)$ merges all $d$ orbits of $B$ into a single $(s+d)$-cycle.}\label{fig:three-row}
+\end{figure}
+
+\subsection{Prescribed linear forest rainbow Hamilton decompositions}\label{sec:pfl}
+
+Csaba, K\"uhn, Lo, Osthus, and Treglown~\cite{CsabaKuhnLoOsthusTreglown2016} proved that every sufficiently large $D$-regular graph with $D \ge \lfloor n/2 \rfloor$ admits a Hamilton decomposition (with at most one perfect matching when $D$ is odd). On the complete graph $K_{2s+1}$, Liu and Chen~\cite{LiuChen2023} showed that every $s$-edge linear forest is rainbow in some Hamilton decomposition, and Javadi and Miralaei~\cite{JavadiMiralaei2026} extended this to every set of $s$ edges. To realize Lemma~\ref{lem:three-row} (including on the edge-exchanged auxiliary host $H'$), we prove the corresponding prescribed-forest theorem for \emph{arbitrary} sufficiently large almost-complete $2s$-regular graphs.
+
+First fix the Keevash--Staden~\cite{KeevashStaden2022} all-Hamilton hierarchy uniformly for directed semidegree density $\alpha \in [0.45, 0.50]$:
+\[
+  \varepsilon_{\KS} \ll t_{\KS}^{-1} \ll K_{\KS}^{-1} \ll d_{\KS}^{-1} \ll \eta_{\KS} \ll s_{\KS}^{-1} \ll L_{\KS}^{-1} \ll 0.45,
+\]
+together with robust-outexpander parameters $0 < \nu_{\KOT} \ll \tau_{\KOT} \ll 0.14$ for K\"uhn--Osthus--Treglown~\cite[Theorem~16]{KuhnOsthusTreglown2010} (with $\varepsilon_{\KS} \ll \tau_{\KOT}^2 \cdot 0.04$), and set the absolute near-completeness constant
+\begin{equation}\label{eq:xi-def}
+  \xi \;:=\; \min\!\left(\frac{\varepsilon_{\KS}}{32\, t_{\KS}},\; \frac{1}{25}\right).
+\end{equation}
+
+\begin{theorem}[Prescribed linear forest rainbow Hamilton decomposition]\label{thm:PFL}
+With $\xi$ as in~\eqref{eq:xi-def}, there exists $n_0$ such that for every simple $2s$-regular graph $H$ on $n \ge n_0$ vertices with $2s \ge (1 - \xi) n$, and every $s$-edge linear forest $X \subset E(H)$, there exists a Hamilton decomposition $C_1, \dots, C_s$ of $H$ in which $X$ is rainbow (each $C_i$ contains exactly one edge of $X$).
+\end{theorem}
+
+We first record a lemma supplying an exactly regular typical orientation of any almost-complete even-regular graph. Following Keevash and Staden~\cite[\S4.1 and Lemma~5.5]{KeevashStaden2022}, we say that an $h$-regular oriented graph $\vec{U}$ on $n$ vertices is \emph{$(\varepsilon, t)$-typical} (at semidegree density $d(\vec{U}) := h / n$) if for every pair of disjoint vertex subsets $S^-, S^+ \subseteq V(\vec{U})$ with $j := |S^- \cup S^+| \le t$, the number of vertices that are common out-neighbors of $S^-$ and common in-neighbors of $S^+$ lies in $((1 \pm \varepsilon) (h/n))^j n$. (Note that~\cite[p.~282]{KeevashStaden2022} prints the unordered-pair normalization $2h/(n-1)$ in its introductory definition, whereas \S4.1 and Lemma~5.5 work throughout with the semidegree scale $\alpha = h/n$, matching the $1$-vertex degree count $h$.)
+
+\begin{lemma}[Regular typical orientation]\label{lem:orientation}
+For every fixed integer $t \ge 1$ and $0 < \varepsilon \le 1$, setting $\zeta := \varepsilon / (16 \max(t, 2))$, there exists $n_1(\varepsilon, t)$ such that every simple $2h$-regular graph $U$ on $n \ge n_1(\varepsilon, t)$ vertices with $2h \ge (1 - \zeta) n$ admits an exactly $h$-regular $(\varepsilon, t)$-typical orientation $\vec{U}$.
+\end{lemma}
+
+\begin{proof}
+Set $t' := \max(t, 2)$ and orient every edge of $U$ independently and uniformly at random (probability $1/2$ each way) to obtain $\vec{U}_0$. Because $\zeta \le \varepsilon / (16 t')$, every subset of size $j \le t'$ in $U$ has common neighborhood of size at least $n - j(n - 2h) \ge (1 - j\zeta) n \ge (1 - \varepsilon/4)^j (2h/n)^j n$ and at most $n \le (1 + \varepsilon/4)^j (2h/n)^j n$, so $2^{-j} |N_U(S^- \cup S^+)| \in ((1 \pm \varepsilon/4)(h/n))^j n$. For any disjoint $S^-, S^+$ with $j = |S^- \cup S^+| \le t'$, distinct vertices $v \in N_U(S^- \cup S^+)$ use disjoint edges and independently satisfy all $j$ required orientations with probability $2^{-j}$. By Chernoff's bound~\cite{Chernoff1952} and a union bound over $O(n^{t'})$ pairs $(S^-, S^+)$, with high probability every signed $j$-common-neighborhood deviates from $2^{-j} |N_U(S^- \cup S^+)|$ by $O_{t'}(\sqrt{n \log n})$, and every vertex satisfies $|d^+_{\vec{U}_0}(v) - h| = O(\sqrt{n \log n})$ (so total outdegree excess $\Phi := \sum_v (d^+_{\vec{U}_0}(v) - h)_+ = O(n^{3/2} \sqrt{\log n})$). In particular (using $t' \ge 2$), between every two distinct vertices $x, y \in V(U)$ there are $\Omega(n)$ directed $2$-paths $x \to z \to y$.
+
+While any vertex $x$ has $d^+(x) > h$ and some vertex $y$ has $d^+(y) < h$, reverse a directed $2$-path $x \to z \to y$, forbidding any middle vertex $z$ that has already been used as a middle vertex $\lceil n^{2/3} \rceil$ times. Each reversal decreases $d^+(x)$ by~$1$, increases $d^+(y)$ by~$1$, leaves $d^\pm(z)$ unchanged, preserves orientation simplicity (no digons), and reduces $\Phi$ by~$1$. Across all $\Phi = O(n^{3/2} \sqrt{\log n})$ steps, at most $\Phi / n^{2/3} = O(n^{5/6} \sqrt{\log n}) = o(n)$ vertices ever saturate as middle vertices; by monotonicity, each vertex acts as an endpoint at most $|d^+_{\vec{U}_0}(v) - h| = O(\sqrt{n \log n})$ times. Thus at most $O(n^{2/3})$ incident arcs ever change at any vertex, so $\Omega(n)$ unsaturated middle vertices $z$ remain available at every step. Upon termination, $\vec{U}$ is exactly $h$-regular and each signed $j$-site count has changed by at most $O(t' n^{2/3}) = o(n)$, yielding $(\varepsilon, t)$-typicality at $d(\vec{U}) = h/n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:PFL}]
+Call the edges of $X$ \emph{marked edges} (or \emph{marks}). We invoke Lemmas~7.1 and~8.3 of Keevash and Staden~\cite[\S\S4--9]{KeevashStaden2022} directly in their all-Hamilton specialization (\emph{Case~K}, with identical half-path lengths $|F_w^1| = \lceil n/2 \rceil$ and $|F_w^2| = \lfloor n/2 \rfloor$ for every hub $w$, satisfying $|F_w^1| - n/2 \in \{0, 1/2\} \subseteq [0, 2 K_{\KS}]$).
+
+Before giving the four steps (summarized in Figure~\ref{fig:pfl}), we recall the main objects of the Keevash--Staden random setup~\cite[\S4.1]{KeevashStaden2022} on an $h$-regular oriented host $\vec{H}^*$. An auxiliary set $W_{\mathrm{hub}}$ of $h$ \emph{hub} vertices indexes the $h$ target Hamilton cycles. A random cyclic partition \texttt{INTERVALS} selects, for each hub $w \in W_{\mathrm{hub}}$, two disjoint collections of non-consecutive cyclic intervals $Y_w^1, Y_w^2 \subset V(H)$ (with interval-end successors $(Y_w^1)^+, (Y_w^2)^+$) reserving endpoints for the exact absorption and approximate packing stages respectively. For each host arc independently, \texttt{DIGRAPH} places it in $G_1$ with probability $p^1$, in $G_2$ with probability $p^2$, and otherwise leaves it unallocated; $G_2$ supplies the approximate packing of $F_w^2$ via Lemma~7.1, and $G_1$ supplies the connecting paths and exact completion of $F_w^1$ via Lemma~8.3. The routine also independently samples ordinary spokes from eligible non-interval vertex--hub pairs into the colour-$0$ first-reservoir spokes $J_1^0$ or the second-reservoir spokes $J_2^*$ (possibly leaving a spoke unallocated). (Following~\cite[\S4.1]{KeevashStaden2022}, $J_1^0$ also denotes the colour-$0$ host arcs of $G_1$ together with these colour-$0$ spokes into $W_{\mathrm{hub}}$, so $N^\pm_{J_1^0}(v)$ on $V(H)$ means the colour-$0$ host neighborhoods in $G_1$.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >=Latex,
+  stepbox/.style={draw=inkGray, fill=openLight!45, rounded corners=3pt, minimum width=3.35cm, minimum height=1.38cm, align=center, inner sep=4pt},
+  accentbox/.style={draw=stongDark, fill=newMid!35, rounded corners=3pt, minimum width=3.35cm, minimum height=1.38cm, align=center, inner sep=4pt}
+]
+\node[stepbox] (s1) at (0, 2.2) {\textbf{Step 1}\\Extend $X \subset C$ (Dirac)\\$H^* = H \setminus C \to \vec{H}^*$ (Lem.~\ref{lem:orientation})\\KS Lem.~7.1 $\to \{G_2^w\}$};
+\node[stepbox] (s2) at (4.05, 2.2) {\textbf{Step 2}\\Adjoin $e_0 \in X$ to $G_1$\\and contract $e_0$\\KOT Thm.~16 $\to C_0$};
+\node[stepbox] (s3) at (8.1, 2.2) {\textbf{Step 3}\\Balanced intervals\\Conditional Hall on $J_1^0$\\$w \leftrightarrow e_w \in X \setminus \{e_0\}$};
+\node[accentbox] (s4) at (12.15, 2.2) {\textbf{Step 4}\\11-edge slot on $F_w^1$\\Plant $e_w$ + greedy $R_w$\\KS Lem.~8.3 $\to \{C_w\}$};
+
+\draw[->, line width=1pt, inkGray] (s1) -- (s2);
+\draw[->, line width=1pt, inkGray] (s2) -- (s3);
+\draw[->, line width=1pt, inkGray] (s3) -- (s4);
+
+\node[draw=accentBlue, fill=accentBlue!10, rounded corners=2pt, text width=14.9cm, align=center, inner sep=4pt] at (6.08, 0.45) {\textbf{Result:} $\{C_0\} \cup \{C_w : w \in W_{\mathrm{hub}}\}$ partitions $E(H)$ into $s$ Hamilton cycles, with \textbf{one marked edge of $X$ per cycle} ($e_0 \in C_0$ and $e_w \in C_w$). Both KS Lemma~7.1 and KS Lemma~8.3 are invoked directly.};
+\end{tikzpicture}
+\caption{Four-step cycle-exchange proof of Theorem~\ref{thm:PFL}. Removing a Hamilton cycle $C \supset X$ isolates every marked edge from Keevash--Staden's approximate packing, while adjoining and contracting $e_0$ in $G_1 \cup \{e_0\}$ yields $C_0$ and restores exact $(s-1)$-regularity before completion via Lemma~8.3.}\label{fig:pfl}
+\end{figure}
+
+\emph{Step 1: Extend $X$ to a Hamilton cycle $C$ and apply Keevash--Staden Lemma~7.1 on $H \setminus C$.}
+Since $X$ is an $s$-edge linear forest on $n$ vertices, it has $n - s \ge (n + 1)/2 \ge 3$ path components (including isolated vertices). Orient each component arbitrarily and form an auxiliary undirected graph on the $n - s$ components joining two components if and only if \emph{both} directed end-to-start joins between them exist in $H$. Each component misses at most $2(n - 1 - 2s) \le 2\xi n$ partners, so the auxiliary graph has minimum degree at least $(n - s) - 1 - 2\xi n > (n - s)/2$ (for $\xi \le 1/25$ and $n \ge n_0$). By Dirac's theorem~\cite{Dirac1952}, the auxiliary graph has a Hamilton cycle, which expands to a Hamilton cycle $C \subset H$ containing every edge of $X$. Orient $C$ consistently and fix one distinguished arc $e_0 = \overrightarrow{x_0 y_0} \in X$.
+
+Let $H^* := H \setminus C$, which is simple and $2h$-regular with $h := s - 1$. Since $2/n \le \xi$, we have $2h \ge (1 - 2\xi) n$ with $2\xi \le \varepsilon_{\KS}/(16 t_{\KS})$ by~\eqref{eq:xi-def}, and $h \ge 0.48n - 1 \ge 0.45n$. By Lemma~\ref{lem:orientation}, $H^*$ admits an $(\varepsilon_{\KS}, t_{\KS})$-typical $h$-regular orientation $\vec{H}^*$; thus $\vec{H} := \vec{H}^* \cup C$ is an exactly $s$-regular orientation of $H$. Run the random setup \texttt{INTERVALS} and \texttt{DIGRAPH}~\cite[\S4.1, pp.~297--298]{KeevashStaden2022} on $\vec{H}^*$ with $h = s - 1$ hubs $W_{\mathrm{hub}}$ and identical Hamilton half-paths $|F_w^1| = \lceil n/2 \rceil$, $|F_w^2| = \lfloor n/2 \rfloor$, and invoke \cite[Lemma~7.1, pp.~306--308]{KeevashStaden2022}. Every approximate fragment $G_2^w$ ($w \in W_{\mathrm{hub}}$) lies inside $G_2 \subset \vec{H}^*$ and is therefore automatically disjoint from $C$ (and $X$) without modifying Lemma~7.1.
+
+\emph{Step 2: Reserve Hamilton cycle $C_0 = \{e_0\} \cup P_0$ via K\"uhn--Osthus--Treglown.}
+The first binomial arc reservoir $G_1 \subset \vec{H}^*$ is sampled independently with probability $p^1$, giving directed arc density $p := p^1 (s - 1)/n \in (0.20, 0.26)$. By Chernoff bounds on independent arc thinning of the $(\varepsilon_{\KS}, t_{\KS})$-typical digraph $\vec{H}^*$, with high probability every vertex has semidegrees $pn \pm O(\varepsilon_{\KS} n)$ and every distinct pair of vertices has out-codegree $p^2 n \pm O(\varepsilon_{\KS} n)$. For every $S \subseteq V(H)$ with $\tau_{\KOT} n \le |S| \le (1 - \tau_{\KOT}) n$, expanding the square cancels the $p^2 |S|^2 n$ main term:
+\[
+  \sum_{v \in V(H)} \bigl(d^-_{G_1}(v, S) - p |S|\bigr)^2 \;=\; O\bigl(\varepsilon_{\KS} n |S|^2 + n |S|\bigr).
+\]
+Since $\varepsilon_{\KS} \ll \tau_{\KOT}^2 p^2$, at most $\tau_{\KOT} n / 4$ vertices satisfy $d^-_{G_1}(v, S) < p |S| / 2$, certifying that $G_1$ is a robust $(\nu_{\KOT}, \tau_{\KOT})$-outexpander with minimum semidegree $\delta^0(G_1) \ge 0.15 n$.
+
+Adjoin $e_0 = \overrightarrow{x_0 y_0} \in C$ to $G_1$ and, following the arc-contraction construction in the proof of Corollary~18 of K\"uhn, Osthus, and Treglown~\cite[pp.~378--379]{KuhnOsthusTreglown2010}, contract $e_0$ into a single vertex $z^*$ inheriting $N^-_{G_1}(x_0) \setminus \{y_0\}$ and $N^+_{G_1}(y_0) \setminus \{x_0\}$ (discarding loops; opposite arcs are permitted in digraphs in~\cite{KuhnOsthusTreglown2010}). Removing $x_0, y_0$ and adding $z^*$ alters semidegrees by at most $2$ (maintaining $\delta^0 \ge 0.14(n - 1)$) and preserves robust $(\nu_{\KOT}/2, 2\tau_{\KOT})$-outexpansion (dropping $z^*$ from any tested set $S'$ loses at most $2$ vertices $\{x_0, y_0\}$ from the robust outneighborhood; the parameters $(\nu_{\KOT}/2, 2\tau_{\KOT}, 0.14)$ still satisfy the hierarchy of~\cite[Theorem~16]{KuhnOsthusTreglown2010}). Applying~\cite[Theorem~16]{KuhnOsthusTreglown2010} to the contracted digraph and expanding $z^*$ yields a directed Hamilton path $P_0 \subset G_1$ from $y_0$ to $x_0$, forming a directed Hamilton cycle $C_0 := \{e_0\} \cup P_0$ meeting $X$ in precisely $e_0$ and completely disjoint from $\bigcup_{w \in W_{\mathrm{hub}}} G_2^w \subseteq G_2$. Crucially, the residual host $\vec{H}_{\mathrm{rem}} := \vec{H} \setminus C_0$ is an \emph{exactly $h$-regular} oriented graph differing from $\vec{H}^*$ only on $C \triangle C_0$ ($\le 2$ incoming and $\le 2$ outgoing arcs per vertex).
+
+\emph{Step 3: Conditional Hall matching of $X \setminus \{e_0\}$ to safe ordinary colour-$0$ spokes.}
+Condition on a good realization of \texttt{INTERVALS} satisfying~\cite[Lemma~5.4, p.~299]{KeevashStaden2022}. In all-Hamilton Case~K, $p^1_{w,K} + p^2_{w,K} \le 1/8 + o(1)$, so $|Y_w^1 \cup Y_w^2| \le (1/8 + o(1)) n$ for every hub $w \in W_{\mathrm{hub}}$, and every vertex $x \in V(H)$ belongs to $Y_w^1 \cup Y_w^2$ for at most $(1/8 + o(1)) h$ hubs. Adding the actual interval successors (one per selected interval, with $d_{\min} := d_{\KS} / (2 s_{\KS})^{2 s_{\KS}}$ large in the KS hierarchy) adds $O(n / d_{\min})$ sites per hub and $t_1 + t_2 = O(h / d_{\min})$ hubs per vertex (where $t_1, t_2$ denote the balanced first- and second-interval counts per vertex). Hence the forbidden set $B_w := Y_w^1 \cup Y_w^2 \cup (Y_w^1)^+ \cup (Y_w^2)^+$ satisfies $|B_w| \le 0.13 n$ per hub and at most $0.13 h$ hubs per vertex.
+
+Call an arc--hub pair $(e, w) \in (X \setminus \{e_0\}) \times W_{\mathrm{hub}}$ \emph{eligible} if both endpoints of $e$ lie outside $B_w$. Because $\Delta(X) \le 2$ and $h \ge 0.45 n$, each hub forbids at most $0.26 n$ marks and each mark forbids at most $0.26 h$ hubs, whose sum is at most $(0.26/0.45 + 0.26) h < 0.838 h < 0.84 h$. Now reveal the \texttt{DIGRAPH} step~(iv) ordinary first-reservoir colour-$0$ spoke choices~\cite[p.~297]{KeevashStaden2022}: conditioned on \texttt{INTERVALS}, each eligible vertex--hub pair $(x, w)$ independently enters $J_1^0$ with probability $p^1_{w,0} / \bar{p}_w > 1/3$ (where $\bar{p}_w$ is the non-interval eligibility parameter defined at the top of~\cite[p.~297]{KeevashStaden2022}), and is simultaneously excluded from $J_2^*$. Call an eligible pair $(e, w)$ \emph{safe} if both endpoints of $e$ enter $J_1^0$ at $w$ (probability $> 1/9$).
+\begin{itemize}
+  \item For each fixed mark $e$, safe events are independent across its $\ge 0.74 h$ eligible hubs, giving safe degree $\ge 0.05 h$ w.h.p.
+  \item For each fixed hub $w$, because $\Delta(X) \le 2$, greedily selecting a mark and discarding its at most $2$ adjacent marks extracts a vertex-disjoint matching of at least $\frac{1}{3}$ of its eligible marks; their endpoint-spoke events are mutually independent, giving safe degree $\ge 0.01 h$ w.h.p.
+  \item For any candidate Hall obstruction $S \subseteq X \setminus \{e_0\}$, $T \subseteq W_{\mathrm{hub}}$ with $|S| + |T| > h$: the minimum safe degrees force $|S|, |T| \ge 0.01 h$. Because $|S| + |T| > h$ while the maximum forbidden degrees sum to $< 0.84 h$, at least one side exceeds the opposite forbidden bound by $\ge 0.08 h$, yielding $\Omega(h^2)$ eligible pairs in $S \times T$. Applying greedy $\frac{1}{3}$-matching thinning within each hub $w \in T$ produces $\Omega(h^2)$ \emph{mutually independent} safe-pair trials each succeeding with probability $> 1/9$, so $\Prob(\text{no safe edge in } S \times T) \le \exp(-\Omega(h^2))$, beaten by the $2^{2h}$ union bound over all $(S, T)$.
+\end{itemize}
+By Hall's theorem~\cite{Hall1935} (the matching and approximate-packing events hold together with high probability), we obtain a bijection $w \leftrightarrow e_w = \overrightarrow{x_w y_w}$ between $W_{\mathrm{hub}}$ and $X \setminus \{e_0\}$ such that for every $w \in W_{\mathrm{hub}}$, both $x_w, y_w \in N^-_{J_1^0}(w)$ (and hence both lie strictly outside $V(G_2^w) \cup Y_w^1 \cup (Y_w^1)^+ \cup Y_w^2 \cup (Y_w^2)^+$, including the untwisted second-interval successors $(Y_w^2)^+$ that may appear in $V(G_2^w)$).
+
+\emph{Step 4: Reserved $11$-edge connector segment and Keevash--Staden Lemma~8.3.}
+Following~\cite[pp.~315--316]{KeevashStaden2022}, on the single long path $F_w^1$ of length $\lceil n/2 \rceil$, first reserve its initial $11$-edge segment (edges $1, \dots, 11$ of $F_w^1$, with edge~$6$ designated as the central arc $e_w^*$, buffered by $\ge 2$ edges on each side) inside the connector piece $L_w$ of $F_w^1$, keeping the remainder of $F_w^1$ as a single path on which all interval paths $P_w^{ab}$ ($[a, b] \in Y_w^1$, to be filled by Lemma~8.3) are placed with $2$-edge buffers (the linear spare $\eta_{\KS} n / 3$ absorbs the $11$ positions; total connector length and all interval path lengths are unchanged).
+
+Pre-place $\varphi_w(e_w^*) := e_w = \overrightarrow{x_w y_w}$ (an unused arc of $C \setminus \{e_0\} \subset \vec{H}_{\mathrm{rem}}$, disjoint from $G_1$ and $\bigcup_w G_2^w$), and keep all old prescribed endpoints of the connector subgraph $R_w := (F_w^2 \setminus F_w') \cup L_w$ (where $F_w' \subseteq F_w^2$ is the union of subpaths already covered by $G_2^w$) at their original images. Embed $\varphi_w(R_w)$ sequentially across $w \in W_{\mathrm{hub}}$, placing every newly chosen flexible internal vertex of $R_w$ greedily inside $N^-_{J_1^0}(w)$ using currently unused arcs of $G_1 \setminus C_0$ (deleting each used arc from $G_1 \setminus C_0$ as it is selected; deleting $C_0$ initially costs $\le 1$ in- and $\le 1$ out-neighbor per vertex). Because $\{x_w, y_w\} \subseteq N^-_{J_1^0}(w)$ is disjoint from all prescribed interval and approximate-fragment endpoints of $w$, every queried endpoint pair $(v, v')$ is distinct, and~\cite[Lemma~5.5(iii), p.~301]{KeevashStaden2022} supplies $> c(\alpha) n$ common-neighbor candidates in $N^+_{J_1^0}(v) \cap N^-_{J_1^0}(v') \cap N^-_{J_1^0}(w)$. Charging all forced endpoint loads up front ($\le 2$ from $X$ plus $O(d_{\KS}^{-1/3} n) \ll \eta_{\KS}^{0.9} n$ from interval and approximate-fragment endpoints) and capping flexible vertex loads at $\eta_{\KS}^{0.9} n / 4$ guarantees that at most $\frac{1}{2}\eta_{\KS}^{0.9} n \ll c(\alpha) n$ arcs incident to $v$ or $v'$ are ever used by earlier connectors and at most $O(\eta_{\KS}^{0.1} n) \ll c(\alpha) n$ vertices ever saturate, so every greedy connector embeds arc-disjointly.
+
+Define the exact residual digraph in $\vec{H}_{\mathrm{rem}} = \vec{H} \setminus C_0$ by
+\[
+  G_1' \;:=\; (\vec{H} \setminus C_0) \setminus \bigcup_{w \in W_{\mathrm{hub}}} \bigl(G_2^w \cup \varphi_w(R_w)\bigr),
+\]
+and let $Z_w$ be the set of internal (in- and out-degree~$1$) vertices of $G_2^w \cup \varphi_w(R_w)$. Note that $G_1' \subseteq \vec{H}$ is an oriented graph (no digons or parallel arcs) because $\vec{H} = \vec{H}^* \cup C$ is an orientation of simple $H$. We verify every hypothesis of \cite[Setting~8.1 and Lemma~8.3, pp.~308, 310--312, 316--317]{KeevashStaden2022} relative to the unchanged random setup $(G_1, J_1)$:
+\begin{enumerate}
+  \item \emph{Perturbation:} $|N^\pm_{G_1'}(x) \triangle N^\pm_{G_1}(x)| < \eta_{\KS}^{0.9} n$ (from uncovered $G_2$ degree $\le 5 d_{\KS}^{-1/3} n$, unallocated host arcs $O(\eta_{\KS} n)$, greedy connector load $\le \frac{1}{2} \eta_{\KS}^{0.9} n + O(d_{\KS}^{-1/3} n)$, and $\le 2$ arcs per direction from $C \triangle C_0$). Setting~8.1 does not require $G_1' \subseteq \vec{H}^*$: in the proof of Lemma~8.3~\cite[pp.~310--312]{KeevashStaden2022}, all residual arcs of $G_1' \setminus G_1$ (including the unused arcs of $C \setminus X$, which introduce no loops or parallel colour-$0$ arcs because $H$ is simple and $C \cap H^* = \emptyset$) are adjoined in colour~$0$, and short arcs of cyclic distance $< 3 d_{\KS}$ are covered greedily in that proof via~\cite[Lemma~6.2(ii), p.~304]{KeevashStaden2022}.
+  \item \emph{Disjointness and discrepancy of $Z_w$ and $Z(x)$:} Every vertex of $Z_w$ is either an internal or attachment vertex of $G_2^w$ (lying in $N^-_{J_2}(w) \cup (Y_w^2)^+$, avoiding $Y_w^1 \cup (Y_w^1)^+$) or a flexible internal vertex of $\varphi_w(R_w)$ or $x_w, y_w$ (lying in $N^-_{J_1^0}(w) \subseteq Y^w$, the non-interval vertex set for hub~$w$, avoiding $Y_w^1 \cup (Y_w^1)^+$). Hence $Z_w \cap (Y_w^1 \cup (Y_w^1)^+) = \emptyset$, and $|Z_w \triangle (V \setminus N^-_{J_1}(w))| < 5\eta_{\KS} n$ as in~\cite[p.~316]{KeevashStaden2022} (from uncovered second spokes, connector vertices, and unallocated spokes). Dually, at every vertex $x \in V(H)$, $Z(x) := \{w \in W_{\mathrm{hub}} : x \in Z_w\}$ satisfies $|Z(x) \triangle (W_{\mathrm{hub}} \setminus N^+_{J_1}(x))| < \eta_{\KS}^{0.9} n$ (from uncovered second-reservoir spokes, unallocated spokes, capped connector load at $x$, and at most $2$ marks in $X$ incident to $x$).
+  \item \emph{Exact semidegrees and path-length identity:} Because $\vec{H} \setminus C_0$ is exactly $h$-regular ($h = |W_{\mathrm{hub}}|$), each internal vertex in $Z(x)$ uses one incoming and one outgoing arc in its hub while the balanced interval boundaries account for $t_1$ arcs in each direction, giving $d^\pm_{G_1'}(x) = h - t_1 - |Z(x)|$ for every $x \in V(H)$. For each hub $w \in W_{\mathrm{hub}}$, the remaining paths use one more vertex than edge per interval and placing $e_w$ internally in $R_w$ leaves the complementary path lengths unchanged, giving $8 |Y_w^1| = n - |Z_w| - |(Y_w^1)^+|$.
+\end{enumerate}
+Invoking~\cite[Lemma~8.3]{KeevashStaden2022} partitions $G_1'$ into $(G_1^w : w \in W_{\mathrm{hub}})$, where each $G_1^w$ consists of vertex-disjoint paths of length $8 |[a, b]|$ joining $a$ to $b^+$ for each $[a, b] \in Y_w^1$ on $V(H) \setminus Z_w$ (concatenating one eight-edge $x$-to-$x^+$ segment per site $x \in [a, b]$, as produced by the proof of~\cite[Lemma~8.3, p.~310]{KeevashStaden2022}, whose printed statement writes $8 d(a, b)$ with cyclic distance $d(a, b) = |[a, b]| - 1$). Gluing $G_1^w$ back to $G_2^w \cup \varphi_w(R_w)$ completes $s - 1$ arc-disjoint directed Hamilton cycles $C_1, \dots, C_{s-1}$ with $e_w \in C_w$; adding $C_0$ (containing $e_0$) yields a Hamilton decomposition of $H$ in which $X$ is rainbow.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Fix the constants $\xi$, $\eta_0 = 2\xi/(1-\xi)$, $n_0$, and $s_0 = \max(s_1(\eta_0),\, n_0)$ (with $s_1(\eta_0) = \max(t(\eta_0), 2 t(1) + 2, 3)$) in the order specified in Section~\ref{sec:overview}, using~\eqref{eq:xi-def}, \eqref{eq:eta0-def}, and~\eqref{eq:s0-def}. Let $G$ (rank~$r$, order $m \ge 3$) and $H$ (rank~$s \ge s_0$, order $n \ge 2s + 1$) be simple Hamilton-decomposable graphs. Following Table~\ref{tab:reduction}:
+\begin{itemize}
+  \item If $r > s$ (so $s \ge 3$), swap $G \leftrightarrow H$ and apply Stong~\cite{Stong1991}.
+  \item If $r \ge 3$, $m$ is even, or $n \ge 6\lceil s/r \rceil - 3$, apply Stong~\cite{Stong1991}.
+  \item If $r = 2$ and $m \ge 3$ is odd, apply the cycle-split reduction of Section~\ref{sec:overview} (with $\lfloor s/2 \rfloor, \lceil s/2 \rceil \ge t(1)$ and $n/\lceil s/2 \rceil > 3 = 2 + 1$), using the cycle-factor case proved in Section~\ref{sec:absorber} at $\eta = 1$.
+  \item If $r = 1$, $m \ge 3$ is odd, and $n \ge (2 + \eta_0) s$, apply Theorem~\ref{thm:B} at $\eta = \eta_0$ (since $s \ge t(\eta_0)$).
+  \item If $r = 1$, $m \ge 3$ is odd, and $2s + 1 \le n < (2 + \eta_0) s$, then $1 \le d := n - 2s < \xi n$ and $n > s \ge n_0$. Embed the $3$-row template into $H$ via Lemma~\ref{lem:three-row}(1), obtaining simple $2s$-regular hosts $H$ and $H'$ (both satisfying $2s > (1 - \xi) n$) and $s$-edge linear forests $D_0, D_1 \subset E(H)$ and $X \subset E(H')$. Applying Theorem~\ref{thm:PFL} separately to $(H, D_0)$, $(H, D_1)$, and $(H', X)$ yields a Hamilton decomposition of $C_3 \boxprod H$, which lifts via Lemma~\ref{lem:rev-lift} to a Hamilton decomposition of $C_m \boxprod H$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Prescribed Subgraphs of Maximum Degree Two (Allowing Cycles)}\label{sec:thmE}
+
+Theorem~\ref{thm:PFL} suffices for every product layer in Lemma~\ref{lem:three-row} because every harvested edge set $D_t$ is a linear forest. In this section we prove Theorem~\ref{thm:E}, extending Theorem~\ref{thm:PFL} to arbitrary $s$-edge subgraphs $X \subset E(H)$ of maximum degree at most~$2$, including subgraphs containing cycles (such as triangles). Because a cycle among the $s < n$ marked edges cannot lie on the auxiliary Hamilton cycle removed in Section~\ref{sec:near-complete}, we work directly inside the original oriented host $\vec{H}$ throughout, replacing Keevash--Staden Lemma~7.1 by a bounded-degree wheel restriction executed via the pseudorandom hypergraph matching theorem of Ehard, Glock, and Joos~\cite[Theorem~1.2]{EhardGlockJoos2020} while keeping Keevash--Staden Lemma~8.3 (with its proof's inclusive path length $8 |[a, b]|$, as noted in Section~\ref{sec:pfl}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Use the Keevash--Staden all-Hamilton hierarchy and $\xi$ from~\eqref{eq:xi-def} (so $\xi \le \min(\varepsilon_{\KS}/(32\, t_{\KS}), 1/25) < \varepsilon_{\KS}/(16\, t_{\KS})$), and take $n_0'$ sufficiently large for Lemma~\ref{lem:orientation}, Keevash--Staden, and Ehard--Glock--Joos. Because $2s \ge (1 - \xi) n$, Lemma~\ref{lem:orientation} supplies an exactly $s$-regular $(\varepsilon_{\KS}, t_{\KS})$-typical orientation $\vec{H}$ of $H$ (no starting Hamilton decomposition of $H$ is assumed). Each edge of $X$ inherits its orientation from $\vec{H}$ (note that we need no prescribed direction on any cycle; undirected edges of $X$ simply appear once in the resulting Hamilton cycles).
+
+Run the random setup \texttt{INTERVALS} and \texttt{DIGRAPH}~\cite[\S4.1, pp.~297--298]{KeevashStaden2022} directly on $\vec{H}$ with $s$ hubs $W_{\mathrm{hub}}$ and identical Hamilton half-path lengths $|F_w^1| = \lceil n/2 \rceil$, $|F_w^2| = \lfloor n/2 \rfloor$ for every $w \in W_{\mathrm{hub}}$. Condition on the high-probability setup events of~\cite[Lemmas~5.4, 5.5, 6.2, and~6.3]{KeevashStaden2022} (including the setup properties underlying Setting~8.1).
+
+\emph{Step 1: Hall assignment of marks to hubs.}
+For each hub $w \in W_{\mathrm{hub}}$, let $B_w := Y_w^1 \cup (Y_w^1)^+$ be the union of its first-interval sites and their interval-end successors (bounded above by $Y_w^1$ together with its full one-step cyclic translate). In the all-Hamilton specialization, $p^1_{w,K} = p^1_w / 8 = (1 - \eta_{\KS})/16 + o(1) < 1/15$, so~\cite[Lemma~5.4(ii)--(iii)]{KeevashStaden2022} yields $|B_w| \le (2/15 + o(1)) n$ for every hub $w$, and every vertex $x \in V(H)$ belongs to $B_w$ for at most $(2/15 + o(1)) s$ hubs. Declare a mark--hub pair $(e, w) \in X \times W_{\mathrm{hub}}$ admissible if both endpoints of $e$ lie outside $B_w$. Because $\Delta(X) \le 2$, each hub forbids at most $(4/15 + o(1)) n$ marks and each mark forbids at most $(4/15 + o(1)) s$ hubs. Since $s \ge 0.45 n$, the sum of the two maximum forbidden degrees is at most
+\[
+  \Bigl(\frac{4}{15} + o(1)\Bigr)(s + n) \;\le\; \Bigl(\frac{4}{15}\Bigl(1 + \frac{1}{0.45}\Bigr) + o(1)\Bigr) s \;<\; 0.87\, s \;<\; s.
+\]
+In a balanced bipartite graph on $s + s$ vertices, no completely forbidden rectangle $S \times T$ can satisfy $|S| + |T| > s$, so Hall's theorem~\cite{Hall1935} yields a bijection $w \leftrightarrow e_w = \overrightarrow{x_w y_w}$ between $W_{\mathrm{hub}}$ and $X$ with $\{x_w, y_w\} \cap B_w = \emptyset$ for every $w \in W_{\mathrm{hub}}$. All deletion bounds in Steps~2--4 below hold deterministically on the fixed good setup, even though the bijection depends on \texttt{INTERVALS}.
+
+\emph{Step 2: Bounded-degree deletions from the second reservoir.}
+Keep the original first reservoir $(G_1, J_1)$ and the interval system unchanged for comparison in Setting~8.1. Inside the second-reservoir auxiliary wheel hypergraph $\mathcal{H}_{\mathrm{wh}}$ of~\cite[proof of Lemma~7.1, pp.~306--308]{KeevashStaden2022}, delete:
+\begin{enumerate}
+  \item all rim arcs (of both colours) of cyclic distance strictly less than $3 d_{\KS}$;
+  \item all rim arcs that correspond after \emph{untwisting} (moving the special rim endpoint to the next site in the cyclic order) to an edge of $X$;
+  \item at each hub $w \in W_{\mathrm{hub}}$, all spokes incident to $\{x_w, y_w\}$ and their immediate cyclic predecessors and successors.
+\end{enumerate}
+Because untwisting shifts a rim endpoint by at most one cyclic step and $\Delta(X) \le 2$, each physical vertex and each hub loses at most $O(d_{\KS})$ incidences in the auxiliary graph. Every remaining $8$-wheel decodes (after untwisting its special site to its cyclic successor) to an $8$-edge directed path avoiding every edge of $X$, and at hub $w$ avoiding both $x_w$ and $y_w$.
+
+\emph{Step 3: Unweighted $16$-uniform matching via Ehard--Glock--Joos.}
+Form the unweighted $16$-uniform hypergraph $\mathcal{H}_{\mathrm{res}}$ whose vertices are the surviving coloured arcs of the second reservoir and whose hyperedges are the surviving special $8$-wheels ($8$ rim arcs and $8$ spokes each). Because all $s$ targets are identical Hamilton cycles with the same half-path split, every wheel of positive weight in Keevash--Staden carries the same uniform weight $\lambda = \Theta(n^{-7})$. Before deletions,~\cite[Lemma~6.3, p.~306]{KeevashStaden2022} guarantees that every surviving arc (all of whose rims satisfy cyclic distance $\ge 3 d_{\KS}$) lies in $(1 \pm O(\varepsilon_{\KS})) / \lambda$ special wheels. Fixing one surviving arc leaves $7$ wheel vertices free; requiring the wheel to contain a second distinct deleted arc restricts at least one free vertex to $O(d_{\KS})$ choices once its other endpoint is chosen (two arcs on the same two vertices cannot both occur in a simple wheel). Hence deletions remove at most $O(d_{\KS} n^6)$ wheels per surviving arc, leaving every surviving arc with degree
+\[
+  d_{\mathcal{H}_{\mathrm{res}}}(a) \;=\; \frac{1 \pm O(\varepsilon_{\KS}) \pm o(1)}{\lambda} \;=\; \Theta(n^7),
+\]
+and every pair of distinct surviving arcs with codegree $O(n^6)$.
+
+Apply Theorem~1.2 of Ehard, Glock, and Joos~\cite[p.~871]{EhardGlockJoos2020} to $\mathcal{H}_{\mathrm{res}}$ with uniformity $k_{\mathrm{EGJ}} = 16$, actual maximum degree $\Delta := \Delta(\mathcal{H}_{\mathrm{res}}) = \Theta(n^7)$ (so every vertex degree lies in $(1 - O(\varepsilon_{\KS}) - o(1))\Delta$), and exponent $\delta = 1/20$: the codegree bound $\Delta^{1 - \delta} = \Theta(n^{6.65})$ strictly dominates $O(n^6)$, and the hypergraph and test-family sizes are polynomial in $n$. For every hub $w \in W_{\mathrm{hub}}$ and every vertex $x \in V(H)$, form test weight functions $\omega_U(e) := |e \cap U|$ on the surviving ordinary spoke star, the surviving special-spoke star, and (for vertices) the surviving rim star $U$. Each star $U$ has $\Theta(n)$ arcs, maximum weight $\omega_U(e) \le 16$, and total weight $\omega_U(\mathcal{H}_{\mathrm{res}}) = \sum_{a \in U} d_{\mathcal{H}_{\mathrm{res}}}(a) = (1 - O(\varepsilon_{\KS}) - o(1)) |U|\Delta = \Theta(n\Delta) \gg 16 \Delta^{1 + \delta}$ (since $\Delta^\delta = \Theta(n^{0.35}) \ll n$). For any matching $\mathcal{M}_{\mathrm{wh}}$ of $\mathcal{H}_{\mathrm{res}}$, the covered weight $\sum_{e \in \mathcal{M}_{\mathrm{wh}}} \omega_U(e)$ equals the exact number of covered arcs in $U$; hence Theorem~1.2 of~\cite{EhardGlockJoos2020} produces a matching $\mathcal{M}_{\mathrm{wh}}$ covering $(1 - O(\varepsilon_{\KS}) - o(1)) |U|$ arcs---missing at most $(O(\varepsilon_{\KS}) + o(1)) n$ arcs---in every surviving star simultaneously. Since $\varepsilon_{\KS} \ll d_{\KS}^{-2}$ in the hierarchy, adding back the $O(d_{\KS})$ deleted incidences per star shows that every ordinary spoke, special-spoke, and rim star has remainder $O(d_{\KS}^{-2} n)$.
+
+\emph{Step 4: Path recovery in both directions.}
+Untwisting $\mathcal{M}_{\mathrm{wh}}$ as in~\cite[pp.~307--308]{KeevashStaden2022} yields, for each $w \in W_{\mathrm{hub}}$, a collection $G_2^w$ of vertex-disjoint directed paths on $V(H) \setminus \{x_w, y_w\}$ avoiding every arc of $X$. Every missed physical rim arc at a vertex charges either its own auxiliary star or a neighboring vertex's star, giving $O(d_{\KS}^{-2} n)$ uncovered in- and out-degree at every vertex. Each maximal run of consecutive selected special spokes inside one interval decodes to a directed path from its first site to the cyclic successor of its last site, and distinct runs meet only through consecutive special sites (since ordinary spokes exclude interval vertices and interval-end successors). Every endpoint of a path fragment in $G_2^w$ is either an original interval boundary or adjacent to a missed special spoke. Counting at any fixed vertex $x$ (resp.\ any fixed hub $w$) bounds the number of hubs using $x$ as a fragment endpoint (resp.\ the number of fragment endpoints in $G_2^w$) by $O(n / d_{\min} + d_{\KS}^{-2} n) < n / \sqrt{d_{\KS}}$, where $d_{\min} = d_{\KS} / (2 s_{\KS})^{2 s_{\KS}}$ and $d_{\KS}$ is sufficiently large relative to $s_{\KS}$. Every maximal run has at most $8 d_{\KS}$ edges, and total fragment length per hub is at most $(1 - \eta_{\KS}/2) \lfloor n/2 \rfloor$; placing the fragments consecutively along $F_w^2$ with $2$-edge buffers fits inside the linear spare length.
+
+\emph{Step 5: Planting $e_w$ and Keevash--Staden Lemma~8.3.}
+Exactly as in Step~4 of Theorem~\ref{thm:PFL}, reserve edges $1, \dots, 11$ of $F_w^1$ inside $L_w$ with edge~$6$ as $e_w^*$, set $\varphi_w(e_w^*) := e_w = \overrightarrow{x_w y_w}$, and place all interval paths $P_w^{ab}$ ($[a, b] \in Y_w^1$) with $2$-edge buffers on the remainder of $F_w^1$. By Step~1 and Step~2, $\{x_w, y_w\}$ is disjoint from $V(G_2^w) \cup Y_w^1 \cup (Y_w^1)^+$. (Note that $x_w, y_w$ need not belong to $N^-_{J_1^0}(w)$: they are already placed, and~\cite[Lemma~5.5(iii)]{KeevashStaden2022} still supplies $> c(\alpha) n$ common neighbors in $N^+_{J_1^0}(v) \cap N^-_{J_1^0}(v') \cap N^-_{J_1^0}(w)$ for arbitrary prescribed endpoints $v \neq v'$, including $x_w, y_w$.) Avoid all arcs of $X$ during the greedy connector embeddings (costing $O(1)$ neighbors per vertex), charge all forced endpoint loads up front ($\le 2$ from $X$ plus $O(d_{\KS}^{-1/2} n) \ll \eta_{\KS}^{0.9} n$ from interval boundaries and Step~4 endpoints), and cap flexible vertex loads at $\eta_{\KS}^{0.9} n / 4$.
+
+Set $G_1' := \vec{H} \setminus \bigcup_{w \in W_{\mathrm{hub}}} (G_2^w \cup \varphi_w(R_w))$ and let $Z_w$ be the internal vertices of $G_2^w \cup \varphi_w(R_w)$. Every hypothesis of~\cite[Setting~8.1 and Lemma~8.3]{KeevashStaden2022} holds:
+\begin{itemize}
+  \item $|N^\pm_{G_1'}(x) \triangle N^\pm_{G_1}(x)| < \eta_{\KS}^{0.9} n$ (from $O(d_{\KS}^{-2} n)$ uncovered second-reservoir arcs, $O(\eta_{\KS} n)$ unallocated host arcs, capped connector load, and $O(1)$ arcs of $X$);
+  \item $Z_w \cap (Y_w^1 \cup (Y_w^1)^+) = \emptyset$, $|Z_w \triangle (V \setminus N^-_{J_1}(w))| < 5\eta_{\KS} n$ as in~\cite[p.~316]{KeevashStaden2022} (allowing the two prescribed endpoints $x_w, y_w$), and dually $|Z(x) \triangle (W_{\mathrm{hub}} \setminus N^+_{J_1}(x))| < \eta_{\KS}^{0.9} n$ for every $x \in V(H)$;
+  \item $d^\pm_{G_1'}(x) = s - t_1 - |Z(x)|$ for every $x \in V(H)$ (as $\vec{H}$ is exactly $s$-regular) and $8 |Y_w^1| = n - |Z_w| - |(Y_w^1)^+|$ for every $w \in W_{\mathrm{hub}}$.
+\end{itemize}
+Invoking~\cite[Lemma~8.3]{KeevashStaden2022} completes all $s$ Hamilton cycles $C_w$ ($w \in W_{\mathrm{hub}}$) with $e_w \in C_w$, partitioning $E(H)$ with $X$ rainbow.
+\end{proof}
+
+\section{Alternative Five-Row Bounded-Exchange Construction (\texorpdfstring{$|E(H) \triangle E(H')| \le 4$}{|E(H) Delta E(H')| <= 4})}\label{sec:five-row}
+
+In Lemma~\ref{lem:three-row}, the three-row construction replaces $d$ edge pairs between $H$ and $H'$ (symmetric difference $2d$) when $d \ge 2$, and leaves $H$ unchanged when $d = 1$. In this section we record an alternative \emph{five-row cycle-splicing} construction for the near-complete regime that keeps $H' = H$ for all odd $d$ and exchanges \emph{at most two pairs} of edges (symmetric difference $|E(H) \triangle E(H')| = 4$) for all even $d \ge 2$, independent of how large $d$ grows. Combining this construction with Theorem~\ref{thm:B}, Theorem~\ref{thm:PFL}, and Theorem~\ref{thm:D} at the single fixed value $m = 3$ (adding $s_3(3)$ to $s_0$) yields an alternative proof of the near-complete case of Theorem~\ref{thm:A}.
+
+\begin{proposition}[Five-row cycle-splicing with at most two exchanged edge pairs]\label{prop:five-row}
+Let $H$ be a simple $2s$-regular graph on $n = 2s + d$ vertices with $1 \le d < n / 25$.
+\begin{enumerate}
+  \item If $d \in \{1, 2\}$, then there exist embedded $3$-row pure/crossed templates on $H$ (for $d = 1$) or on $H$ and a simple $2s$-regular auxiliary host $H'$ with $|E(H) \triangle E(H')| = 4$ (for $d = 2$) such that if the three prescribed $s$-edge linear forests are rainbow in Hamilton decompositions of their respective hosts, then $C_3 \boxprod H$ (and hence $C_m \boxprod H$ for every odd $m \ge 3$ by Lemma~\ref{lem:rev-lift} with $m_0 = 3$) admits a Hamilton decomposition.
+  \item If $d \ge 3$, then there exist embedded $5$-row templates on $H$ (when $d$ is odd) or on $H$ and a simple $2s$-regular auxiliary host $H'$ with $|E(H) \triangle E(H')| = 4$ (when $d$ is even) such that if the five prescribed $s$-edge linear forests are rainbow in Hamilton decompositions of their respective hosts, then $C_5 \boxprod H$ (and hence $C_m \boxprod H$ for every odd $m \ge 5$ by Lemma~\ref{lem:rev-lift} with $m_0 = 5$) admits a Hamilton decomposition.
+\end{enumerate}
+In particular, whenever $n \ge n_0$ and $d \le \xi n$, Theorem~\ref{thm:PFL} supplies every required rainbow Hamilton decomposition on both $H$ and $H'$.
+\end{proposition}
+
+\begin{proof}
+Partition the $n$ template labels into $H_{\mathrm{pair}} = \{h_1, \dots, h_s\}$, $L = \{L_1, \dots, L_s\}$, and $E$ ($|E| = d$), and set $q' := \lfloor (d - 1)/2 \rfloor$. Set initial light set $S_0 := H_{\mathrm{pair}}$ and dark set $L \sqcup E$.
+
+\emph{Case 1: Odd $d = 2q' + 1 \ge 1$ (no virtual edges, $H' = H$).}
+For $d = 1$ ($q' = 0$), omit Rows~$1$ and~$2$ (setting $F_1 = F_2 = \id$, $S_3 = L$, $E = \{e_1\}$) to obtain a $3$-row base $(F_0, F_3, F_4)$. For odd $d = 2q' + 1 \ge 3$ ($1 \le q' < d/2 \ll s$), split $E = E_1 \sqcup E_2 \sqcup \{e_{2q'+1}\}$ with $|E_1| = |E_2| = q'$, and partition $L$ into $q'$ blocks $B_j = (u_0^{(j)}, u_1^{(j)}, \dots, u_{\ell_j - 1}^{(j)})$ of lengths $\ell_j \ge 2$ (possible since $2q' < d \ll s$). Define five pure rows (Figure~\ref{fig:five-row}):
+\begin{itemize}
+  \item \emph{Row~$0$ ($F_0$):} matching $\prod_{i=1}^s (h_i, L_i)$, mapping $S_0 \to S_1 = L$.
+  \item \emph{Row~$1$ ($F_1$):} $q'$ disjoint cycles $(u_0^{(j)}, u_1^{(j)}, \dots, u_{\ell_j - 1}^{(j)}, e_j)$ on $L \cup E_1$, mapping $S_1 \to S_2 := (L \setminus \{u_0^{(j)}\}) \cup E_1$.
+  \item \emph{Row~$2$ ($F_2$):} $q'$ disjoint cycles $(e_j, u_{\ell_j - 1}^{(j)}, \dots, u_1^{(j)}, e_{q'+j})$ on $S_2 \cup E_2$, mapping $S_2 \to S_3 := (L \setminus \{u_0^{(j)}\}) \cup E_2$. Direct evaluation shows that $F_2 F_1$ fixes every $u_r^{(j)}$ ($r \ge 1$) and $e_{2q'+1}$, and acts on the remaining $3q'$ vertices as $\prod_{j=1}^{q'} (u_0^{(j)}, e_{q'+j}, e_j)$.
+  \item \emph{Row~$3$ ($F_3$):} a single $(s + 1)$-cycle on $S_3 \cup \{e_{2q'+1}\}$, mapping $S_3 \to S_4 := F_3(S_3) = (F_3 F_2 F_1)(L)$. Because $u_0^{(j)}, e_j \notin S_3 \cup \{e_{2q'+1}\}$ are fixed by $F_3$ while $e_{q'+j} \in S_3$, $F_3 F_2 F_1$ splices the detour $e_{q'+j} \to e_j \to u_0^{(j)} \to F_3(e_{q'+j})$ into $F_3$ for each $j = 1, \dots, q'$, forming \emph{one single $(s + d)$-cycle} on $L \cup E$.
+  \item \emph{Row~$4$ ($F_4$):} matching $\prod_{i=1}^s (\sigma(i), h_i)$, where $\sigma(i) := (F_3 F_2 F_1)(L_i) \in S_4$.
+\end{itemize}
+Each light $h_i \in S_0$ returns as $h_i \xrightarrow{F_0} L_i \xrightarrow{F_3 F_2 F_1} \sigma(i) \xrightarrow{F_4} h_i$ (closing all $s$ lights). On the dark columns $L \cup E$, each $L_i$ maps $L_i \xrightarrow{F_0} h_i \xrightarrow{F_3 F_2 F_1} h_i \xrightarrow{F_4} \sigma(i) = (F_3 F_2 F_1)(L_i)$, while each $e \in E$ has $(F_3 F_2 F_1)(e) \notin S_4$ and is fixed by $F_4$. Thus the dark return on $L \cup E$ is $F_3 F_2 F_1$, a single $(s + d)$-cycle.
+
+\emph{Case 2: Even $d = 2q' + 2 \ge 2$ (two exchanged pairs, $|E(H) \triangle E(H')| = 4$).}
+When $d = 2$ ($q' = 0$), omit Rows~$1$ and~$2$ (taking $F_1 = F_2 = \id$, $S_3 = L$, $E = \{e_1, e_2\}$) to obtain a $3$-row base; when $d \ge 4$ ($q' \ge 1$), split $E = E_1 \sqcup E_2 \sqcup \{e_{2q'+1}, e_{2q'+2}\}$ with $|E_1| = |E_2| = q'$, and run Rows~$0, 1, 2$ identically with $q'$ blocks of sizes $\ge 2$. In all even cases $d \ge 2$, we have $|L \cap S_3| = s - q' \ge 2$. Pick two distinct elements $L_1, L_2 \in L \cap S_3$ (paired with $h_1, h_2$ in Row~$0$), partition $S_3$ into two nonempty blocks placing $L_1$ in block~$1$ and $L_2$ in block~$2$, and let Row~$3$ ($F_3$) form \emph{two disjoint cycles} on $S_3 \cup \{e_{2q'+1}, e_{2q'+2}\}$ inserting $e_{2q'+1}$ into block~$1$ and $e_{2q'+2}$ into block~$2$. Then $F_3 F_2 F_1$ has exactly two disjoint cycles on $L \cup E$ (containing $L_1$ and $L_2$ respectively). Because $L_1, L_2$ are fixed by $F_2 F_1$, $\sigma(1) = F_3(L_1) \neq L_1$ lies in cycle~$1$ and $\sigma(2) = F_3(L_2) \neq L_2$ lies in cycle~$2$, so $\{\sigma(1), h_1, \sigma(2), h_2\}$ are four pairwise distinct vertices and neither $\{\sigma(1), h_1\}$ nor $\{\sigma(2), h_2\}$ appears in Rows~$0$--$3$.
+
+In Row~$4$, keep all $s$ light paths pairing $\sigma(i)$ with $h_i$ via $X := \{\sigma(i) h_i : 1 \le i \le s\}$, and assign the dark factor the crossed matching
+\[
+  D \;:=\; \{\sigma(1) h_2,\; \sigma(2) h_1\} \cup \{\sigma(i) h_i : i \ge 3\} \subset E(H),
+\]
+defining $H' := (H \setminus \{\sigma(1) h_2, \sigma(2) h_1\}) \cup \{\sigma(1) h_1, \sigma(2) h_2\}$. On $L \cup E$, the dark return becomes $(F_3 F_2 F_1) \circ (L_1, L_2)$, multiplying the $2$-orbit permutation $F_3 F_2 F_1$ by a transposition between its two orbits and merging them into a single $(s + d)$-cycle, while $E(H') \setminus X = E(H) \setminus D$ uses no virtual edges in $C_3 \boxprod H$ (for $d = 2$) or $C_5 \boxprod H$ (for $d \ge 4$).
+
+\emph{Deterministic embedding into $H$.} Note that $1 \le d < n / 25$ implies $16(d - 1) + 6 < 25d < n$ for every $d \ge 1$. For even $d \ge 2$, $\overline{H}$ is $(d - 1)$-regular with $d - 1 \ge 1$. Fix any edge $a_1 b_1 \in E(\overline{H})$; the closed neighborhood $N_{\overline{H}}[a_1] \cup N_{\overline{H}}[b_1]$ has at most $2d - 2$ vertices, meeting at most $(2d - 2)(d - 1) < n(d - 1)/2$ edges of $\overline{H}$ (as $n > 4d - 4$). Choosing $a_2 b_2 \in E(\overline{H})$ outside it yields an induced $2K_2$ in $\overline{H}$, so fixing $(\sigma(1), h_1, \sigma(2), h_2) \mapsto (a_1, b_1, a_2, b_2)$ guarantees $\sigma(1)h_1, \sigma(2)h_2 \notin E(H)$ and $\sigma(1)h_2, \sigma(2)h_1 \in E(H)$. The union $T_{\mathrm{phys}}$ of all edges required in $E(H)$ across Rows~$0$--$4$ has $\Delta(T_{\mathrm{phys}}) \le 1 + 2 + 2 + 2 + 1 = 8$ and no bad edges among the $4$ fixed vertices. Greedily swapping a non-fixed endpoint of any bad edge avoids at most $2 \Delta(T_{\mathrm{phys}})(d - 1) + 6 \le 16(d - 1) + 6 < n$ forbidden choices, terminating in at most $5s$ swaps. For odd $d$, run the same swap argument with no fixed vertices. When $n \ge n_0$ and $d \le \xi n$, both $H$ and $H'$ are simple $2s$-regular graphs on $n$ vertices with $2s \ge (1 - \xi) n$, so Theorem~\ref{thm:PFL} realizes every prescribed linear forest.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >=Latex,
+  rbox/.style={draw=inkGray, fill=openLight!45, rounded corners=2pt, minimum width=15.4cm, minimum height=0.88cm},
+  pill/.style={draw=stongDark, fill=newMid!35, rounded corners=2pt, inner sep=2.5pt, align=center},
+  vpill/.style={draw=accentBlue, fill=accentBlue!12, rounded corners=2pt, inner sep=2.5pt, align=center}
+]
+\node[font=\sffamily\bfseries\small, anchor=west] at (0, 6.72) {Alternative five-row cycle-splicing for $d \ge 3$ ($m \ge 5$ odd; $|E(H) \triangle E(H')| = 0$ odd $d$, $= 4$ even $d$)};
+\node[rbox] (r0) at (7.7, 5.80) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west] at (0.2, 5.80) {Row 0 (phys.\ $H$)};
+\node[pill] at (5.95, 5.80) {$F_0 = \prod (h_i, L_i)$};
+\node[anchor=west, align=left, text=inkGray, text width=6.1cm] at (9.10, 5.80) {Lights $H_{\mathrm{pair}} \to L$; prepend $(F_0, F_0^{\rev})^b$\\(covers all odd $m \ge 5$)};
+
+\node[rbox] (r12) at (7.7, 4.55) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west] at (0.2, 4.55) {Rows 1--2 (phys.\ $H$)};
+\node[pill] at (5.95, 4.55) {$F_2 F_1 = \prod_j (u_0^{(j)}, e_{q'+j}, e_j)$};
+\node[anchor=west, align=left, text=inkGray, text width=6.1cm] at (9.10, 4.55) {Detour $3$-cycles absorb $2q'$ columns\\($q' = \lfloor (d - 1)/2 \rfloor \ge 1$ for $d \ge 3$)};
+
+\node[rbox] (r3) at (7.7, 3.30) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west] at (0.2, 3.30) {Row 3 (phys.\ $H$)};
+\node[pill] at (5.95, 3.30) {$1$ cycle (odd $d$) or $2$ cycles (even $d$)};
+\node[anchor=west, align=left, text=inkGray, text width=6.1cm] at (9.10, 3.30) {Splices $3$-cycles into $1$ orbit (odd $d$)\\or $2$ orbits (even $d$)};
+
+\node[rbox] (r4) at (7.7, 2.05) {};
+\node[font=\sffamily\bfseries\scriptsize, anchor=west, align=left] at (0.2, 2.05) {Row 4 in $H$\\(even $d$: $H'$ paths)};
+\node[vpill] at (5.95, 2.05) {Odd $d$: $H'=H$ \;\; Even $d$: $2$-pair swap};
+\node[anchor=west, align=left, text=inkGray, text width=6.1cm] at (9.10, 2.05) {Closes all $s$ lights; even-$d$ cross\\merges $2$ dark orbits into $1$};
+
+\node[draw=inkGray, dashed, fill=white, rounded corners=2pt, minimum width=15.4cm, minimum height=0.58cm, align=center] at (7.7, 1.00) {\textbf{Small deficits $d \in \{1, 2\}$:} omit Rows~1 and~2 ($q' = 0$), yielding a $3$-row base on $C_3 \boxprod H$ that lifts to all odd $m \ge 3$.};
+
+\draw[->, line width=0.85pt, inkGray] (r0.south) -- (r12.north);
+\draw[->, line width=0.85pt, inkGray] (r12.south) -- (r3.north);
+\draw[->, line width=0.85pt, inkGray] (r3.south) -- (r4.north);
+\end{tikzpicture}
+\caption{The alternative five-row cycle-splicing construction of Proposition~\ref{prop:five-row}. Compared with the three-row cyclic exchange of Lemma~\ref{lem:three-row}, it requires $m \ge 5$ for $d \ge 3$ (pairing with Theorem~\ref{thm:D} at $m = 3$), but keeps the auxiliary host modification bounded by $|E(H) \triangle E(H')| \le 4$ for every deficit $d$.}\label{fig:five-row}
+\end{figure}
+
+\section{Concrete Constructions and Worked Small-Order Traces}\label{sec:examples}
+
+\subsection{Non-bipartite \texorpdfstring{$n = 4s$}{n = 4s} hosts with independence number two}
+
+Corollary~\ref{cor:C} resolves Bermond's conjecture for all simple bipartite graphs at large rank by applying Theorem~\ref{thm:B} at $\eta = 2$ ($n \ge 4s$). A natural question is whether non-bipartite $2s$-regular graphs of order $n = 4s$ are forced to be nearly bipartite. The following elementary construction shows that they are not, illustrating why the uniform rectangle estimate~\eqref{eq:rect} in Section~\ref{sec:stage1} succeeds at $n = 4s$ without any bipartite stability hypothesis.
+
+\begin{proposition}[Twin-clique $n = 4s$ Hamilton-decomposable host]\label{prop:twin-clique}
+For every integer $s \ge 1$, there exists a simple $2s$-regular Hamilton-decomposable graph $H$ on $n = 4s$ vertices with independence number $\alpha(H) = 2$ (non-bipartite for every $s \ge 2$; at $s = 1$, $H \cong C_4$) such that every bipartition of $V(H)$ leaves at least $2s(s - 1)$ edges inside its parts.
+\end{proposition}
+
+\begin{proof}
+Let $V(H) := (\Z_{2s} \times \{0\}) \sqcup (\Z_{2s} \times \{1\})$, put a complete graph $K_{2s}$ on each copy $\Z_{2s} \times \{0\}$ and $\Z_{2s} \times \{1\}$, and join $(x, 0)$ to $(x, 1)$ for every $x \in \Z_{2s}$. Clearly $H$ is simple, $2s$-regular, has order $n = 4s$, and has $\alpha(H) = 2$ (as $V(H)$ is covered by two cliques, while $(0, 0)$ and $(1, 1)$ are non-adjacent); moreover, any bipartition splitting the two cliques as $(a, 2s - a)$ and $(b, 2s - b)$ leaves $\binom{a}{2} + \binom{2s - a}{2} + \binom{b}{2} + \binom{2s - b}{2} \ge 4 \binom{s}{2} = 2s(s - 1)$ edges inside the parts (strictly positive for all $s \ge 2$).
+
+To decompose $H$ into $s$ edge-disjoint Hamilton cycles, decompose $K_{2s}$ on $\Z_{2s}$ into $s$ edge-disjoint spanning paths $P_0, \dots, P_{s-1}$ by setting, for each $j \in \{0, \dots, s - 1\}$,
+\[
+  P_j \;:=\; \bigl(j,\; j - 1,\; j + 1,\; j - 2,\; j + 2,\; \dots,\; j - s + 1,\; j + s - 1,\; j - s\bigr) \pmod{2s}.
+\]
+The $2s - 1$ edges of $P_j$ alternate between unordered endpoint sums $2j - 1$ and $2j \pmod{2s}$, and the pairs $\{2j - 1, 2j\}$ ($0 \le j \le s - 1$) partition $\Z_{2s}$. Since the total edge count $s(2s - 1)$ equals $|E(K_{2s})|$, the paths $P_0, \dots, P_{s-1}$ partition $E(K_{2s})$, and their endpoint pairs $\{j, j - s\}$ ($0 \le j \le s - 1$) partition $\Z_{2s}$. For each $j \in \{0, \dots, s - 1\}$, form the Hamilton cycle $H_j$ of $H$ by joining the copy of $P_j$ in $\Z_{2s} \times \{0\}$ to the copy of $P_j$ in $\Z_{2s} \times \{1\}$ via the two matching edges $\{(j, 0), (j, 1)\}$ and $\{(j - s, 0), (j - s, 1)\}$. Every clique edge and every cross-matching edge is used exactly once.
+\end{proof}
+
+\subsection{Worked small-order traces of Lemma~\ref{lem:base-wiring} and Lemma~\ref{lem:nullity}}
+
+To make the base-wiring parity check of Section~\ref{sec:slab} completely concrete, consider $m = 3$ and $H_1 = (0, 1, \dots, n - 1, 0)$ for both $n = 7$ (odd, $t = n - 3 = 4$ even) and $n = 8$ (even, $t = 5$ odd), with $L = 0$, $R = 2$, and $W = \{4, \dots, n - 1\}$:
+\begin{itemize}
+  \item For $n = 7$ ($t = 4$ even, $b_4 = 1$, $c_4 = 2$): the four prefix links are $0-6$ (odd, layer-$2$ to red, layer-$1$ stays blue), $6-5$ (even, layer-$1$ to red, layer-$2$ stays blue), $5-4$ (odd), and $4-3$ (even). On the blue cycle, the suppressed trace reads
+  \[
+    L_1 - L_0 - L_2 - R_0 - R_1 - R_2 - L_1,
+  \]
+  where the $R_2 - L_1$ arc traverses the working columns $W = \{4, 5, 6\}$ in monotone order: $(2, 2) - (2, 3) - (2, 4) - (0, 4) - (1, 4) - (1, 5) - (0, 5) - (2, 5) - (2, 6) - (0, 6) - (1, 6) - (1, 0)$, visiting $(0,1)$-cut ports at $4, 5, 6$ in alternating directions ($0 \to 1$, $1 \to 0$, $0 \to 1$) and leaving the even-link edges $34$ and $56$ intact in layer~$2$ (blue) while odd-link edges $06$ and $45$ sit in layer~$2$ (red).
+  \item For $n = 8$ ($t = 5$ odd, $b_5 = 2$, $c_5 = 1$): the suppressed blue trace reverses direction on the single edge $R_1 - R_2$, reading $L_1 - L_0 - L_2 - R_0 - R_2 - R_1 - L_1$, again visiting every vertex once.
+\end{itemize}
+To illustrate Lemma~\ref{lem:nullity} on $W = \{4, 5, 6, 7, 8\}$ with alternating port signs $(+, -, +, -, +)$, take a $2$-edge matching $M = \{e_1, e_2\}$:
+\begin{itemize}
+  \item If $e_1 = \{4, 6\}$ (same sign $+,+$, diagonal $1$) and $e_2 = \{5, 7\}$ (same sign $-,-$, diagonal $1$, crossing $e_1$), then $A(M) = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ has $\nullity_{\F_2}(A(M)) = 1$, yielding $1 + 1 = 2$ circuits.
+  \item If $e_1 = \{4, 5\}$ (opposite signs $+,-$, diagonal $0$) and $e_2 = \{6, 7\}$ (diagonal $0$, non-crossing), then $A(M) = 0$ has $\nullity_{\F_2} = 2$, yielding $3$ circuits.
+  \item If $e_1 = \{4, 6\}$ (same sign $+,+$, diagonal~$1$) and $e_2 = \{5, 8\}$ (opposite signs $-,+$, diagonal~$0$, strictly crossing $e_1$), then $A(M) = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ has $\det_{\F_2}(A(M)) = 1$, producing $1 + 0 = 1$ single Hamilton cycle.
+\end{itemize}
+
+\subsection{Worked three-row and five-row return permutations}
+
+The two small examples below illustrate the \emph{abstract return permutations} of the templates in Lemma~\ref{lem:three-row} and Proposition~\ref{prop:five-row}; their numerical parameters lie outside the sufficient embedding range $d < n/25$, and no physical Hamilton row-path decomposition at orders $n = 10$ or $n = 11$ is claimed here.
+
+\emph{Example 1 (Abstract three-row cyclic exchange at $s = 4, d = 2, n = 10$).}
+Label $H_{\mathrm{pair}} = \{h_1, h_2, h_3, h_4\}$, $L = \{L_1, L_2, L_3, L_4\}$, and $E = \{e_1, e_2\}$. Split $L$ into $L^{(1)} = (L_1, L_2)$ and $L^{(2)} = (L_3, L_4)$, so the last elements are $L_{i_1} = L_2$ and $L_{i_2} = L_4$.
+\begin{itemize}
+  \item Row~$0$: $F_0 = (h_1, L_1)(h_2, L_2)(h_3, L_3)(h_4, L_4)$.
+  \item Row~$1$: $B = (L_1, L_2, e_1)(L_3, L_4, e_2)$, so $(\sigma(1), \sigma(2), \sigma(3), \sigma(4)) = (L_2, e_1, L_4, e_2)$.
+  \item Row~$2$: take $X = \{L_2 h_1, e_1 h_2, L_4 h_3, e_2 h_4\}$ and $D = \{L_2 h_1, e_2 h_2, L_4 h_3, e_1 h_4\}$, exchanging $\{e_1 h_2, e_2 h_4\}$ for $\{e_2 h_2, e_1 h_4\}$.
+\end{itemize}
+Each light $h_i$ follows $h_i \to L_i \to \sigma(i) \to h_i$ (all $4$ close). The dark return on $L \cup E$ sends $L_1 \to h_1 \to h_1 \to L_2$, $L_2 \to h_2 \to h_2 \to e_2$, $e_2 \to e_2 \to L_3 \to L_3$, $L_3 \to h_3 \to h_3 \to L_4$, $L_4 \to h_4 \to h_4 \to e_1$, and $e_1 \to e_1 \to L_1 \to L_1$---the single $6$-cycle $(L_1, L_2, e_2, L_3, L_4, e_1) = B \circ (L_2, L_4)$.
+
+\emph{Example 2 (Abstract five-row cycle-splicing at $s = 4, d = 3, n = 11$, odd $d$, $H' = H$).}
+Set $q' = 1$, $E = E_1 \sqcup E_2 \sqcup \{e_3\}$ with $E_1 = \{e_1\}$, $E_2 = \{e_2\}$, and single block $B_1 = (L_1, L_2, L_3, L_4)$:
+\begin{itemize}
+  \item $F_0 = (h_1, L_1)(h_2, L_2)(h_3, L_3)(h_4, L_4)$;
+  \item $F_1 = (L_1, L_2, L_3, L_4, e_1)$ and $F_2 = (e_1, L_4, L_3, L_2, e_2)$, giving $F_2 F_1 = (L_1, e_2, e_1)$ (fixing $L_2, L_3, L_4, e_3$);
+  \item $S_3 = \{L_2, L_3, L_4, e_2\}$, and $F_3 = (L_2, L_3, L_4, e_2, e_3)$ is a single $5$-cycle on $S_3 \cup \{e_3\}$;
+  \item $F_3 F_2 F_1$ maps $L_2 \to L_3 \to L_4 \to e_2 \to e_1 \to L_1 \to e_3 \to L_2$---one single $7$-cycle on $L \cup E$;
+  \item Row~$4$ pairs $\sigma(i) = (F_3 F_2 F_1)(L_i)$ with $h_i$, closing all $4$ lights and giving dark return $F_3 F_2 F_1$ with no virtual edges.
+\end{itemize}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+\enlargethispage{2\baselineskip}
+
+Theorem~\ref{thm:A} settles Bermond's (1978) conjecture uniformly for every pair of finite simple Hamilton-decomposable graphs once the larger rank reaches the absolute threshold $s_0$. Combined with Stong's classical boundary~\eqref{eq:stong}, the entire unresolved domain of the conjecture is compressed into the finite-rank window
+\[
+  4 \;\le\; s \;<\; s_0, \qquad m \ge 3 \text{ odd}, \qquad r \in \{1, 2\}, \qquad s > 3r, \qquad 2s + 1 \;\le\; n \;\le\; 6\lceil s/r \rceil - 4.
+\]
+Within this finite-rank strip, the factor order $m$ remains unbounded, so a finite enumeration of hosts $H$ alone would still leave infinitely many odd cycle lengths $m$ to handle.
+
+\smallskip\noindent\textbf{Open Problem 1 (Small ranks, starting at $s = 4$).}
+\emph{Resolve Bermond's conjecture at the first open rank $s = 4$: prove that $C_m \boxprod H$ is Hamilton-decomposable for every odd $m \ge 3$ and every simple $8$-regular Hamilton-decomposable graph $H$ on $9 \le n \le 20$ vertices (note that $C_3 \boxprod K_9$ is already covered by Aubert--Schneider~\cite{AubertSchneider1981}, whereas arbitrary $8$-regular Hamilton-decomposable hosts across all odd $m \ge 3$ remain open).}
+
+\smallskip\noindent\textbf{Open Problem 2 (Uniform supplied-decomposition proof near $n = 2s + 1$).}
+\emph{Prove Theorem~\ref{thm:A} directly from the supplied Hamilton decompositions of $G$ and $H$---without re-decomposing $H$ via dense-graph absorption---uniformly across all odd $m \ge 3$ in the near-complete regime $2s + 1 \le n < (2 + \eta_0) s$.}
+
+\smallskip\noindent\textbf{Open Problem 3 (Explicit numerical bound on $s_0$).}
+\emph{Determine an explicit numerical upper bound on the least universal threshold $s_0$ in Theorem~\ref{thm:A}.}
+
+\smallskip\noindent\textbf{Open Problem 4 (Optimal density for prescribed rainbow decompositions).}
+\emph{Determine the smallest edge density $2s / n$ above which every $s$-edge subgraph $X$ with $\Delta(X) \le 2$ (or every $s$-edge linear forest) in a simple $2s$-regular graph $H$ is rainbow in some Hamilton decomposition of $H$, extending Theorems~\ref{thm:PFL} and~\ref{thm:E} and the complete-graph theorems of Liu--Chen~\cite{LiuChen2023} and Javadi--Miralaei~\cite{JavadiMiralaei2026}.}
+For ordinary Hamilton decompositions without prescribed edges, Csaba, K\"uhn, Lo, Osthus, and Treglown~\cite{CsabaKuhnLoOsthusTreglown2016} proved that every sufficiently large $D$-regular graph with $D \ge \lfloor n/2 \rfloor$ admits a Hamilton decomposition (with at most one perfect matching when $D$ is odd). For $s \ge 2$, removing one edge from each of two copies of $K_{2s+1}$ and joining the exposed endpoints across the two cliques by a matching yields a connected $2s$-regular graph on $n = 4s + 2$ vertices with a $2$-edge cut; every Hamilton cycle uses both cut edges, so at most one cycle in any edge-disjoint family can be Hamiltonian and no Hamilton decomposition exists. Since $2s / n = s / (2s + 1)$ approaches $1/2$ from below, any asymptotic density constant working for all connected regular hosts must be at least $1/2$. It remains open what minimum density suffices for rainbow prescribed decompositions either in general $2s$-regular graphs or in graphs already known to be Hamilton-decomposable.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\renewcommand{\baselinestretch}{0.89}\footnotesize\selectfont
+\setlength{\itemsep}{0pt}
+
+\bibitem{AberleGoldMosheOffner2025}
+M.~Aberle, S.~Gold, R.~Moshe, and D.~Offner,
+\emph{Cycle decompositions of Cartesian products of two cycles},
+Graphs Combin.\ \textbf{41} (2025), no.~4, Paper No.~84,
+\url{https://doi.org/10.1007/s00373-025-02953-2}
+
+\bibitem{AlspachBermondSotteau1990}
+B.~Alspach, J.-C.~Bermond, and D.~Sotteau,
+\emph{Decomposition into cycles I: Hamilton decompositions},
+in: G.~Hahn, G.~Sabidussi, and R.~E.~Woodrow (eds.), Cycles and Rays,
+NATO ASI Ser.~C, vol.~301, Kluwer Academic Publishers, 1990, pp.~9--18,
+\url{https://doi.org/10.1007/978-94-009-0517-7_2}
+
+\bibitem{AubertSchneider1981}
+J.~Aubert and B.~Schneider,
+\emph{D\'ecomposition de $K_m + K_n$ en cycles hamiltoniens},
+Discrete Math.\ \textbf{37} (1981), no.~1, 19--27,
+\url{https://doi.org/10.1016/0012-365X(81)90136-9}
+
+\bibitem{AubertSchneider1982}
+J.~Aubert and B.~Schneider,
+\emph{D\'ecomposition de la somme cart\'esienne d'un cycle et de l'union de deux cycles hamiltoniens en cycles hamiltoniens},
+Discrete Math.\ \textbf{38} (1982), no.~1, 7--16,
+\url{https://doi.org/10.1016/0012-365X(82)90163-7}
+
+\bibitem{AxenovichOffnerTompkins2021}
+M.~Axenovich, D.~Offner, and C.~Tompkins,
+\emph{Long path and cycle decompositions of even hypercubes},
+European J.\ Combin.\ \textbf{95} (2021), 103320,
+\url{https://doi.org/10.1016/j.ejc.2021.103320}
+
+\bibitem{Azuma1967}
+K.~Azuma,
+\emph{Weighted sums of certain dependent random variables},
+Tohoku Math.\ J.\ (2) \textbf{19} (1967), no.~3, 357--367,
+\url{https://doi.org/10.2748/tmj/1178243286}
+
+\bibitem{Bermond1978}
+J.-C.~Bermond,
+\emph{Hamiltonian decompositions of graphs, directed graphs and hypergraphs},
+in: B.~Bollob\'as (ed.), Advances in Graph Theory,
+Ann.\ Discrete Math., vol.~3, North-Holland, 1978, pp.~21--28,
+\url{https://doi.org/10.1016/S0167-5060(08)70494-1}
+
+\bibitem{Bondy1995}
+J.~A.~Bondy,
+\emph{Basic graph theory: paths and circuits},
+in: R.~L.~Graham, M.~Gr\"otschel, and L.~Lov\'asz (eds.), Handbook of Combinatorics, vol.~1,
+Elsevier and MIT Press, 1995, pp.~3--110.
+
+\bibitem{Chernoff1952}
+H.~Chernoff,
+\emph{A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations},
+Ann.\ Math.\ Statist.\ \textbf{23} (1952), no.~4, 493--507,
+\url{https://doi.org/10.1214/aoms/1177729330}
+
+\bibitem{CohnLempel1972}
+M.~Cohn and A.~Lempel,
+\emph{Cycle decomposition by disjoint transpositions},
+J.\ Combin.\ Theory Ser.~A \textbf{13} (1972), no.~1, 83--89,
+\url{https://doi.org/10.1016/0097-3165(72)90010-6}
+
+\bibitem{CsabaKuhnLoOsthusTreglown2016}
+B.~Csaba, D.~K\"uhn, A.~Lo, D.~Osthus, and A.~Treglown,
+\emph{Proof of the 1-factorization and Hamilton decomposition conjectures},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{244} (2016), no.~1154, v+164~pp.,
+\url{https://doi.org/10.1090/memo/1154}
+
+\bibitem{Dirac1952}
+G.~A.~Dirac,
+\emph{Some theorems on abstract graphs},
+Proc.\ London Math.\ Soc.\ (3) \textbf{2} (1952), 69--81,
+\url{https://doi.org/10.1112/plms/s3-2.1.69}
+
+\bibitem{EhardGlockJoos2020}
+S.~Ehard, S.~Glock, and F.~Joos,
+\emph{Pseudorandom hypergraph matchings},
+Combin.\ Probab.\ Comput.\ \textbf{29} (2020), no.~6, 868--885,
+\url{https://doi.org/10.1017/S0963548320000280}
+
+\bibitem{FordFulkerson1956}
+L.~R.~Ford, Jr.\ and D.~R.~Fulkerson,
+\emph{Maximal flow through a network},
+Canad.\ J.\ Math.\ \textbf{8} (1956), 399--404,
+\url{https://doi.org/10.4153/CJM-1956-045-5}
+
+\bibitem{Foregger1978}
+M.~F.~Foregger,
+\emph{Hamiltonian decompositions of products of cycles},
+Discrete Math.\ \textbf{24} (1978), no.~3, 251--260,
+\url{https://doi.org/10.1016/0012-365X(78)90096-1}
+
+\bibitem{Freedman1975}
+D.~A.~Freedman,
+\emph{On tail probabilities for martingales},
+Ann.\ Probab.\ \textbf{3} (1975), no.~1, 100--118,
+\url{https://doi.org/10.1214/aop/1176996452}
+
+\bibitem{GoelFocused}
+D.~Goel,
+\emph{Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank},
+preprint, 2026, \url{https://doi.org/10.5281/zenodo.24781765}
+
+\bibitem{Hall1935}
+P.~Hall,
+\emph{On representatives of subsets},
+J.\ London Math.\ Soc.\ \textbf{10} (1935), no.~1, 26--30,
+\url{https://doi.org/10.1112/jlms/s1-10.37.26}
+
+\bibitem{Hoeffding1963}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), no.~301, 13--30,
+\url{https://doi.org/10.1080/01621459.1963.10500830}
+
+\bibitem{JavadiMiralaei2026}
+R.~Javadi and M.~Miralaei,
+\emph{A conjecture on rainbow Hamiltonian cycle decomposition},
+Discrete Math.\ \textbf{349} (2026), no.~1, 114676,
+\url{https://doi.org/10.1016/j.disc.2025.114676}
+
+\bibitem{KeevashStaden2022}
+P.~Keevash and K.~Staden,
+\emph{The generalised Oberwolfach problem},
+J.\ Combin.\ Theory Ser.~B \textbf{152} (2022), 281--318,
+\url{https://doi.org/10.1016/j.jctb.2021.09.007}
+
+\bibitem{Kotzig1973}
+A.~Kotzig,
+\emph{Every Cartesian product of two circuits is decomposable into two Hamiltonian circuits},
+Centre de recherches math\'ematiques, Universit\'e de Montr\'eal, Rapport~233, 1973.
+
+\bibitem{KuhnOsthusTreglown2010}
+D.~K\"uhn, D.~Osthus, and A.~Treglown,
+\emph{Hamiltonian degree sequences in digraphs},
+J.\ Combin.\ Theory Ser.~B \textbf{100} (2010), no.~4, 367--380,
+\url{https://doi.org/10.1016/j.jctb.2009.11.004}
+
+\bibitem{LiuChen2023}
+Y.~Liu and Y.~Chen,
+\emph{Rainbow subgraphs in Hamiltonian cycle decompositions of complete graphs},
+Discrete Math.\ \textbf{346} (2023), no.~8, 113479,
+\url{https://doi.org/10.1016/j.disc.2023.113479}
+
+\bibitem{McDiarmid1989}
+C.~McDiarmid,
+\emph{On the method of bounded differences},
+in: J.~Siemons (ed.), Surveys in Combinatorics, 1989,
+London Math.\ Soc.\ Lecture Note Ser., vol.~141, Cambridge Univ.\ Press, 1989, pp.~148--188,
+\url{https://doi.org/10.1017/CBO9781107359949.008}
+
+\bibitem{Rodl1985}
+V.~R\"odl,
+\emph{On a packing and covering problem},
+European J.\ Combin.\ \textbf{6} (1985), no.~1, 69--78,
+\url{https://doi.org/10.1016/S0195-6698(85)80023-8}
+
+\bibitem{Stong1991}
+R.~Stong,
+\emph{Hamilton decompositions of Cartesian products of graphs},
+Discrete Math.\ \textbf{90} (1991), no.~2, 169--190,
+\url{https://doi.org/10.1016/0012-365X(91)90354-5}
+
+\bibitem{Talagrand1995}
+M.~Talagrand,
+\emph{Concentration of measure and isoperimetric inequalities in product spaces},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{81} (1995), 73--205,
+\url{https://doi.org/10.1007/BF02699376}
+
+\bibitem{Traldi2011}
+L.~Traldi,
+\emph{Binary nullity, Euler circuits and interlace polynomials},
+European J.\ Combin.\ \textbf{32} (2011), no.~6, 944--950,
+\url{https://doi.org/10.1016/j.ejc.2011.02.004}
+
+\end{thebibliography}
+
+\end{document}
