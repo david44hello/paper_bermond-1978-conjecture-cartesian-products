@@ -2,7 +2,10 @@
 
 Author: Dave Goel
 
-Copyright (C) Dave Goel 2026--now. All rights reserved.
+## Licensing
+
+- Preprints (`paper/`, `tex/`): Copyright (C) Dave Goel 2026--now. All rights reserved.
+- Lean 4 formalization and comparator (`lean/`, `comparator/`): Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
 
 ## Papers (v1.11)
 
@@ -14,5 +17,5 @@ Copyright (C) Dave Goel 2026--now. All rights reserved.
 - `paper/` — frozen PDFs of the focused paper (`Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank.pdf`) and expanded version (`Goel_expanded_version_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank.pdf`).
 - `tex/short/` — public LaTeX source for the focused paper.
 - `tex/expanded/` — public LaTeX source for the expanded version.
-
-The Lean 4 formalization will follow with version 2.
+- `lean/` — Lean 4 formalization of all 28 declarations of the focused paper (`23/28` proved unconditionally from Lean's three standard axioms `propext`, `Classical.choice`, and `Quot.sound`, including a self-contained Lean proof of Talagrand's 1995 concentration inequality; `5/28` top-level theorems proved from Lean's three standard axioms given explicit source-faithful hypotheses for Stong 1991, Kühn–Osthus–Treglown 2010 Theorem 16, and Keevash–Staden 2022 Case K), with zero `sorry`s and zero custom axioms. See [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+- `comparator/` — `lake comparator` challenge ([comparator/Bermond/Paper/Challenge.lean](comparator/Bermond/Paper/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 28 declarations against `lean/`. See [comparator/README.md](comparator/README.md).
