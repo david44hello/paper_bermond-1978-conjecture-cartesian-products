@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Bermond.Paper.Challenge",
+  "solution_module": "Bermond",
+  "theorem_names": [
+    "Bermond.thm_1_1_bermond_large_rank",
+    "Bermond.thm_1_2_fixed_slack",
+    "Bermond.cor_1_3_bipartite_large_rank",
+    "Bermond.thm_1_4_fixed_odd_cycle",
+    "Bermond.claim_1_open_frontier",
+    "Bermond.claim_1_bipartite_order_bound",
+    "Bermond.claim_1_regime_partition",
+    "Bermond.claim_1_r2_cycle_split",
+    "Bermond.claim_1_r_gt_s_swap",
+    "Bermond.lem_2_1_base_wiring",
+    "Bermond.lem_2_2_signed_circuit_nullity",
+    "Bermond.thm_2_3_slab_lift",
+    "Bermond.thm_3_1_stage1_matching",
+    "Bermond.lem_3_2_even_s_lock_seeds",
+    "Bermond.lem_3_3_random_greedy",
+    "Bermond.claim_3_alternating_inverse_jacobi",
+    "Bermond.lem_3_4_part1_strict_chord_floor",
+    "Bermond.lem_3_4_part2_common_interval_comparison",
+    "Bermond.lem_3_4_part3_visibility_exclusion",
+    "Bermond.claim_4_even_s_contraction",
+    "Bermond.lem_4_1_port_flow",
+    "Bermond.lem_4_2_acyclic_absorber",
+    "Bermond.claim_6_harvested_linear_forest",
+    "Bermond.lem_6_1_reversible_pair_lift",
+    "Bermond.lem_6_2_three_row_exchange",
+    "Bermond.thm_6_3_prescribed_linear_forest",
+    "Bermond.lem_6_4_regular_typical_orientation",
+    "Bermond.claim_7_twin_clique_obstruction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

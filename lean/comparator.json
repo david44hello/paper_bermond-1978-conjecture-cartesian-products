@@ -1,0 +1,28 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BermondRegistry.thm_1_1_bermond_large_rank",
+    "BermondRegistry.thm_1_2_fixed_slack",
+    "BermondRegistry.cor_1_3_bipartite_large_rank",
+    "BermondRegistry.thm_1_4_fixed_odd_cycle",
+    "BermondRegistry.claim_1_open_frontier",
+    "BermondRegistry.claim_1_bipartite_order_bound",
+    "BermondRegistry.claim_1_regime_partition",
+    "BermondRegistry.claim_1_r2_cycle_split",
+    "BermondRegistry.claim_1_r_gt_s_swap",
+    "BermondRegistry.claim_6_harvested_linear_forest",
+    "BermondRegistry.lem_6_1_reversible_pair_lift",
+    "BermondRegistry.lem_6_2_three_row_exchange",
+    "BermondRegistry.thm_6_3_prescribed_linear_forest",
+    "BermondRegistry.lem_6_4_regular_typical_orientation",
+    "BermondRegistry.claim_7_twin_clique_obstruction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

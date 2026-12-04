@@ -1,0 +1,216 @@
+version: v0.4
+project:
+  name: Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank
+  description: >-
+    This Lean 4 formalization proves 28 formal declarations covering the main conclusions of
+    Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3 of the focused article on Bermond's (1978)
+    conjecture for Cartesian products of Hamilton-decomposable graphs, together with formalized
+    supporting results from Sections 1-4, 6, and 7. All 28 declarations are proved in Lean 4.35.0
+    from Lean's three standard axioms (propext, Classical.choice, Quot.sound) with zero custom
+    Lean axioms and zero sorry anywhere in lean/Bermond/ or lean/RegistrySolution.lean: 23 of 28 declarations are unconditional
+    (including a self-contained Lean proof of Talagrand's 1995 certifiable Lipschitz concentration
+    inequality alongside Hoeffding, Chernoff, McDiarmid, Azuma-Hoeffding, and Freedman
+    inequalities), while 5 headline declarations take explicit, named, source-faithful Prop
+    hypotheses for three refereed published theorems: Stong (1991), Kuhn-Osthus-Treglown (2010,
+    Theorem 16), and Keevash-Staden (2022, all-Hamilton Case K with the Section 6.3
+    specialization). Specifically: (1) Theorem 1.1 resolves Bermond's conjecture uniformly for all
+    s >= s_0 and n >= 2s + 1; (2) Theorem 1.2 resolves the fixed-slack regime n >= (2 + eta) s for
+    every eta > 0; (3) Corollary 1.3 resolves all simple bipartite Hamilton-decomposable graphs at
+    large rank; (4) Theorem 1.4 resolves C_m box H for every fixed odd m >= 3 down to n = 2s + 1;
+    and (5) Theorem 6.3 establishes rainbow Hamilton decompositions for every prescribed s-edge
+    linear forest in sufficiently large almost-complete 2s-regular graphs.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C45
+  - 05C70
+  - 05C76
+  - 05C20
+sources:
+- title: Bermond's (1978) conjecture on Cartesian products holds at large rank
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24781765
+  type: paper
+  location: https://hexagonmath.org/2612.00350
+  relationship: formalizes
+- title: 'Expanded Version of "Bermond''s (1978) conjecture on Cartesian products holds at large rank"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24781724
+  type: paper
+  location: https://hexagonmath.org/2612.00351
+  relationship: background
+status:
+  scope: >-
+    Formalizes the Focused paper (v1.11, Hexagon 2612.00350, Zenodo 10.5281/zenodo.24781765, 34
+    pp.) in Lean 4.35.0: all 28 mapped declarations in Bermond.Paper.Statements are proved from
+    Lean's three standard axioms (propext, Classical.choice, Quot.sound) with zero custom Lean
+    axioms and zero sorry anywhere in lean/Bermond/ or lean/RegistrySolution.lean. Of the 28 declarations, 23 are completely
+    unconditional (including Lemma 4.2 via the self-contained Lean proof Bermond.talagrand_1995 of
+    Talagrand 1995) and 5 headline declarations carry explicit named Prop hypotheses for three
+    refereed published results: Stong1991Hypothesis (Stong 1991, used in Theorems 1.1, 1.2, 1.4,
+    and Corollary 1.3), KOT2010Thm16Hypothesis (Kuhn-Osthus-Treglown 2010, Theorem 16, used in
+    Theorems 1.1 and 6.3), and KS2022Hypothesis (Keevash-Staden 2022, all-Hamilton Case K with the
+    Section 6.3 specialization, used in Theorems 1.1 and 6.3). The standalone Mathlib-only Palomar
+    challenge (lean/RegistryChallenge.lean) compares 15 declarations covering all five headline
+    results (Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3), all five Section 1 reduction
+    claims (open frontier, bipartite order bound, regime partition, r = 2 cycle split, and
+    factor-swap symmetry), all remaining Section 6 declarations (harvested linear forest, Lemma
+    6.1 reversible pair lift, Lemma 6.2 three-row exchange, and Lemma 6.4 regular typical
+    orientation), and the Section 7 twin-clique obstruction. The remaining 13 supporting
+    declarations of Sections 2-4 (Lemmas 2.1, 2.2, Theorem 2.3, Theorem 3.1, Lemmas 3.2, 3.3,
+    3.4(1)-(3), alternating-inverse Jacobi claim, even-s contraction claim, and Lemmas 4.1 and 4.2)
+    are proved unconditionally in the same library and checked by the 28-target companion
+    comparator under comparator/. Explicitly NOT formalized in Lean: introductory historical
+    survey prose, illustrative figure captions and Table 1 summary, Section 7 Open Problems 1-4,
+    and additional sections appearing only in the background Expanded companion (Hexagon
+    2612.00351, Zenodo 10.5281/zenodo.24781724).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: Automated proof-engineering tools wrote Lean and ran machine verification checks under the author's direction.
+fidelity:
+  divergences: >-
+    The five main conclusions (Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3) hold with full
+    mathematical content under their explicit named Prop hypotheses (zero custom Lean axioms):
+    Stong1991Hypothesis (Stong 1991), KOT2010Thm16Hypothesis (Kuhn-Osthus-Treglown 2010 Theorem
+    16), and KS2022Hypothesis (Keevash-Staden 2022 all-Hamilton Case K with the Section 6.3
+    specialization). Specifically, KS2022Hypothesis supplies the INTERVALS realization, the
+    projection of the full DIGRAPH random experiment onto independent arc allocations and ordinary
+    colour-0 first-reservoir spokes, the approximate fragments G_2^w, the cyclic blueprint
+    KSCycleBlueprint already guaranteeing an available connector slot of length at least 11 on
+    F_w^1 (Section 6.3's specialization of Keevash-Staden pp. 315-316 before packing intervals),
+    and Setting 8.1 residual completion (with directed path length 8 * |[a, b]| matching
+    Keevash-Staden p. 310), while Lean proves Dirac extension, regular typical orientation,
+    outexpansion and contraction, safe-mark matching, mark planting, connector embedding, Setting
+    8.1 verification, and cycle gluing. Supporting-declaration scope precisions documented in
+    lean/AUDIT_NOTES.md and lean/WHAT_TO_READ.md: (1) inside RegistryChallenge.lean,
+    lem_6_2_three_row_exchange exports the existence of three s-edge linear forests, the regular
+    auxiliary host H' (with H' = H for d = 1), and the odd-layer decomposability implication built
+    internally for the canonical singleton-plus-one-long-list partition rather than an arbitrary
+    prescribed partition; claim_1_bipartite_order_bound assumes a bipartite Hamilton-decomposable
+    host (the domain used by Corollary 1.3) rather than every nonempty simple bipartite 2s-regular
+    graph; and claim_7_twin_clique_obstruction exports existence of a connected 2s-regular
+    non-Hamilton-decomposable graph on 4s + 2 vertices while the explicit twin-clique cut witness
+    lives in Sec1Prelims.lean; (2) outside RegistryChallenge.lean in the companion 28-target
+    suite, lem_3_3_random_greedy exports an existential surviving four-site pair floor
+    (1/2) kappa f_min^4 n allowing both edge orientations rather than a family-relative bound on a
+    preassigned cycle orientation; lem_3_4_part1-part3 use coefficient kappa f_min^4 / 6 in the
+    assembled chord pool, internal common path partition, and missing-slot restrictions absorbed
+    into excl; lem_2_1_base_wiring keeps the red-strip start spacing in Sec2BaseGeometry.redStartSucc;
+    and lem_4_1_port_flow carries the explicit inducedEdgeCount hypothesis supplied by Theorem 3.1.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    An independent cross-model reader audited Focused v1.11 (Hexagon 2612.00350, Zenodo
+    10.5281/zenodo.24781765, PDF MD5 63cd2779cb22d0d9ad997dcec75a4c27, TeX MD5
+    4aeae30c15df6cd681fa2106d8fcc4f9), all six definition modules, all 28 mapped declarations, and
+    the machine receipts, confirming that all five main conclusions (Theorems 1.1, 1.2, 1.4, and
+    6.3 and Corollary 1.3) hold with their advertised mathematical content under their explicit
+    inputs (with Talagrand 1995 discharged unconditionally in Lean) and identifying the supporting
+    scope precisions and Section 6.3 Keevash-Staden specialization documented in
+    fidelity.divergences, lean/AUDIT_NOTES.md, lean/WHAT_TO_READ.md, and lean/CLAIM_MAP.tsv. On
+    the byte-identical Bermond library and comparator/, an independent verifier executed a cold
+    build from empty (3,206 jobs, 179 modules), independent #print axioms (28/28 standard-only),
+    full kernel_replay.sh (179/179 leanchecker replay, 54,771-record export, all 6 bundled export
+    checkers, and external nanoda 0.4.32), and 3-mode 28-target lake comparator (standard,
+    6-kernel --paranoid, and external nanoda 0.4.32). For this pure Apache-2.0 palomar/v2.01
+    snapshot, an independent verifier confirmed byte-identity of lean/Bermond/ and comparator/,
+    ran the local Palomar prepare check with zero issues, verified zero license or hygiene leaks
+    and sole author metadata, and verified the 15-target RegistryChallenge/RegistrySolution
+    comparator (standard, external nanoda 0.4.32, 6-kernel --paranoid, and negative
+    changed-statement control).
+alignment:
+  namespace: BermondRegistry
+  statements:
+  - source: Theorem 1.1 (thm:A) Uniform asymptotic resolution of Bermond's (1978) conjecture
+    lean: BermondRegistry.thm_1_1_bermond_large_rank
+    module: RegistryChallenge
+    status: proved
+    note: Proved from standard Lean axioms given explicit Prop hypotheses Stong1991Hypothesis, KOT2010Thm16Hypothesis, and KS2022Hypothesis (with Section 6.3 specialization).
+  - source: Theorem 1.2 (thm:B) Fixed-slack resolution n >= (2 + eta) s
+    lean: BermondRegistry.thm_1_2_fixed_slack
+    module: RegistryChallenge
+    status: proved
+    note: Proved from standard Lean axioms given explicit Prop hypothesis Stong1991Hypothesis.
+  - source: Corollary 1.3 (cor:C) All simple bipartite Hamilton-decomposable graphs at large rank
+    lean: BermondRegistry.cor_1_3_bipartite_large_rank
+    module: RegistryChallenge
+    status: proved
+    note: Proved from standard Lean axioms given explicit Prop hypothesis Stong1991Hypothesis.
+  - source: Theorem 1.4 (thm:D) Every fixed odd cycle factor C_m down to n = 2s + 1
+    lean: BermondRegistry.thm_1_4_fixed_odd_cycle
+    module: RegistryChallenge
+    status: proved
+    note: Proved from standard Lean axioms given explicit Prop hypothesis Stong1991Hypothesis.
+  - source: Section 1 / 7 Remaining open window characterization outside Stong and s >= s_0
+    lean: BermondRegistry.claim_1_open_frontier
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Section 1 Bipartite order bound n >= 4s
+    lean: BermondRegistry.claim_1_bipartite_order_bound
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof for simple bipartite Hamilton-decomposable graphs of rank s (the domain used in Corollary 1.3).
+  - source: Section 1.2 Regime partition into fixed-slack and near-complete d < xi n
+    lean: BermondRegistry.claim_1_regime_partition
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Section 1.2 Cycle split for r = 2 into two cycle-factor products
+    lean: BermondRegistry.claim_1_r2_cycle_split
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Section 1.2 Factor-swap symmetry G box H isomorphic to H box G
+    lean: BermondRegistry.claim_1_r_gt_s_swap
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Section 6.1 Harvested edge set of a pure-row permutation is an s-edge linear forest
+    lean: BermondRegistry.claim_6_harvested_linear_forest
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Lemma 6.1 (lem:rev-lift) Reversible pair lift from C_{m_0} box H to C_{m_0 + 2b} box H
+    lean: BermondRegistry.lem_6_1_reversible_pair_lift
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Lemma 6.2 (lem:three-row) Three-row cyclic exchange and auxiliary host H'
+    lean: BermondRegistry.lem_6_2_three_row_exchange
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of the three linear forests, regular auxiliary host H' (H' = H for d = 1), and odd-layer decomposability implication (built internally for the canonical singleton-plus-one-long-list partition).
+  - source: Theorem 6.3 (thm:PFL) Prescribed linear forest rainbow Hamilton decomposition
+    lean: BermondRegistry.thm_6_3_prescribed_linear_forest
+    module: RegistryChallenge
+    status: proved
+    note: Proved from standard Lean axioms given explicit Prop hypotheses KOT2010Thm16Hypothesis and KS2022Hypothesis (with Section 6.3 specialization).
+  - source: Lemma 6.4 (lem:orientation) Regular (epsilon, t)-typical orientation of almost-complete 2h-regular graphs
+    lean: BermondRegistry.lem_6_4_regular_typical_orientation
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone via independent random orientation, Hoeffding concentration, and capped directed 2-edge reversals.
+  - source: Section 7 (Open Problem 4) Connected 2s-regular non-Hamilton-decomposable graph on 4s + 2 vertices
+    lean: BermondRegistry.claim_7_twin_clique_obstruction
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone (twin-clique 2-edge-cut witness in Sec1Prelims.lean).
