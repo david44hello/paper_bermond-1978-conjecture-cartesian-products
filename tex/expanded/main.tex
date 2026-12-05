@@ -17,7 +17,7 @@
 \definecolor{inkGray}{RGB}{52,60,56}
 
 \usepackage{xurl}
-\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[colorlinks=true,hyperfootnotes=false,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \usepackage[all]{hypcap}
 \hypersetup{
   pdftitle={Expanded Version of "Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank"},
@@ -51,12 +51,14 @@
 \newcommand{\rev}{\mathrm{rev}}
 \newcommand{\one}{\mathbf{1}}
 
-\newcommand{\paperversion}{1.11}
-\newcommand{\paperdate}{December 3, 2026}
+\newcommand{\paperversion}{2.00}
+\newcommand{\paperdate}{December 5, 2026}
 \newcommand{\paperfirstdate}{December 3, 2026}
 
 \title[Bermond's (1978) Conjecture on Cartesian Products (Expanded)]{Expanded Version of ``Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank''}
 \author{Dave Goel}
+
+\gdef\fnlean{\raggedright The main conclusions of Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3 are proved in Lean 4 from Lean's three standard axioms and the published theorems of Stong~\cite{Stong1991}, K\"uhn--Osthus--Treglown~\cite{KuhnOsthusTreglown2010}, and Keevash--Staden~\cite{KeevashStaden2022} (with the Case K specialization in Section 6.3), checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000024&version=1}); Lean source: \url{https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/tree/v2.00/lean}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.88}
@@ -80,16 +82,15 @@
 \begin{abstract}
 In 1978, Bermond conjectured that the Cartesian product of any two graphs whose edges partition into Hamilton cycles again admits such a partition. If two finite simple graphs decompose into $r$ and $s$ edge-disjoint Hamilton cycles, call $r$ and $s$ their \emph{ranks}; order the factors so that $1 \le r \le s$, and let $n$ be the number of vertices in the rank-$s$ factor. We prove Bermond's conjecture uniformly at large rank: there exists an absolute constant $s_0$ such that whenever $s \ge s_0$, the Cartesian product decomposes into $r + s$ edge-disjoint Hamilton cycles for every admissible vertex count $n \ge 2s + 1$ (with no slack beyond simplicity), independently of the rank~$r$ and order of the other factor, leaving only a finite range of the larger rank~$s$ where open cases can still occur.
 
-Stong's (1991) theorem left a general gap in which the smaller-rank factor has odd order and rank~$1$ or~$2$, and the larger-rank factor has order below his linear bound in the rank ratio; our uniform theorem closes every large-rank case at or above~$s_0$. We also prove two standalone theorems that build the product cycles directly from the given factor cycles. First, for every fixed $\eta > 0$, Bermond's conjecture holds uniformly whenever $s \ge s_1(\eta)$ and the rank-$s$ factor has order $n \ge (2 + \eta) s$, immediately covering every product with a large-rank bipartite Hamilton-decomposable factor. Second, for each fixed odd cycle $C_m$, the conjecture holds across all admissible orders $n \ge 2s + 1$ once $s$ is sufficiently large relative to~$m$. In addition, for every sufficiently large almost-complete $2s$-regular graph $H$ on $n$ vertices and every $s$-edge subgraph $X$ of maximum degree at most~$2$ (allowing cycles), we construct a Hamilton decomposition placing one edge of $X$ in each cycle. Finally, in the near-complete regime ($n = 2s + d$ with small $d/n$), we give an alternative five-layer decomposition of $C_m \boxprod H$ (odd $m \ge 5$) whose auxiliary $2s$-regular layer host $H'$ differs from $H$ in symmetric difference at most~$4$ (exchanging at most two edges for two non-edges) regardless of $d$, together with non-bipartite twin-clique hosts at the bipartite threshold $n = 4s$ and worked small-order examples of the base wiring and return permutations.
+Stong's (1991) theorem left a general gap in which the smaller-rank factor has odd order and rank~$1$ or~$2$, and the larger-rank factor has order below his linear bound in the rank ratio; our uniform theorem closes every large-rank case at or above~$s_0$. We also prove two standalone theorems that build the product cycles directly from the given factor cycles. First, for every fixed $\eta > 0$, Bermond's conjecture holds uniformly whenever $s \ge s_1(\eta)$ and the rank-$s$ factor has order $n \ge (2 + \eta) s$, immediately covering every product with a large-rank bipartite Hamilton-decomposable factor. Second, for each fixed odd cycle $C_m$, the conjecture holds across all admissible orders $n \ge 2s + 1$ once $s$ is sufficiently large relative to~$m$. In addition, for every sufficiently large almost-complete $2s$-regular graph $H$ on $n$ vertices and every $s$-edge subgraph $X$ of maximum degree at most~$2$ (allowing cycles), we construct a Hamilton decomposition placing one edge of $X$ in each cycle. Finally, in the near-complete regime ($n = 2s + d$ with small $d/n$), we give an alternative five-layer decomposition of $C_m \boxprod H$ (odd $m \ge 5$) whose auxiliary $2s$-regular layer host $H'$ differs from $H$ in symmetric difference at most~$4$ (exchanging at most two edges for two non-edges) regardless of $d$, together with non-bipartite twin-clique hosts at the bipartite threshold $n = 4s$ and worked small-order examples of the base wiring and return permutations. The main results are verified in Lean.\footnotemark[1]
 \end{abstract}
+\footnotetext[1]{\fnlean}
+\setcounter{footnote}{1}
 
 \section{Introduction}
 
 Let $G$ and $H$ be finite simple graphs of orders $m = |V(G)| \ge 3$ and $n = |V(H)| \ge 3$. Their \emph{Cartesian product} $G \boxprod H$ has vertex set $V(G) \times V(H)$, with $(u,x)$ adjacent to $(v,y)$ whenever either $uv \in E(G)$ and $x = y$, or $u = v$ and $xy \in E(H)$. A graph is \emph{Hamilton-decomposable} of \emph{rank}~$r$ if its edge set can be partitioned into $r$ edge-disjoint Hamilton cycles (so it is $2r$-regular). If $G$ and $H$ are Hamilton-decomposable of ranks $r$ and $s$, then $G \boxprod H$ is $2(r+s)$-regular, so any Hamilton decomposition of $G \boxprod H$ must consist of precisely $r + s$ spanning cycles.
 
-Kotzig~\cite{Kotzig1973} showed that the Cartesian product of two cycles decomposes into two Hamilton cycles and asked whether the Cartesian product of any three cycles decomposes into three Hamilton cycles. Foregger~\cite{Foregger1978} answered Kotzig's three-cycle question affirmatively in 1978. In the same year, Bermond~\cite[Conjecture~1.11]{Bermond1978} formulated the general conjecture that bears his name: \emph{if $G$ and $H$ are Hamilton-decomposable graphs, then $G \boxprod H$ is Hamilton-decomposable.} The conjecture was highlighted as Conjecture~2 in the survey of Alspach, Bermond, and Sotteau~\cite{AlspachBermondSotteau1990}, as Conjecture~8.30 in Bondy's chapter of the \emph{Handbook of Combinatorics}~\cite[p.~89]{Bondy1995}, and more recently as a central open problem in the literature on cycle decompositions of products~\cite{AberleGoldMosheOffner2025,AxenovichOffnerTompkins2021}. Figures~\ref{fig:rank} and~\ref{fig:tldr} compare our uniform large-rank resolution with Stong's benchmark and the additional results proved in this article.
-
-\clearpage
 \begin{figure}[p]
 \centering
 \input{fig1_rank_s_v1.11.tex}
@@ -101,7 +102,8 @@ Kotzig~\cite{Kotzig1973} showed that the Cartesian product of two cycles decompo
 \input{fig2_expanded_v1.11.tex}
 \caption{Zoom inside large rank ($s \ge s_0$) and companion results of this expanded version. Panel~A holds the larger rank $s \ge s_0$ fixed and varies the vertex count $n$ (the $r = 1$ bar is a vertical cross-section of Figure~\ref{fig:rank}B). Panel~B compares Stong's benchmark~\eqref{eq:stong} with the direct supplied-decomposition constructions of Theorems~\ref{thm:B}, \ref{thm:D} and Corollary~\ref{cor:C}. Panel~C shows Theorem~\ref{thm:E} extending the complete-host ($2s = n - 1$, odd $n$) theorem of Liu--Chen~\cite{LiuChen2023} (linear forests)---and the maximum-degree-$2$ case of Javadi--Miralaei~\cite{JavadiMiralaei2026}---across the almost-complete band $2s \ge (1 - \xi)n$.}\label{fig:tldr}
 \end{figure}
-\clearpage
+
+Kotzig~\cite{Kotzig1973} showed that the Cartesian product of two cycles decomposes into two Hamilton cycles and asked whether the Cartesian product of any three cycles decomposes into three Hamilton cycles. Foregger~\cite{Foregger1978} answered Kotzig's three-cycle question affirmatively in 1978. In the same year, Bermond~\cite[Conjecture~1.11]{Bermond1978} formulated the general conjecture that bears his name: \emph{if $G$ and $H$ are Hamilton-decomposable graphs, then $G \boxprod H$ is Hamilton-decomposable.} The conjecture was highlighted as Conjecture~2 in the survey of Alspach, Bermond, and Sotteau~\cite{AlspachBermondSotteau1990}, as Conjecture~8.30 in Bondy's chapter of the \emph{Handbook of Combinatorics}~\cite[p.~89]{Bondy1995}, and more recently as a central open problem in the literature on cycle decompositions of products~\cite{AberleGoldMosheOffner2025,AxenovichOffnerTompkins2021}. Figures~\ref{fig:rank} and~\ref{fig:tldr} compare our uniform large-rank resolution with Stong's benchmark and the additional results proved in this article.
 
 Early progress came from Aubert and Schneider, who decomposed products of complete graphs $K_m \boxprod K_n$ into Hamilton cycles when $m + n$ is even and into Hamilton cycles plus a perfect matching when $m + n$ is odd~\cite{AubertSchneider1981}, and proved that $C_m \boxprod H$ is Hamilton-decomposable whenever $H$ has rank~$2$~\cite{AubertSchneider1982}, which by grouping cycles yields Bermond's conjecture whenever $\max(r, s) \le 2\min(r, s)$ (and, by induction, for all finite products of cycles). The standing general benchmark for more than three decades has been the theorem of Stong~\cite{Stong1991}.
 
@@ -787,7 +789,7 @@ Before giving the four steps (summarized in Figure~\ref{fig:pfl}), we recall the
 
 \begin{figure}[ht]
 \centering
-\input{fig6_pfl_v1.11.tex}
+\input{fig6_pfl_v2.00.tex}
 \caption{Geometric proof of Theorem~\ref{thm:PFL}: peeling a Hamilton cycle $C \supset X$ isolates every marked edge from Keevash--Staden Lemma~7.1 (Step~1); contracting $e_0 = \overrightarrow{x_0 y_0}$ in $G_1 \cup \{e_0\}$ yields $C_0$ and restores exact $h$-regularity (Step~2); conditional Hall matching assigns each remaining mark $e_w$ to a safe hub $w$ on colour-$0$ spokes $J_1^0$ (Step~3); planting $e_w$ at edge~$6$ of an $11$-edge slot on $F_w^1$ prepares completion via Lemma~8.3 (Step~4).}\label{fig:pfl}
 \end{figure}
 
@@ -937,7 +939,7 @@ defining $H' := (H \setminus \{\sigma(1) h_2, \sigma(2) h_1\}) \cup \{\sigma(1) 
 
 \begin{figure}[ht]
 \centering
-\input{fig7_five_row_v1.11.tex}
+\input{fig7_five_row_v2.00.tex}
 \caption{Alternative five-row cycle-splicing construction of Proposition~\ref{prop:five-row}. Panel~A illustrates odd $d = 2q' + 1 \ge 3$ (drawn for $d = 5, q' = 2$; at $d = 3$ there is one detour), where Rows~1--2 form $q'$ detour $3$-cycles spliced into Row~3 to give one $(s+d)$-cycle with zero virtual edges ($H' = H$). Panel~B shows even $d = 2q' + 2 \ge 2$, where Row~4 exchanges just two edge pairs ($|E(H) \triangle E(H')| = 4$) to merge the two Row~3 orbits into one $(s+d)$-cycle; for $d \in \{1, 2\}$, omitting Rows~1--2 gives a $3$-row base lifting to all odd $m \ge 3$.}\label{fig:five-row}
 \end{figure}
 \clearpage
@@ -1012,18 +1014,18 @@ Theorem~\ref{thm:A} settles Bermond's (1978) conjecture uniformly for every pair
 \]
 Within this finite-rank strip, the factor order $m$ remains unbounded, so a finite enumeration of hosts $H$ alone would still leave infinitely many odd cycle lengths $m$ to handle.
 
-\smallskip\noindent\textbf{Open Problem 1 (Small ranks, starting at $s = 4$).}
+\smallskip\noindent\textbf{Conjecture 10.1 (Density threshold for prescribed rainbow decompositions).}
+\emph{For every $\varepsilon > 0$ there exists $N_0(\varepsilon)$ such that for every simple $2s$-regular graph $H$ on $n \ge N_0(\varepsilon)$ vertices with $2s \ge (1/2 + \varepsilon)n$ and every $s$-edge subgraph $X \subset E(H)$ with $\Delta(X) \le 2$, the graph $H$ admits a Hamilton decomposition placing one edge of $X$ in each Hamilton cycle.}
+For ordinary Hamilton decompositions without prescribed edges, Csaba, K\"uhn, Lo, Osthus, and Treglown~\cite{CsabaKuhnLoOsthusTreglown2016} proved that every sufficiently large $D$-regular graph with $D \ge \lfloor n/2 \rfloor$ admits a Hamilton decomposition (with at most one perfect matching when $D$ is odd). For $s \ge 2$, removing one edge from each of two copies of $K_{2s+1}$ and joining the exposed endpoints across the two cliques by a matching yields a connected $2s$-regular graph on $n = 4s + 2$ vertices with a $2$-edge cut; every Hamilton cycle uses both cut edges, so at most one cycle in any edge-disjoint family can be Hamiltonian and no Hamilton decomposition exists. Since $2s / n = s / (2s + 1)$ approaches $1/2$ from below, any asymptotic density constant working for all connected regular hosts must be at least $1/2$. Theorems~\ref{thm:PFL} and~\ref{thm:E} establish the prescribed rainbow property in the almost-complete regime $2s \ge (1 - \xi)n$ (extending the complete-graph theorems of Liu--Chen~\cite{LiuChen2023} and Javadi--Miralaei~\cite{JavadiMiralaei2026}); bridging from $1 - \xi$ all the way down to $1/2 + \varepsilon$ (or determining the optimal threshold in graphs already known to be Hamilton-decomposable) remains open.
+
+\smallskip\noindent\textbf{Open Problem 10.2 (Small ranks, starting at $s = 4$).}
 \emph{Resolve Bermond's conjecture at the first open rank $s = 4$: prove that $C_m \boxprod H$ is Hamilton-decomposable for every odd $m \ge 3$ and every simple $8$-regular Hamilton-decomposable graph $H$ on $9 \le n \le 20$ vertices (note that $C_3 \boxprod K_9$ is already covered by Aubert--Schneider~\cite{AubertSchneider1981}, whereas arbitrary $8$-regular Hamilton-decomposable hosts across all odd $m \ge 3$ remain open).}
 
-\smallskip\noindent\textbf{Open Problem 2 (Uniform supplied-decomposition proof near $n = 2s + 1$).}
+\smallskip\noindent\textbf{Open Problem 10.3 (Uniform supplied-decomposition proof near $n = 2s + 1$).}
 \emph{Prove Theorem~\ref{thm:A} directly from the supplied Hamilton decompositions of $G$ and $H$---without re-decomposing $H$ via dense-graph absorption---uniformly across all odd $m \ge 3$ in the near-complete regime $2s + 1 \le n < (2 + \eta_0) s$.}
 
-\smallskip\noindent\textbf{Open Problem 3 (Explicit numerical bound on $s_0$).}
+\smallskip\noindent\textbf{Open Problem 10.4 (Explicit numerical bound on $s_0$).}
 \emph{Determine an explicit numerical upper bound on the least universal threshold $s_0$ in Theorem~\ref{thm:A}.}
-
-\smallskip\noindent\textbf{Open Problem 4 (Optimal density for prescribed rainbow decompositions).}
-\emph{Determine the smallest edge density $2s / n$ above which every $s$-edge subgraph $X$ with $\Delta(X) \le 2$ (or every $s$-edge linear forest) in a simple $2s$-regular graph $H$ is rainbow in some Hamilton decomposition of $H$, extending Theorems~\ref{thm:PFL} and~\ref{thm:E} and the complete-graph theorems of Liu--Chen~\cite{LiuChen2023} and Javadi--Miralaei~\cite{JavadiMiralaei2026}.}
-For ordinary Hamilton decompositions without prescribed edges, Csaba, K\"uhn, Lo, Osthus, and Treglown~\cite{CsabaKuhnLoOsthusTreglown2016} proved that every sufficiently large $D$-regular graph with $D \ge \lfloor n/2 \rfloor$ admits a Hamilton decomposition (with at most one perfect matching when $D$ is odd). For $s \ge 2$, removing one edge from each of two copies of $K_{2s+1}$ and joining the exposed endpoints across the two cliques by a matching yields a connected $2s$-regular graph on $n = 4s + 2$ vertices with a $2$-edge cut; every Hamilton cycle uses both cut edges, so at most one cycle in any edge-disjoint family can be Hamiltonian and no Hamilton decomposition exists. Since $2s / n = s / (2s + 1)$ approaches $1/2$ from below, any asymptotic density constant working for all connected regular hosts must be at least $1/2$. It remains open what minimum density suffices for rainbow prescribed decompositions either in general $2s$-regular graphs or in graphs already known to be Hamilton-decomposable.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.

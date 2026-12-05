@@ -1,6 +1,6 @@
 # Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank: formalization in Lean 4
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products).
+The paper's link (`v2.00`) is on the [front page of this repository](https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products), and the formalization is registered on the Palomar Registry ([PALOMAR-2026-12-05-000024](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000024&version=1)).
 
 All 28 formal declarations in `Bermond.Paper.Statements` (covering the main conclusions of Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3 together with formalized supporting results and running-text claims) are proved in Lean 4 with zero custom axioms and zero `sorry`s in `lean/`, depending strictly on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Twenty-three of the twenty-eight formal declarations — including the formal declarations of Sections 2, 3, and 4, Lemmas 6.1, 6.2, and 6.4, the running-text claims, and a self-contained Lean proof of Talagrand's (1995) certifiable Lipschitz concentration inequality on finite product Bernoulli spaces — are proved unconditionally with zero external hypotheses. Five top-level declarations take explicit, named, source-faithful `Prop` hypotheses for cited refereed theorems from the literature (including the Section 6.3 Case K specialization of Keevash–Staden 2022):
 

@@ -51,14 +51,15 @@
 \newcommand{\rev}{\mathrm{rev}}
 \newcommand{\one}{\mathbf{1}}
 
-\newcommand{\paperversion}{1.11}
-\newcommand{\paperdate}{December 3, 2026}
+\newcommand{\paperversion}{2.00}
+\newcommand{\paperdate}{December 5, 2026}
 \newcommand{\paperfirstdate}{December 3, 2026}
 
-\title[Bermond's (1978) Conjecture on Cartesian Products]{Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank}
+\title[Bermond's (1978) Conjecture at Large Rank]{Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank}
 \author{Dave Goel}
 
 \gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2612.00351}\spacefactor=3000 }
+\gdef\fntwo{\raggedright The main conclusions of Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3 are proved in Lean 4 from Lean's three standard axioms and the published theorems of Stong~\cite{Stong1991}, K\"uhn--Osthus--Treglown~\cite{KuhnOsthusTreglown2010}, and Keevash--Staden~\cite{KeevashStaden2022} (with the Case K specialization in Section 6.3), checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000024&version=1}); Lean source: \url{https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/tree/v2.00/lean}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.88}
@@ -76,11 +77,13 @@
 \end{center}
 
 \begin{abstract}
-In 1978, Bermond conjectured that the Cartesian product of any two graphs whose edges partition into Hamilton cycles again admits such a partition. If two finite simple graphs decompose into $r$ and $s$ edge-disjoint Hamilton cycles, call $r$ and $s$ their \emph{ranks}; order the factors so that $1 \le r \le s$, and let $n$ be the number of vertices in the rank-$s$ factor. We prove Bermond's conjecture uniformly at large rank: there exists an absolute constant $s_0$ such that whenever $s \ge s_0$, the Cartesian product decomposes into $r + s$ edge-disjoint Hamilton cycles for every admissible vertex count $n \ge 2s + 1$ (with no slack beyond simplicity), independently of the rank~$r$ and order of the other factor, leaving only a finite range of the larger rank~$s$ where open cases can still occur.
+In 1978, Bermond conjectured that the Cartesian product of any two graphs whose edges partition into Hamilton cycles again admits such a partition. Call the number of Hamilton cycles in a factor its \emph{rank}, and order the ranks so that $1 \le r \le s$. We prove Bermond's conjecture uniformly at large rank: there exists an absolute constant $s_0$ such that whenever $s \ge s_0$, the Cartesian product decomposes into $r + s$ edge-disjoint Hamilton cycles for every admissible vertex count $n \ge 2s + 1$ of the rank-$s$ factor (with no slack beyond simplicity), independently of the smaller factor's rank~$r$ and order. Together with Stong's (1991) theorem, this restricts all remaining open cases to a finite range of larger ranks $4 \le s < s_0$ (with odd smaller-factor order and $r \in \{1, 2\}$).
 
-Stong's (1991) theorem left a general gap in which the smaller-rank factor has odd order and rank~$1$ or~$2$, and the larger-rank factor has order below his linear bound in the rank ratio; our uniform theorem closes every large-rank case at or above~$s_0$. We also prove two standalone theorems that build the product cycles directly from the given factor cycles. First, for every fixed $\eta > 0$, Bermond's conjecture holds uniformly whenever $s \ge s_1(\eta)$ and the rank-$s$ factor has order $n \ge (2 + \eta) s$, immediately covering every product with a large-rank bipartite Hamilton-decomposable factor. Second, for each fixed odd cycle $C_m$, the conjecture holds across all admissible orders $n \ge 2s + 1$ once $s$ is sufficiently large relative to~$m$. For sufficiently large almost-complete $2s$-regular hosts, we also establish a standalone prescribed-forest rainbow Hamilton decomposition theorem: the $s$ edges of any prescribed linear forest (a disjoint union of paths) can be placed one edge per Hamilton cycle in a Hamilton decomposition.\footnotemark
+We also establish two direct constructions building the product decomposition from the given factor cycles: one covering every fixed linear slack $n \ge (2 + \eta)s$ once $s \ge s_1(\eta)$ (including every product with a large-rank bipartite Hamilton-decomposable factor), and another covering each fixed odd cycle factor $C_m$ down to $n = 2s + 1$ for sufficiently large~$s$. For sufficiently large almost-complete $2s$-regular hosts, we further prove a standalone prescribed-forest rainbow Hamilton decomposition theorem placing one edge of any prescribed $s$-edge linear forest in each Hamilton cycle.\footnotemark[1] The main results are verified in Lean.\footnotemark[2]
 \end{abstract}
-\footnotetext{\fnone}
+\footnotetext[1]{\fnone}
+\footnotetext[2]{\fntwo}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 
@@ -778,7 +781,7 @@ Before giving the four steps (summarized in Figure~\ref{fig:pfl}), we recall the
 
 \begin{figure}[ht]
 \centering
-\input{fig6_pfl_v1.11.tex}
+\input{fig6_pfl_v2.00.tex}
 \caption{Geometric proof of Theorem~\ref{thm:PFL}: peeling a Hamilton cycle $C \supset X$ isolates every marked edge from Keevash--Staden Lemma~7.1 (Step~1); contracting $e_0 = \overrightarrow{x_0 y_0}$ in $G_1 \cup \{e_0\}$ yields $C_0$ and restores exact $h$-regularity (Step~2); conditional Hall matching assigns each remaining mark $e_w$ to a safe hub $w$ on colour-$0$ spokes $J_1^0$ (Step~3); planting $e_w$ at edge~$6$ of an $11$-edge slot on $F_w^1$ prepares completion via Lemma~8.3 (Step~4).}\label{fig:pfl}
 \end{figure}
 
@@ -847,18 +850,18 @@ Theorem~\ref{thm:A} settles Bermond's (1978) conjecture uniformly for every pair
 \]
 Within this finite-rank strip, the factor order $m$ remains unbounded, so a finite enumeration of hosts $H$ alone would still leave infinitely many odd cycle lengths $m$ to handle.
 
-\smallskip\noindent\textbf{Open Problem 1 (Small ranks, starting at $s = 4$).}
+\smallskip\noindent\textbf{Conjecture 7.1 (Density threshold for prescribed-forest rainbow decompositions).}
+\emph{For every $\varepsilon > 0$ there exists $N_0(\varepsilon)$ such that for every simple $2s$-regular graph $H$ on $n \ge N_0(\varepsilon)$ vertices with $2s \ge (1/2 + \varepsilon)n$ and every $s$-edge linear forest $X \subset E(H)$, the graph $H$ admits a Hamilton decomposition placing one edge of $X$ in each Hamilton cycle.}
+For ordinary Hamilton decompositions without prescribed edges, Csaba, K\"uhn, Lo, Osthus, and Treglown~\cite{CsabaKuhnLoOsthusTreglown2016} proved that every sufficiently large $D$-regular graph with $D \ge \lfloor n/2 \rfloor$ admits a Hamilton decomposition (with at most one perfect matching when $D$ is odd). For $s \ge 2$, removing one edge from each of two copies of $K_{2s+1}$ and joining the exposed endpoints across the two cliques by a matching yields a connected $2s$-regular graph on $n = 4s + 2$ vertices with a $2$-edge cut; every Hamilton cycle uses both cut edges, so at most one cycle in any edge-disjoint family can be Hamiltonian and no Hamilton decomposition exists. Since $2s / n = s / (2s + 1)$ approaches $1/2$ from below, any asymptotic density constant working for all connected regular hosts must be at least $1/2$. Theorem~\ref{thm:PFL} establishes the prescribed-forest property in the almost-complete regime $2s \ge (1 - \xi)n$ (extending the complete-graph theorems of Liu--Chen~\cite{LiuChen2023} and Javadi--Miralaei~\cite{JavadiMiralaei2026}); bridging from $1 - \xi$ all the way down to $1/2 + \varepsilon$ (or determining the optimal threshold in graphs already known to be Hamilton-decomposable) remains open.
+
+\smallskip\noindent\textbf{Open Problem 7.2 (Small ranks, starting at $s = 4$).}
 \emph{Resolve Bermond's conjecture at the first open rank $s = 4$: prove that $C_m \boxprod H$ is Hamilton-decomposable for every odd $m \ge 3$ and every simple $8$-regular Hamilton-decomposable graph $H$ on $9 \le n \le 20$ vertices (note that $C_3 \boxprod K_9$ is already covered by Aubert--Schneider~\cite{AubertSchneider1981}, whereas arbitrary $8$-regular Hamilton-decomposable hosts across all odd $m \ge 3$ remain open).}
 
-\smallskip\noindent\textbf{Open Problem 2 (Uniform supplied-decomposition proof near $n = 2s + 1$).}
+\smallskip\noindent\textbf{Open Problem 7.3 (Uniform supplied-decomposition proof near $n = 2s + 1$).}
 \emph{Prove Theorem~\ref{thm:A} directly from the supplied Hamilton decompositions of $G$ and $H$---without re-decomposing $H$ via dense-graph absorption---uniformly across all odd $m \ge 3$ in the near-complete regime $2s + 1 \le n < (2 + \eta_0) s$.}
 
-\smallskip\noindent\textbf{Open Problem 3 (Explicit numerical bound on $s_0$).}
+\smallskip\noindent\textbf{Open Problem 7.4 (Explicit numerical bound on $s_0$).}
 \emph{Determine an explicit numerical upper bound on the least universal threshold $s_0$ in Theorem~\ref{thm:A}.}
-
-\smallskip\noindent\textbf{Open Problem 4 (Optimal density for prescribed-forest rainbow decompositions).}
-\emph{Determine the smallest edge density $2s / n$ above which every $s$-edge linear forest in a simple $2s$-regular graph $H$ is rainbow in some Hamilton decomposition of $H$, extending Theorem~\ref{thm:PFL} and the complete-graph theorems of Liu--Chen~\cite{LiuChen2023} and Javadi--Miralaei~\cite{JavadiMiralaei2026}.}
-For ordinary Hamilton decompositions without prescribed edges, Csaba, K\"uhn, Lo, Osthus, and Treglown~\cite{CsabaKuhnLoOsthusTreglown2016} proved that every sufficiently large $D$-regular graph with $D \ge \lfloor n/2 \rfloor$ admits a Hamilton decomposition (with at most one perfect matching when $D$ is odd). For $s \ge 2$, removing one edge from each of two copies of $K_{2s+1}$ and joining the exposed endpoints across the two cliques by a matching yields a connected $2s$-regular graph on $n = 4s + 2$ vertices with a $2$-edge cut; every Hamilton cycle uses both cut edges, so at most one cycle in any edge-disjoint family can be Hamiltonian and no Hamilton decomposition exists. Since $2s / n = s / (2s + 1)$ approaches $1/2$ from below, any asymptotic density constant working for all connected regular hosts must be at least $1/2$. It remains open what minimum density suffices for rainbow prescribed-forest decompositions either in general $2s$-regular graphs or in graphs already known to be Hamilton-decomposable.
 
 \smallskip
 The companion expanded version~\cite{GoelExpanded} extends Theorem~\ref{thm:PFL} from linear forests to arbitrary $s$-edge subgraphs of maximum degree at most~$2$ allowing cycles (Theorem~1.5 and Section~7), develops an alternative five-row near-complete construction exchanging at most two edges for two non-edges regardless of $n - 2s$ (Proposition~8.1 and Section~8), and records non-bipartite twin-clique $n = 4s$ hosts and worked small-order traces (Section~9).
