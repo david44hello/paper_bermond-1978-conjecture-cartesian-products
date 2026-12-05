@@ -47,6 +47,52 @@ sources:
   type: paper
   location: https://hexagonmath.org/2612.00351
   relationship: background
+- title: Hamilton decompositions of Cartesian products of graphs
+  authors:
+  - Richard Stong
+  id: 10.1016/0012-365X(91)90354-5
+  type: paper
+  location: https://doi.org/10.1016/0012-365X(91)90354-5
+  relationship: other
+  note: >-
+    Discrete Math. 90(2), 1991, 169-190. Supplies the explicit named Prop hypothesis
+    Stong1991Hypothesis (four sufficient conditions s <= 3r, r >= 3, Even m, or
+    n >= 6*ceil(s/r) - 3 for G box H to be Hamilton-decomposable) assumed by
+    thm_1_1_bermond_large_rank, thm_1_2_fixed_slack, cor_1_3_bipartite_large_rank, and
+    thm_1_4_fixed_odd_cycle.
+- title: Hamiltonian degree sequences in digraphs
+  authors:
+  - Daniela Kühn
+  - Deryk Osthus
+  - Andrew Treglown
+  id: 10.1016/j.jctb.2009.11.004
+  type: paper
+  location: https://doi.org/10.1016/j.jctb.2009.11.004
+  relationship: other
+  note: >-
+    J. Combin. Theory Ser. B 100(4), 2010, 367-380, Theorem 16. Supplies the explicit named Prop
+    hypothesis KOT2010Thm16Hypothesis (directed Hamilton cycle in every sufficiently large robust
+    (nu, tau)-outexpander digraph with minimum semidegree >= eta*n) assumed by
+    thm_6_3_prescribed_linear_forest and thm_1_1_bermond_large_rank.
+- title: The generalised Oberwolfach problem
+  authors:
+  - Peter Keevash
+  - Katherine Staden
+  id: 10.1016/j.jctb.2021.09.007
+  type: paper
+  location: https://doi.org/10.1016/j.jctb.2021.09.007
+  relationship: other
+  note: >-
+    J. Combin. Theory Ser. B 152, 2022, 281-318 (Section 4.1 INTERVALS/DIGRAPH, Lemmas 5.4,
+    5.5(iii), 7.1, Setting 8.1, and Lemma 8.3 in all-Hamilton Case K), with the Section 6.3
+    specialization of the focused article. Supplies the explicit named Prop hypothesis
+    KS2022Hypothesis assumed by thm_6_3_prescribed_linear_forest and thm_1_1_bermond_large_rank:
+    specifically, KS2022Hypothesis supplies the INTERVALS realization, the projection of the full
+    DIGRAPH random experiment onto independent arc allocations and ordinary colour-0
+    first-reservoir spokes, the approximate fragments G_2^w, the cyclic blueprint KSCycleBlueprint
+    already guaranteeing an available connector slot of length at least 11 on F_w^1 (Section 6.3
+    specialization of Keevash-Staden pp. 315-316 spare length before packing intervals), and
+    Setting 8.1 residual path completion (directed path length 8 * |[a, b]| matching p. 310).
 status:
   scope: >-
     Formalizes the Focused paper (v1.11, Hexagon 2612.00350, Zenodo 10.5281/zenodo.24781765, 34
@@ -81,7 +127,13 @@ status:
 automation:
   methods:
   - method: agent
-    tool_setup: Automated proof-engineering tools wrote Lean and ran machine verification checks under the author's direction.
+    tool_setup: >-
+      Under the author's direction, Google Gemini and OpenAI Codex wrote Lean 4 proof modules and
+      verification scripts; separate Google Gemini runs executed independent build, kernel-replay,
+      comparator, and packaging checks, and a separate OpenAI Codex run conducted the independent
+      mathematical-fidelity audit against the posted paper. Both model families (Google Gemini and
+      OpenAI Codex) therefore participated in both production and review, using separate runs for
+      authoring versus independent verification and statement audit.
 fidelity:
   divergences: >-
     The five main conclusions (Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3) hold with full
@@ -130,7 +182,7 @@ review:
     build from empty (3,206 jobs, 179 modules), independent #print axioms (28/28 standard-only),
     full kernel_replay.sh (179/179 leanchecker replay, 54,771-record export, all 6 bundled export
     checkers, and external nanoda 0.4.32), and 3-mode 28-target lake comparator (standard,
-    6-kernel --paranoid, and external nanoda 0.4.32). For this pure Apache-2.0 palomar/v2.01
+    6-kernel --paranoid, and external nanoda 0.4.32). For this pure Apache-2.0 palomar/v2.02
     snapshot, an independent verifier confirmed byte-identity of lean/Bermond/ and comparator/,
     ran the local Palomar prepare check with zero issues, verified zero license or hygiene leaks
     and sole author metadata, and verified the 15-target RegistryChallenge/RegistrySolution
