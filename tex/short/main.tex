@@ -52,14 +52,12 @@
 \newcommand{\one}{\mathbf{1}}
 
 \newcommand{\paperversion}{2.00}
-\newcommand{\paperdate}{December 5, 2026}
+\newcommand{\paperdate}{December 20, 2026}
 \newcommand{\paperfirstdate}{December 3, 2026}
 
 \title[Bermond's (1978) Conjecture at Large Rank]{Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank}
 \author{Dave Goel}
 
-\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2612.00351}\spacefactor=3000 }
-\gdef\fntwo{\raggedright The main conclusions of Theorems 1.1, 1.2, 1.4, and 6.3 and Corollary 1.3 are proved in Lean 4 from Lean's three standard axioms and the published theorems of Stong~\cite{Stong1991}, K\"uhn--Osthus--Treglown~\cite{KuhnOsthusTreglown2010}, and Keevash--Staden~\cite{KeevashStaden2022} (with the Case K specialization in Section 6.3), checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000024&version=1}); Lean source: \url{https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/tree/v2.00/lean}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.88}
@@ -67,22 +65,29 @@
 \renewcommand{\textfraction}{0.08}
 \renewcommand{\floatpagefraction}{0.75}
 
+\usepackage{enumitem}
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 \vspace{-15pt}
 
 \begin{center}
-\footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
+\footnotesize \href{https://doi.org/10.5281/zenodo.24781766}{First version: \paperfirstdate.}\footnotemark[1]\quad This version: \paperdate.
 \end{center}
 
 \begin{abstract}
 In 1978, Bermond conjectured that the Cartesian product of any two graphs whose edges partition into Hamilton cycles again admits such a partition. Call the number of Hamilton cycles in a factor its \emph{rank}, and order the ranks so that $1 \le r \le s$. We prove Bermond's conjecture uniformly at large rank: there exists an absolute constant $s_0$ such that whenever $s \ge s_0$, the Cartesian product decomposes into $r + s$ edge-disjoint Hamilton cycles for every admissible vertex count $n \ge 2s + 1$ of the rank-$s$ factor (with no slack beyond simplicity), independently of the smaller factor's rank~$r$ and order. Together with Stong's (1991) theorem, this restricts all remaining open cases to a finite range of larger ranks $4 \le s < s_0$ (with odd smaller-factor order and $r \in \{1, 2\}$).
 
-We also establish two direct constructions building the product decomposition from the given factor cycles: one covering every fixed linear slack $n \ge (2 + \eta)s$ once $s \ge s_1(\eta)$ (including every product with a large-rank bipartite Hamilton-decomposable factor), and another covering each fixed odd cycle factor $C_m$ down to $n = 2s + 1$ for sufficiently large~$s$. For sufficiently large almost-complete $2s$-regular hosts, we further prove a standalone prescribed-forest rainbow Hamilton decomposition theorem placing one edge of any prescribed $s$-edge linear forest in each Hamilton cycle.\footnotemark[1] The main results are verified in Lean.\footnotemark[2]
+We also establish two direct constructions building the product decomposition from the given factor cycles: one covering every fixed linear slack $n \ge (2 + \eta)s$ once $s \ge s_1(\eta)$ (including every product with a large-rank bipartite Hamilton-decomposable factor), and another covering each fixed odd cycle factor $C_m$ down to $n = 2s + 1$ for sufficiently large~$s$. For sufficiently large almost-complete $2s$-regular hosts, we further prove a standalone prescribed-forest rainbow Hamilton decomposition theorem placing one edge of any prescribed $s$-edge linear forest in each Hamilton cycle. These results are verified in Lean.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{\fnone}
-\footnotetext[2]{\fntwo}
+\footnotetext[1]{\raggedright Public chronology for this focused edition (all times UTC; \href{https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/tree/main/timestamps}{timestamp proofs} on GitHub; expanded companion~\cite{GoelExpanded} at \url{https://hexagonmath.org/2612.00351} ):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-03, 18:36 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24781766}{doi:10.5281/zenodo.24781766} (latest at \href{https://doi.org/10.5281/zenodo.24781765}{doi:10.5281/zenodo.24781765}); Hexagon \href{https://hexagonmath.org/2612.00350}{2612.00350} published \textbf{2026-12-03, 19:15 UTC}, and Zenodo v1.11 registered \textbf{2026-12-04, 00:03 UTC} (\href{https://doi.org/10.5281/zenodo.24804328}{doi:10.5281/zenodo.24804328}).
+\item \textbf{2026-12-05, 16:33 UTC} --- v2.00 (Zenodo \href{https://doi.org/10.5281/zenodo.24867769}{doi:10.5281/zenodo.24867769} \& GitHub tag \texttt{v2.00}): Added verified formalization and Palomar registration.
+\item \textbf{2026-12-20, 16:27 UTC} --- v3 (this version; Zenodo draft reserved; front-page wording standardized, mathematics and formalization unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25457247}{doi:10.5281/zenodo.25457247} and GitHub \url{https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/tree/v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000024&version=1} \quad Lean source: \url{https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/tree/v3/lean} \quad Details: All six focused abstract claims---Theorems 1.1, 1.2, 1.4, and 6.3, Corollary 1.3, and the remaining open-rank range---are verified in Lean 4 from Lean's three standard axioms with zero custom axioms and the explicitly stated external hypotheses of Stong~\cite{Stong1991}, K\"uhn--Osthus--Treglown~\cite[Theorem~16]{KuhnOsthusTreglown2010}, and Keevash--Staden~\cite{KeevashStaden2022} Case~K as specialized in Section 6.3, including availability of an eleven-edge connector. All 28 targets pass the full comparator and the 15 Palomar-registered targets cover all six focused abstract claims; the Palomar registration covers these focused results only and the expanded companion~\cite{GoelExpanded} lies outside this formalization.}
 \setcounter{footnote}{2}
 
 \section{Introduction}
