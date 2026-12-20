@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 17:35:20 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: d6826fa122de67f41b569aa22cb7c9014a43168c7deaee5663ba11d44338e074
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 17:35:14 UTC (signed by DigiCert, serial 0xD6A0EE43383896793F6C3F7EC19FE9CF; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 17:35 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC (block hash 00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -222,8 +222,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 d6826fa122de67f41b569aa22cb7c9014a43168c7deaee5663ba11d44338e074) at 2026-12-20 17:35:14 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank_v3.pdf.tsr certifies Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank_v3.pdf (SHA-256 19993050ec34ffcb1bd50f2cf97ecb1d6a1e765c4c4dc3831410c74d6ae298b7) at 2026-12-20 17:35:14 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 d6826fa122de67f41b569aa22cb7c9014a43168c7deaee5663ba11d44338e074) — Pending Bitcoin confirmation — submitted 2026-12-20 17:35 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank_v3.pdf.ots certifies Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank_v3.pdf (SHA-256 19993050ec34ffcb1bd50f2cf97ecb1d6a1e765c4c4dc3831410c74d6ae298b7) — Pending Bitcoin confirmation — submitted 2026-12-20 17:35 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 d6826fa122de67f41b569aa22cb7c9014a43168c7deaee5663ba11d44338e074) — Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC (block 00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f).
+- OpenTimestamps (.ots): Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank_v3.pdf.ots certifies Goel_bermonds_1978_conjecture_on_cartesian_products_holds_at_large_rank_v3.pdf (SHA-256 19993050ec34ffcb1bd50f2cf97ecb1d6a1e765c4c4dc3831410c74d6ae298b7) — Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC (block 00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
