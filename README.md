@@ -24,3 +24,15 @@ These results (focused paper) are verified in Lean 4 given the stated hypotheses
 - `tex/expanded/` — public LaTeX source for the expanded version (`v2.00`).
 - `lean/` — Lean 4 formalization of 28 formal declarations covering the main conclusions of Theorems 1.1, 1.2, 1.4, and 6.3, Corollary 1.3, and the remaining open-rank range together with formalized supporting results (`23/28` proved unconditionally from Lean's three standard axioms `propext`, `Classical.choice`, and `Quot.sound`, including a self-contained Lean proof of Talagrand's 1995 concentration inequality; `5/28` top-level theorems proved from Lean's three standard axioms given explicit source-faithful hypotheses for Stong 1991, Kühn–Osthus–Treglown 2010 Theorem 16, and Keevash–Staden 2022 Case K with the Section 6.3 specialization including the eleven-edge connector), with zero `sorry`s in `lean/` and zero custom axioms. See [lean/README.md](lean/README.md) and [lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md).
 - `comparator/` — `lake comparator` challenge ([comparator/Bermond/Paper/Challenge.lean](comparator/Bermond/Paper/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 28 formal declarations against `lean/`. See [comparator/README.md](comparator/README.md).
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (201 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 17:35:14 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 17:35 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
