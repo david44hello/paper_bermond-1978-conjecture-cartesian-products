@@ -9,11 +9,11 @@ permissions:
   contents: read
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@7877721fb1fda0cbde516be36597821dffcf0968
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 7877721fb1fda0cbde516be36597821dffcf0968
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
       request_id: preflight001
       mode: full
       execution_profile: palomar-standard-v1
